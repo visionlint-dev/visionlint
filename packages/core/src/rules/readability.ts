@@ -1,0 +1,237 @@
+import type { Finding, LayoutNode, LayoutTree, Rule, RuleConfig } from '../ir.js';
+import { bottom, right } from '../format.js';
+import { hasText, isAncestor, labelOf, textNodes } from '../tree.js';
+
+/**
+ * Readability rules.
+ *
+ * These came out of a real page that was badly laid out (x-cmd/nameprice):
+ * they are the checks that found a 120-cell brand wall bleeding onto a
+ * comparison page, which no amount of eyeballing a screenshot would catch.
+ */
+
+/**
+ * The boxes an element actually occupies.
+ *
+ * An inline element that wraps has a bounding box covering the union of its
+ * line boxes — a wide empty band that other text can sit inside without ever
+ * touching it. Using the union turns "text next to text" into "text on top
+ * of text", so overlap is measured line box by line box.
+ */
+function boxesOf(node: LayoutNode) {
+  return node.rects?.length ? node.rects : [node.rect];
+}
+
+function overlapRect(a: LayoutNode, b: LayoutNode, cfg: RuleConfig) {
+  const boxesA = boxesOf(a);
+  const boxesB = boxesOf(b);
+
+  let best: { x: number; y: number; width: number; height: number; area: number } | null = null;
+  for (const x of boxesA) {
+    for (const y of boxesB) {
+      const w = Math.min(right(x), right(y)) - Math.max(x.x, y.x);
+      const h = Math.min(bottom(x), bottom(y)) - Math.max(x.y, y.y);
+      if (w <= cfg.overlapEpsilon || h <= cfg.overlapEpsilon) continue;
+      const area = w * h;
+      if (!best || area > best.area) {
+        best = { x: Math.max(x.x, y.x), y: Math.max(x.y, y.y), width: w, height: h, area };
+      }
+    }
+  }
+  if (!best) return null;
+
+  const areaA = boxesA.reduce((s, r) => s + r.width * r.height, 0);
+  const areaB = boxesB.reduce((s, r) => s + r.width * r.height, 0);
+  const smaller = Math.min(areaA, areaB);
+  // Grazing edges are not overlap; one has to cover a real share of the other.
+  if (smaller > 0 && best.area / smaller < cfg.overlapMinRatio) return null;
+  return { x: best.x, y: best.y, width: best.width, height: best.height };
+}
+
+export const overlap: Rule = {
+  id: 'overlap',
+  level: 'error',
+  needs: ['occlusion'],
+  run(tree: LayoutTree, cfg: RuleConfig): Finding[] {
+    const texts = textNodes(tree).filter((n) => n.position !== 'fixed');
+    const sorted = [...texts].sort((p, q) => p.rect.x - q.rect.x || p.index - q.index);
+    const out: Finding[] = [];
+
+    for (let i = 0; i < sorted.length; i++) {
+      const a = sorted[i]!;
+      for (let j = i + 1; j < sorted.length; j++) {
+        const b = sorted[j]!;
+        // sweep-line prune: nothing further right can reach back to a
+        if (b.rect.x >= right(a.rect)) break;
+        if (isAncestor(tree, a.index, b.index) || isAncestor(tree, b.index, a.index)) continue;
+        if ((a.coveredBy?.length ?? 0) > 0 || (b.coveredBy?.length ?? 0) > 0) continue;
+        const o = overlapRect(a, b, cfg);
+        if (!o) continue;
+        out.push({
+          rule: 'overlap',
+          level: 'error',
+          message: `「${labelOf(a)}」压着「${labelOf(b)}」`,
+          nodes: [a.index, b.index],
+          detail: { overlap: o, area: o.width * o.height },
+          guidelines: [{ kind: 'outline', rect: o, color: 'bad' }],
+        });
+      }
+    }
+    return out;
+  },
+};
+
+export const overflow: Rule = {
+  id: 'overflow',
+  level: 'error',
+  needs: ['scrollers'],
+  run(tree: LayoutTree, cfg: RuleConfig): Finding[] {
+    const viewport = tree.canvas.width;
+    const out: Finding[] = [];
+    for (const n of tree.nodes) {
+      if (n.position === 'fixed') continue;
+      if (n.inScroller) continue; // you can drag to it
+      if (n.rect.width <= cfg.overflowMinWidth) continue;
+      const over = right(n.rect) - viewport;
+      if (over > cfg.overflowEpsilon) {
+        out.push({
+          rule: 'overflow',
+          level: 'error',
+          message: `「${labelOf(n)}」超出屏幕 ${Math.round(over)}px`,
+          nodes: [n.index],
+          detail: { over },
+          guidelines: [{ kind: 'outline', rect: n.rect, color: 'bad' }],
+        });
+      }
+    }
+    return out;
+  },
+};
+
+export const truncated: Rule = {
+  id: 'truncated',
+  level: 'warn',
+  needs: ['computedStyle'],
+  run(tree: LayoutTree, cfg: RuleConfig): Finding[] {
+    const out: Finding[] = [];
+    for (const n of textNodes(tree)) {
+      if (n.scrollWidth === undefined || n.clientWidth === undefined) continue;
+      if (n.scrollWidth <= n.clientWidth + cfg.truncateEpsilon) continue;
+      if (n.overflowX === 'visible') continue;
+      out.push({
+        rule: 'truncated',
+        level: 'warn',
+        message: `「${labelOf(n)}」被切了`,
+        nodes: [n.index],
+        detail: { scrollWidth: n.scrollWidth, clientWidth: n.clientWidth },
+        guidelines: [{ kind: 'outline', rect: n.rect, color: 'bad' }],
+      });
+    }
+    return out;
+  },
+};
+
+export const tiny: Rule = {
+  id: 'tiny',
+  level: 'warn',
+  needs: ['computedStyle'],
+  run(tree: LayoutTree, cfg: RuleConfig): Finding[] {
+    const out: Finding[] = [];
+    for (const n of textNodes(tree)) {
+      if (n.fontSize === undefined) continue;
+      if (n.fontSize >= cfg.minFontSize) continue;
+      out.push({
+        rule: 'tiny',
+        level: 'warn',
+        message: `${n.fontSize}px 的「${labelOf(n)}」太小`,
+        nodes: [n.index],
+        detail: { fontSize: n.fontSize },
+        guidelines: [{ kind: 'outline', rect: n.rect, color: 'bad' }],
+      });
+    }
+    return out;
+  },
+};
+
+export const tap: Rule = {
+  id: 'tap',
+  level: 'warn',
+  needs: ['semantics'],
+  run(tree: LayoutTree, cfg: RuleConfig): Finding[] {
+    const out: Finding[] = [];
+    for (const n of tree.nodes) {
+      if (!n.isControl) continue;
+      // Inline links ride along with body text and are not touch targets
+      // (WCAG 2.5.8 excludes them too).
+      if (n.display === 'inline') continue;
+      if (n.rect.width >= cfg.minTapSize && n.rect.height >= cfg.minTapSize) continue;
+      out.push({
+        rule: 'tap',
+        level: 'warn',
+        message: `可点区域只有 ${Math.round(n.rect.width)}×${Math.round(n.rect.height)}(${n.sel ?? labelOf(n)})`,
+        nodes: [n.index],
+        detail: { width: n.rect.width, height: n.rect.height },
+        guidelines: [{ kind: 'outline', rect: n.rect, color: 'bad' }],
+      });
+    }
+    return out;
+  },
+};
+
+export const jump: Rule = {
+  id: 'jump',
+  level: 'info',
+  needs: ['computedStyle'],
+  run(tree: LayoutTree, cfg: RuleConfig): Finding[] {
+    const sizes = [...new Set(textNodes(tree).map((n) => n.fontSize).filter((f): f is number => f !== undefined))].sort(
+      (a, b) => b - a,
+    );
+    const out: Finding[] = [];
+    for (let i = 0; i < sizes.length - 1; i++) {
+      const big = sizes[i]!;
+      const small = sizes[i + 1]!;
+      if (big / small > cfg.fontJumpRatio) {
+        out.push({
+          rule: 'jump',
+          level: 'info',
+          message: `字号从 ${small}px 直接跳到 ${big}px`,
+          nodes: [],
+          detail: { from: small, to: big, ratio: big / small },
+        });
+      }
+    }
+    return out;
+  },
+};
+
+export const hues: Rule = {
+  id: 'hues',
+  level: 'info',
+  needs: ['computedStyle'],
+  run(tree: LayoutTree, cfg: RuleConfig): Finding[] {
+    const hues = new Set<number>();
+    for (const n of tree.nodes) {
+      const c = n.color;
+      if (!c) continue;
+      const mx = Math.max(c.r, c.g, c.b);
+      const mn = Math.min(c.r, c.g, c.b);
+      if (mx - mn < cfg.hueGrayRange) continue; // greys do not count
+      let h: number;
+      if (mx === c.r) h = ((c.g - c.b) / (mx - mn)) % 6;
+      else if (mx === c.g) h = (c.b - c.r) / (mx - mn) + 2;
+      else h = (c.r - c.g) / (mx - mn) + 4;
+      h = Math.round((((h * 60) + 360) % 360) / 15) * 15;
+      hues.add(h);
+    }
+    if (hues.size <= cfg.maxHues) return [];
+    return [
+      {
+        rule: 'hues',
+        level: 'info',
+        message: `一屏里有 ${hues.size} 种色相`,
+        nodes: [],
+        detail: { hues: [...hues].sort((a, b) => a - b) },
+      },
+    ];
+  },
+};

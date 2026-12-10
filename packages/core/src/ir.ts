@@ -1,0 +1,190 @@
+/**
+ * LayoutTree IR — the only contract between collection and judging.
+ *
+ * This file must stay in lockstep with `specs/ir.md` in the design repo.
+ * Adding a required field means bumping IR_VERSION.
+ */
+
+export const IR_VERSION = 1;
+
+/** What a channel can tell us. Rules declare what they need. */
+export interface Capabilities {
+  /** real text metrics, measured rather than guessed */
+  textMetrics: boolean;
+  /** computed styles: color, font-size, line-height */
+  computedStyle: boolean;
+  /** DOM semantics: button, link, heading, role */
+  semantics: boolean;
+  /** can recognise scroll containers */
+  scrollers: boolean;
+  /** coordinates already resolved into user space */
+  transform: boolean;
+  /** stacking and occlusion: which fixed panel covers what */
+  occlusion: boolean;
+}
+
+export type Channel = 'svg' | 'dom';
+
+export interface Rect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface RGBA {
+  r: number;
+  g: number;
+  b: number;
+  a: number;
+}
+
+export type NodeKind =
+  | 'rect'
+  | 'path'
+  | 'text'
+  | 'image'
+  | 'group'
+  | 'button'
+  | 'link'
+  | 'heading'
+  | 'label'
+  | 'cell'
+  | 'unknown';
+
+export type Position = 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
+
+export interface LayoutNode {
+  index: number;
+  /** stable identifier: SVG id attribute, or a synthesised path for DOM */
+  id: string;
+  kind: NodeKind;
+  /** user-space bounding box. The SVG channel includes stroke */
+  rect: Rect;
+  /**
+   * Line boxes, when the element is split across lines.
+   *
+   * An inline element that wraps has a bounding box covering the union of
+   * its lines — a wide empty band that other text can sit inside without
+   * ever touching it. Overlap checks use these instead.
+   */
+  rects?: Rect[];
+  parent: number | null;
+  children: number[];
+  /** document order, used for stable sorting */
+  z: number;
+
+  // optional — presence depends on channel capabilities
+  /** text held directly by this node, not aggregated from descendants */
+  text?: string;
+  fontSize?: number;
+  fontWeight?: number;
+  color?: RGBA;
+  background?: RGBA;
+  opacity?: number;
+  position?: Position;
+  display?: string;
+  overflowX?: 'visible' | 'hidden' | 'clip' | 'auto' | 'scroll';
+  scrollWidth?: number;
+  clientWidth?: number;
+  /** scrollWidth > clientWidth + 2 */
+  truncated?: boolean;
+  /** an ancestor is a horizontal scroll container */
+  inScroller?: boolean;
+  /** nodes of fixed panels that cover this one */
+  coveredBy?: number[];
+  /** looks clickable */
+  clickable?: boolean;
+  /** semantically an interactive control */
+  isControl?: boolean;
+  /** CSS selector string (DOM channel) */
+  sel?: string;
+  /** synthesised path, for locating things in a report (DOM channel) */
+  path?: string;
+}
+
+export interface LayoutTree {
+  version: number;
+  channel: Channel;
+  canvas: { width: number; height: number };
+  capabilities: Capabilities;
+  nodes: LayoutNode[];
+}
+
+export type Level = 'error' | 'warn' | 'info';
+
+export interface Finding {
+  rule: string;
+  level: Level;
+  /** one human-readable sentence */
+  message: string;
+  /** node indices involved */
+  nodes: number[];
+  /** evidence for humans and machines alike */
+  detail?: Record<string, unknown>;
+  /** the guidelines to draw */
+  guidelines?: Guideline[];
+}
+
+export type Guideline =
+  | {
+      kind: 'line';
+      axis: 'x' | 'y';
+      pos: number;
+      from: number;
+      to: number;
+      color: 'ok' | 'bad' | 'neutral';
+      dash?: boolean;
+    }
+  | { kind: 'ruler'; axis: 'x' | 'y'; from: number; to: number; at: number; label: string }
+  | { kind: 'label'; x: number; y: number; text: string; color: 'ok' | 'bad' | 'neutral' }
+  | { kind: 'outline'; rect: Rect; color: 'ok' | 'bad' | 'neutral' }
+  | { kind: 'grid'; axis: 'x' | 'y'; pos: number };
+
+/** A rule is a pure function. No fs, no npm, no clock, no globals. */
+export interface Rule {
+  id: string;
+  level: Level;
+  /** channel capabilities this rule relies on */
+  needs: (keyof Capabilities)[];
+  /** channels this rule applies to. Omit for "all channels" */
+  channels?: Channel[];
+  run(tree: LayoutTree, cfg: RuleConfig): Finding[];
+}
+
+export interface RuleConfig {
+  // overlap
+  overlapMinRatio: number;
+  overlapEpsilon: number;
+  // overflow
+  overflowEpsilon: number;
+  overflowMinWidth: number;
+  // truncated
+  truncateEpsilon: number;
+  // tiny
+  minFontSize: number;
+  // tap
+  minTapSize: number;
+  // align
+  alignGroupMin: number;
+  alignModeRatio: number;
+  alignTolerance: number;
+  // jump
+  fontJumpRatio: number;
+  // hues
+  maxHues: number;
+  hueGrayRange: number;
+  // grid
+  gridUnit: number;
+  gridToleranceRatio: number;
+  gridCheckSize: boolean;
+}
+
+export interface LintReport {
+  version: number;
+  channel: Channel;
+  file: string;
+  canvas: { width: number; height: number };
+  findings: Finding[];
+  skipped: { rule: string; reason: string }[];
+}

@@ -1,0 +1,6 @@
+{
+  "case": "align-ok",
+  "input": "design.svg",
+  "channel": "svg",
+  "findings": []
+}

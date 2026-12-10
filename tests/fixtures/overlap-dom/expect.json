@@ -1,0 +1,8 @@
+{
+  "case": "overlap-dom",
+  "input": "design.html",
+  "channel": "dom",
+  "findings": [
+    { "rule": "overlap", "level": "error", "message": "「价格」压着「对比」" }
+  ]
+}

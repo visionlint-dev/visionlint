@@ -1,0 +1,9 @@
+{
+  "case": "align-bad",
+  "input": "design.svg",
+  "channel": "svg",
+  "findings": [
+    { "rule": "align", "level": "warn", "message": "「r4」左边差 3.5px(同组多数在 32)" },
+    { "rule": "grid", "level": "warn", "message": "「r4」左边偏离 8px 网格 3.5px" }
+  ]
+}

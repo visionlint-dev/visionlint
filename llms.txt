@@ -1,0 +1,68 @@
+# VisionLint
+
+> Deterministic SVG guidelines and layout checks for multimodal design agents.
+
+A vision model can look at a layout but cannot measure it. VisionLint measures it
+for them: it reads a design file or a live page, turns the geometry into
+deterministic guidelines (red where things are off, green where they line up),
+and reports every problem with the measurements behind it.
+
+## Install
+
+    npm i -g visionlint
+
+## The one command
+
+    vlint check <input>
+
+`<input>` is a `.svg` file, a `.html` file, or an `http(s)` URL. The channel is
+chosen automatically: vector designs are parsed with usvg (a Rust module
+compiled to wasm), web pages are measured in a real headless Chrome.
+
+    vlint check ./design.svg --json
+    vlint check https://example.com --config visionlint.config.json
+    vlint overlay ./design.svg --out overlay.svg
+    vlint rules
+
+## What it checks
+
+error — the information cannot be read
+  overlap     two pieces of text are on top of each other
+  overflow    an element runs past the screen
+  truncated   text is cut off
+warn — it looks off
+  tiny        text is below the readable size
+  tap         the clickable area is too small
+  align       siblings in a group are not lined up
+  align-top   the same, on the top edge
+  grid        a position misses the base grid (SVG channel)
+info — style advice
+  jump        font size jumps a tier
+  hues        too many hues on one screen
+
+## Rules for reading the output
+
+- Exit code 1 means findings at or above `--fail-on` (default: error).
+- `skipped` lists rules that did not run because the channel lacks the
+  capability. Not run is not the same as passed.
+- Coordinates are in user space.
+- Every finding carries the node indices, the measured numbers, and the
+  guidelines to draw.
+
+## Exemptions
+
+False positives are the death of this class of tool. Exemptions are data:
+
+    { "ignore": [ { "rule": "tap", "selector": ".gh-link" } ] }
+
+## Documentation
+
+- README: https://github.com/visionlint-dev/visionlint
+- Rule definitions: https://github.com/visionlint-dev/visionlint/blob/main/docs/specs/rules.md
+- IR contract: https://github.com/visionlint-dev/visionlint/blob/main/docs/specs/ir.md
+- Agent skill: https://github.com/visionlint-dev/visionlint/blob/main/SKILL.md
+- Site: https://x-cmd.com/visionlint
+
+## Licence
+
+MIT OR Apache-2.0

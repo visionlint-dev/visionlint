@@ -1,0 +1,229 @@
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+import {
+  applyIgnores,
+  lint,
+  makeConfig,
+  mergeIntoDesign,
+  renderOverlay,
+  renderOverlayBody,
+  RULES,
+  type ConfigOverrides,
+  type IgnoreConfig,
+  type Level,
+  type LintReport,
+} from 'visionlint-core';
+import { collect } from './channels.js';
+import { formatReport, levelRank } from './report.js';
+
+const USAGE = `vlint —— 给设计 Agent 用的版面检查与 SVG 辅助线
+
+用法:
+  vlint check <输入>      检查一个设计稿(.svg / .html / 网址)
+  vlint overlay <输入>    只出辅助线 SVG
+  vlint rules             列出规则
+
+选项:
+  --json                  输出机器可读的 JSON
+  --out <路径>            结果写文件而不是 stdout
+  --fail-on <级别>        none|info|warn|error,默认 error
+  --only <规则,规则>      只跑这几条
+  --skip <规则,规则>      跳过这几条
+  --grid <像素>           网格基准,默认 8
+  --tolerance <像素>      对齐容差,默认 1
+  --config <路径>         阈值配置(JSON)
+  --ignore <路径>         豁免配置(JSON)
+  --width <像素>          浏览器视口宽(HTML 通道)
+  --height <像素>         浏览器视口高
+  --chrome <路径>         指定浏览器
+  --panel <选择器,选择器>  视作浮层面板的选择器
+  --off-canvas <选择器,选择器>  关闭时停在视口外的容器(侧抽屉之类)
+  --for-ai                把辅助线并进设计稿(给视觉模型看)
+  --show-grid             画出网格线
+  --help
+
+例子:
+  vlint check ./design.svg
+  vlint check https://example.com --json
+  vlint overlay ./design.svg --out overlay.svg
+`;
+
+interface Args {
+  command: string;
+  input?: string;
+  values: Record<string, string | boolean | string[]>;
+}
+
+function parse(argv: string[]): Args {
+  const { values, positionals } = parseArgs({
+    args: argv,
+    allowPositionals: true,
+    options: {
+      json: { type: 'boolean', default: false },
+      out: { type: 'string' },
+      'fail-on': { type: 'string', default: 'error' },
+      only: { type: 'string' },
+      skip: { type: 'string' },
+      grid: { type: 'string' },
+      tolerance: { type: 'string' },
+      config: { type: 'string' },
+      ignore: { type: 'string' },
+      width: { type: 'string' },
+      height: { type: 'string' },
+      chrome: { type: 'string' },
+      panel: { type: 'string' },
+      'off-canvas': { type: 'string' },
+      'for-ai': { type: 'boolean', default: false },
+      'show-grid': { type: 'boolean', default: false },
+      help: { type: 'boolean', default: false },
+    },
+  });
+
+  return {
+    command: positionals[0] ?? '',
+    input: positionals[1],
+    values: values as Args['values'],
+  };
+}
+
+function splitList(value: unknown): string[] | undefined {
+  if (typeof value !== 'string' || !value) return undefined;
+  return value
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+interface ProjectConfig {
+  /** threshold overrides */
+  thresholds?: ConfigOverrides;
+  /** exemptions */
+  ignore?: IgnoreConfig['ignore'];
+  /** probe configuration: panels and off-canvas containers */
+  probe?: { panelSelectors?: string[]; offCanvasSelectors?: string[] };
+}
+
+function readJson<T>(path: string | undefined): T | undefined {
+  if (!path) return undefined;
+  const file = resolve(path);
+  if (!existsSync(file)) throw new Error(`配置文件不存在:${file}`);
+  return JSON.parse(readFileSync(file, 'utf8')) as T;
+}
+
+export async function main(argv: string[]): Promise<void> {
+  const args = parse(argv);
+
+  if (args.values.help || (!args.command && !argv.length)) {
+    console.log(USAGE);
+    return;
+  }
+
+  if (args.command === 'rules') {
+    for (const rule of RULES) {
+      const scope = rule.channels ? rule.channels.join('/') : 'all';
+      console.log(`${rule.id.padEnd(12)} ${rule.level.padEnd(6)} ${scope.padEnd(8)} ${rule.needs.join(', ') || '-'}`);
+    }
+    return;
+  }
+
+  if (args.command !== 'check' && args.command !== 'overlay') {
+    console.error(`不知道的命令:${args.command}\n`);
+    console.error(USAGE);
+    process.exit(3);
+  }
+
+  if (!args.input) {
+    console.error('缺输入。给一个 .svg、.html 或者网址。\n');
+    console.error(USAGE);
+    process.exit(3);
+  }
+
+  const overrides: ConfigOverrides = {};
+  let ignores: IgnoreConfig['ignore'] = [];
+  let probe: { panelSelectors?: string[]; offCanvasSelectors?: string[] } = {};
+
+  const configFile = readJson<ProjectConfig>(args.values.config as string | undefined);
+  if (configFile) {
+    Object.assign(overrides, configFile.thresholds ?? {});
+    if (configFile.ignore) ignores = [...ignores, ...configFile.ignore];
+    if (configFile.probe) probe = { ...probe, ...configFile.probe };
+  }
+
+  const ignoreFile = readJson<IgnoreConfig>(args.values.ignore as string | undefined);
+  if (ignoreFile?.ignore) ignores = [...ignores, ...ignoreFile.ignore];
+  if (args.values.grid !== undefined) overrides.gridUnit = Number(args.values.grid);
+  if (args.values.tolerance !== undefined) overrides.alignTolerance = Number(args.values.tolerance);
+  const cfg = makeConfig(overrides);
+
+  const viewport =
+    args.values.width !== undefined || args.values.height !== undefined
+      ? { width: Number(args.values.width ?? 1280), height: Number(args.values.height ?? 900) }
+      : undefined;
+
+  const panels = splitList(args.values.panel);
+  const offCanvas = splitList(args.values['off-canvas']);
+  if (panels) probe.panelSelectors = panels;
+  if (offCanvas) probe.offCanvasSelectors = offCanvas;
+
+  const { tree } = await collect(args.input, {
+    browser: {
+      ...(viewport ? { viewport } : {}),
+      ...(args.values.chrome ? { chromePath: args.values.chrome as string } : {}),
+    },
+    probe,
+  });
+
+  const report = lint(tree, cfg, args.input, {
+    only: splitList(args.values.only),
+    skip: splitList(args.values.skip),
+  });
+
+  if (ignores.length) {
+    report.findings = applyIgnores(report.findings, { ignore: ignores }, args.input, tree);
+  }
+
+  if (args.command === 'overlay') {
+    const options = {
+      showGrid: !!args.values['show-grid'],
+      gridUnit: cfg.gridUnit,
+    };
+    let svg: string;
+    if (args.values['for-ai'] && /\.svg$/i.test(args.input)) {
+      const original = readFileSync(resolve(args.input), 'utf8');
+      svg = mergeIntoDesign(original, renderOverlayBody(tree, report.findings, options));
+    } else {
+      svg = renderOverlay(tree, report.findings, options);
+    }
+    const out = args.values.out as string | undefined;
+    if (out) {
+      writeFileSync(resolve(out), svg);
+      console.error(`辅助线写到 ${resolve(out)}`);
+    } else {
+      process.stdout.write(svg);
+    }
+    return;
+  }
+
+  const failOn = (args.values['fail-on'] as string) ?? 'error';
+  const threshold = failOn === 'none' ? -1 : levelRank(failOn as Level);
+
+  if (args.values.json) {
+    const json = JSON.stringify(report, null, 2);
+    if (args.values.out) {
+      writeFileSync(resolve(args.values.out as string), json);
+    } else {
+      process.stdout.write(`${json}\n`);
+    }
+  } else {
+    const text = formatReport(report, args.input);
+    if (args.values.out) {
+      writeFileSync(resolve(args.values.out as string), `${text}\n`);
+    } else {
+      console.log(text);
+    }
+  }
+
+  const failing = report.findings.some((f) => levelRank(f.level) <= threshold && threshold >= 0);
+  if (threshold >= 0 && failing) process.exit(1);
+}

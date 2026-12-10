@@ -1,0 +1,214 @@
+// The in-page probe.
+//
+// Runs inside the page, once, and returns every measurement we need.
+// Collecting is not judging: this file makes no decisions, it only reports
+// facts. Judging happens in the rules, against the IR.
+//
+// The one piece of configuration it takes is `panelSelectors` — elements that
+// count as overlay panels (a drawer that covers the content below it is
+// design, not a bug). The engine must not know about any particular
+// application's panels, so this arrives as a parameter.
+
+(() => {
+  const CONFIG = __VLINT_CONFIG__;
+
+  const all = Array.from(document.querySelectorAll('body *'));
+
+  const styleOf = (el) => getComputedStyle(el);
+
+  const rectOf = (el) => el.getBoundingClientRect();
+
+  const visible = (el) => {
+    const cs = styleOf(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return null;
+    if (Number(cs.opacity) < 0.05) return null;
+    const r = rectOf(el);
+    if (r.width < 1 || r.height < 1) return null;
+    return { cs, r };
+  };
+
+  const visibleEls = [];
+  for (const el of all) {
+    const v = visible(el);
+    if (v) visibleEls.push({ el, ...v });
+  }
+
+  // Indices are positions in the visible list, so parents and panels refer to
+  // the same numbering the IR uses.
+  const idx = new Map();
+  visibleEls.forEach((entry, i) => idx.set(entry.el, i));
+
+  const inScroller = (el) => {
+    let e = el.parentElement;
+    while (e && e !== document.body) {
+      const ox = styleOf(e).overflowX;
+      if (ox === 'auto' || ox === 'scroll') return true;
+      e = e.parentElement;
+    }
+    return false;
+  };
+
+  // Containers parked outside the viewport: an off-canvas drawer is not a
+  // layout bug. Their subtree is skipped while they sit off-screen.
+  const offCanvas = [];
+  for (const sel of CONFIG.offCanvasSelectors || []) {
+    for (const p of Array.from(document.querySelectorAll(sel))) {
+      const r = p.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) continue;
+      if (r.right <= 0 || r.left >= window.innerWidth || r.bottom <= 0 || r.top >= window.innerHeight) {
+        offCanvas.push(p);
+      }
+    }
+  }
+  const insideOffCanvas = (el) => {
+    let e = el.parentElement;
+    while (e && e !== document.body) {
+      if (offCanvas.indexOf(e) !== -1) return true;
+      e = e.parentElement;
+    }
+    return false;
+  };
+
+  const panels = [];
+  for (const sel of CONFIG.panelSelectors || []) {
+    for (const p of Array.from(document.querySelectorAll(sel))) {
+      const i = idx.get(p);
+      if (i === undefined) continue;
+      panels.push({ index: i, rect: rectOf(p) });
+    }
+  }
+
+  const ownText = (el) => {
+    let t = '';
+    for (const n of el.childNodes) if (n.nodeType === 3) t += n.textContent;
+    return t.trim();
+  };
+
+  const parseColor = (str) => {
+    if (!str) return null;
+    const s = String(str).trim();
+    let m = /^rgba?\(([^)]+)\)$/.exec(s);
+    if (m) {
+      const parts = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+      if (parts.length >= 3 && parts.slice(0, 3).every((v) => Number.isFinite(v))) {
+        return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+      }
+      return null;
+    }
+    // color-mix and friends compute to color(srgb r g b / a) with 0-1 channels
+    m = /^color\(srgb\s+([^)]+)\)$/.exec(s);
+    if (m) {
+      const parts = m[1].split(/[\s/]+/).filter(Boolean).map(Number);
+      if (parts.length >= 3) {
+        return {
+          r: Math.round(parts[0] * 255),
+          g: Math.round(parts[1] * 255),
+          b: Math.round(parts[2] * 255),
+          a: parts.length > 3 ? parts[3] : 1,
+        };
+      }
+      return null;
+    }
+    m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(s);
+    if (m) {
+      const h = m[1].length === 3 ? m[1].split('').map((c) => c + c).join('') : m[1];
+      return {
+        r: parseInt(h.slice(0, 2), 16),
+        g: parseInt(h.slice(2, 4), 16),
+        b: parseInt(h.slice(4, 6), 16),
+        a: 1,
+      };
+    }
+    return null;
+  };
+
+  const kindOf = (el) => {
+    const tag = el.tagName.toLowerCase();
+    if (tag === 'button') return 'button';
+    if (tag === 'a') return 'link';
+    if (/^h[1-6]$/.test(tag)) return 'heading';
+    if (tag === 'label') return 'label';
+    if (tag === 'td' || tag === 'th') return 'cell';
+    if (tag === 'img') return 'image';
+    if (tag === 'svg') return 'group';
+    if (el instanceof SVGElement) {
+      const n = el.localName;
+      if (n === 'rect') return 'rect';
+      if (n === 'path') return 'path';
+      if (n === 'text') return 'text';
+      if (n === 'image') return 'image';
+      if (n === 'g' || n === 'svg') return 'group';
+    }
+    return 'unknown';
+  };
+
+  const els = visibleEls
+    .filter((entry) => !insideOffCanvas(entry.el))
+    .map((entry, i) => {
+    const { el, cs, r } = entry;
+    const own = ownText(el);
+    const coveredBy = [];
+    for (const p of panels) {
+      if (
+        r.left < p.rect.right &&
+        r.right > p.rect.left &&
+        r.top < p.rect.bottom &&
+        r.bottom > p.rect.top
+      ) {
+        coveredBy.push(p.index);
+      }
+    }
+    const parent = el.parentElement ? idx.get(el.parentElement) : undefined;
+
+    return {
+      index: i,
+      parent: parent === undefined ? null : parent,
+      kind: kindOf(el),
+      id: el.id || '',
+      sel:
+        el.tagName.toLowerCase() +
+        (el.id ? '#' + el.id : '') +
+        (typeof el.className === 'string' && el.className.trim()
+          ? '.' + el.className.trim().split(/\s+/).join('.')
+          : ''),
+      x: r.left,
+      y: r.top,
+      width: r.width,
+      height: r.height,
+      // Line boxes. An inline element that wraps has a bounding box spanning
+      // the union of its lines, which is not where the text actually is —
+      // overlap checks have to look at the real line boxes.
+      rects: (() => {
+        const out = [];
+        for (const lr of el.getClientRects()) {
+          if (lr.width < 1 || lr.height < 1) continue;
+          out.push({ x: lr.left, y: lr.top, width: lr.width, height: lr.height });
+        }
+        return out;
+      })(),
+      text: own.slice(0, 80),
+      len: own.length,
+      fontSize: parseFloat(cs.fontSize) || undefined,
+      fontWeight: Number(cs.fontWeight) || undefined,
+      color: parseColor(cs.color) || undefined,
+      background: parseColor(cs.backgroundColor) || undefined,
+      opacity: Number(cs.opacity),
+      position: cs.position,
+      display: cs.display,
+      overflowX: cs.overflowX,
+      scrollWidth: el.scrollWidth,
+      clientWidth: el.clientWidth,
+      clickable: el.tagName === 'BUTTON' || el.tagName === 'A' || cs.cursor === 'pointer',
+      isControl: el.tagName === 'BUTTON' || el.tagName === 'A' || el.getAttribute('role') === 'button',
+      inScroller: inScroller(el),
+      coveredBy,
+    };
+  });
+
+  return {
+    viewport: { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight },
+    devicePixelRatio: window.devicePixelRatio || 1,
+    bodyClass: document.body ? document.body.className : '',
+    els,
+  };
+})();

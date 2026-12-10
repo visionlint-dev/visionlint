@@ -1,0 +1,138 @@
+# VisionLint
+
+> **Give AI eyes with rulers** — deterministic SVG guidelines and layout checks for
+> multimodal design agents.
+
+A vision model can *look* at a layout but it cannot *measure* it. It will say
+"the left edge looks a bit off" without knowing whether that is 3.5px or 35px, or
+which two elements are involved. VisionLint takes that job away from the model.
+
+```
+design ─► deterministic geometry ─► an image with red/green rulers ─► VLM review ─► fixes
+          (Rust/TS, byte-for-byte reproducible)   (the VLM only looks, never computes)
+```
+
+**Do not use image recognition for objective judgements.** The browser has already
+computed every box and every computed style — zero false positives, no training,
+extremely fast. Image recognition only pays off for two things: ① pixel
+regression against a previous deploy ② subjective style judgement. **Those are
+review, not lint.**
+
+## Install
+
+```sh
+npm i -g visionlint        # provides both `vlint` and `visionlint`
+npx visionlint check ./design.svg
+```
+
+Checking a web page needs a browser. Use a **version-pinned Chromium**, otherwise
+the results move with whatever Chrome happens to be installed:
+
+```sh
+npx playwright install chromium
+```
+
+## Use
+
+```sh
+vlint check ./design.svg                       # a vector design
+vlint check ./landing.html                     # a local page
+vlint check https://example.com               # a live page
+vlint check ./design.svg --json                # machine readable
+vlint overlay ./design.svg --out overlay.svg   # guidelines only
+vlint overlay ./design.svg --for-ai --out merged.svg   # merged into the design, for a VLM
+vlint rules                                    # list the rules
+```
+
+Three levels: **error = the information cannot be read** (overlap, overflow,
+truncation), **warn = it looks off** (misalignment, small tap targets, tiny text),
+**info = style advice** (font size jumps, too many hues).
+
+Exit codes: `0` pass / `1` findings at or above `--fail-on` / `2` error / `3` usage.
+
+## Two channels, one set of rules
+
+| Input | How it is measured | By what |
+|---|---|---|
+| `.svg` | exact boxes, transforms, strokes, bundled font | a Rust module compiled to wasm |
+| `.html` / URL | `getBoundingClientRect` + `getComputedStyle` + semantics | headless Chrome over CDP |
+
+Both channels produce the same **LayoutTree IR**, so there is exactly one rule
+set. See [`docs/specs/ir.md`](docs/specs/ir.md).
+
+## False positives are the death of this class of tool
+
+So every rule has to be suppressible, and exemptions are data rather than code:
+
+```json
+{
+  "probe": {
+    "panelSelectors": ["#panel.on"],
+    "offCanvasSelectors": ["#panel"]
+  },
+  "ignore": [
+    { "rule": "tap", "selector": ".gh-link" },
+    { "rule": "overlap", "selector": ".carbon-text", "urls": ["/guide"] }
+  ]
+}
+```
+
+```sh
+vlint check https://example.com --config visionlint.config.json
+```
+
+A worked example lives in [`examples/nameprice.json`](examples/nameprice.json).
+
+## Rules
+
+| id | level | what it says |
+|---|---|---|
+| `overlap` | error | two pieces of text are on top of each other |
+| `overflow` | error | an element runs past the screen |
+| `truncated` | warn | text is cut off |
+| `tiny` | warn | text is too small |
+| `tap` | warn | the clickable area is too small |
+| `align` / `align-top` | warn | siblings in a group are not lined up |
+| `grid` | warn | a position misses the base grid (SVG channel) |
+| `jump` | info | font size jumps a tier |
+| `hues` | info | too many hues on one screen |
+
+Definitions and thresholds: [`docs/specs/rules.md`](docs/specs/rules.md).
+
+## Determinism
+
+The same input must produce byte-identical guidelines: no timestamps, no
+randomness, no version strings; one float formatter; a total order over
+findings; no hash-map iteration on the output path.
+
+**Pin the engine too** — with a system Chrome, the result depends on which
+version that machine happens to run.
+
+## For agents
+
+`SKILL.en.md` is the agent-facing usage. The short version:
+
+> **You can't see pixels. Take the ruler.**
+
+The JSON output carries the node indices, the measured evidence, and the
+guidelines to draw for every finding, so it can be turned straight into edits.
+
+## Repository layout
+
+```
+packages/core     IR types + rule engine + guideline renderer (pure, no heavy deps)
+packages/probe    DOM channel: in-page probe + Chrome CDP driver
+packages/svg      SVG channel: the usvg wasm module
+packages/cli      the vlint command
+crates/           Rust: the usvg collection layer (native and wasm, one source)
+```
+
+## Licence
+
+MIT OR Apache-2.0. The bundled font is a subset of Inter (SIL OFL 1.1) — see
+`crates/visionlint-svg-core/fonts/OFL.txt`.
+
+## Related
+
+- Site: x-cmd.com/visionlint
+- Design notes and decision records: the private `visionlint-dev/mneme` repository

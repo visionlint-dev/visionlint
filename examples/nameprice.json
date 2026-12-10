@@ -1,0 +1,24 @@
+{
+  "_说明": "nameprice 的项目配置 —— 豁免与探针参数。误报是这类工具的死穴,确实是设计的就写在这里。",
+
+  "thresholds": {
+    "minFontSize": 11,
+    "minTapSize": 24
+  },
+
+  "probe": {
+    "panelSelectors": ["#panel.on"],
+    "offCanvasSelectors": ["#panel"]
+  },
+
+  "ignore": [
+    { "rule": "overlap", "selector": ".carbon-poweredby" },
+    { "rule": "overlap", "selector": ".carbon-text" },
+    { "rule": "overlap", "selector": ".carbon" },
+    { "rule": "truncated", "selector": ".carbon-text" },
+    { "rule": "tiny", "selector": ".carbon-poweredby" },
+    { "rule": "tap", "selector": ".site-foot" },
+    { "rule": "tap", "selector": ".gh-link" },
+    { "rule": "tap", "selector": ".tab-btn" }
+  ]
+}
