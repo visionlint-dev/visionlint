@@ -23,16 +23,23 @@ function inkOf(tree: LayoutTree) {
   return { x0, y0, x1, y1, leaves };
 }
 
-/** 色相(30° 一档)。中性色(灰黑白)不算 —— 它们不携带色相信息 */
+/**
+ * 色相(30° 一档)。
+ *
+ * **淡的颜色不算色相** —— 墨色与底色是「灰」不是「色」。
+ * 这一条一开始写错了:拿饱和度 0.12 当门槛,结果房子里那支墨色(#334155 这种
+ * 暗灰蓝,饱和度 0.25)被算成一个色相 —— 等于每个图标白送一个色相,
+ * 「颜色太杂」于是平白多报。门槛提到 0.45,只数真颜色 ✓
+ */
 function hueOf(c: { r: number; g: number; b: number } | undefined): number | null {
   if (!c) return null;
   const { r, g, b } = c;
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
-  const l = (max + min) / 2 / 255;
   if (max === min) return null;
-  const s = l > 0.5 ? (max - min) / (510 - max - min) : (max - min) / (max + min);
-  if (s < 0.12 || l > 0.92 || l < 0.08) return null;
+  const l = (max + min) / 2 / 255;
+  const sat = l > 0.5 ? (max - min) / (510 - max - min) : (max - min) / (max + min);
+  if (sat < 0.45 || l > 0.94 || l < 0.06) return null;
   const d = max - min;
   let h: number;
   if (max === r) h = ((g - b) / d) % 6;
