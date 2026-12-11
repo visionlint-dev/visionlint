@@ -222,7 +222,10 @@ export async function main(argv: string[]): Promise<void> {
   // 目录:量一批图标 —— 一枚一枚量,汇总出来
   const failOnEarly = (args.values['fail-on'] as string) ?? 'error';
   const thresholdEarly = failOnEarly === 'none' ? -1 : levelRank(failOnEarly as Level);
-  if (statSync(args.input).isDirectory()) {
+  // A directory of designs to measure one by one. A URL is not a path, so it
+  // never reaches statSync.
+  const isPath = !/^https?:\/\//i.test(args.input) && !/\.html?$/i.test(args.input);
+  if (isPath && statSync(args.input, { throwIfNoEntry: false })?.isDirectory()) {
     const files = svgUnder(args.input);
     const reports = [];
     for (const f of files) {

@@ -201,8 +201,11 @@ export async function probeUrl(url: string, options: BrowserOptions = {}, config
     }
     await sleep(settle);
 
-    const src = probeSource().replace('__VLINT_CONFIG__', JSON.stringify(config));
-    const data = await cdp.evaluate(src);
+    // 先把探针装进页面,再带着配置调用它
+    await cdp.evaluate(probeSource());
+    const data = await cdp.evaluate(
+      `__vlintCollect(document, window, ${JSON.stringify(config)})`,
+    );
     if (!data) throw new Error('探针没有返回结果');
     return data as RawProbe;
   } finally {

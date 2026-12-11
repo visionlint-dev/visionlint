@@ -1,20 +1,31 @@
 // The in-page probe.
 //
-// Runs inside the page, once, and returns every measurement we need.
+// Runs inside a page, once, and returns every measurement we need.
 // Collecting is not judging: this file makes no decisions, it only reports
 // facts. Judging happens in the rules, against the IR.
 //
-// The one piece of configuration it takes is `panelSelectors` — elements that
-// count as overlay panels (a drawer that covers the content below it is
-// design, not a bug). The engine must not know about any particular
-// application's panels, so this arrives as a parameter.
+// It takes the document and window it should measure, so the same probe
+// works for the page in front of you and for a page inside an iframe.
+//
+// Two pieces of configuration come in as parameters:
+//   panelSelectors       elements that count as overlay panels (a drawer that
+//                         covers the content below it is design, not a bug)
+//   offCanvasSelectors   containers parked outside the viewport when closed
+//
+// The engine must not know about any particular application's panels, so
+// these arrive as parameters rather than being hardcoded here.
 
-(() => {
-  const CONFIG = __VLINT_CONFIG__;
+(function () {
+  if (typeof window === 'undefined') return;
+  if (window.__vlintCollect) return;
 
-  const all = Array.from(document.querySelectorAll('body *'));
+  window.__vlintCollect = function collect(doc, win, CONFIG) {
 
-  const styleOf = (el) => getComputedStyle(el);
+  CONFIG = CONFIG || {};
+
+  const all = Array.from(doc.querySelectorAll('body *'));
+
+  const styleOf = (el) => win.getComputedStyle(el);
 
   const rectOf = (el) => el.getBoundingClientRect();
 
@@ -35,7 +46,7 @@
 
   const inScroller = (el) => {
     let e = el.parentElement;
-    while (e && e !== document.body) {
+    while (e && e !== doc.body) {
       const ox = styleOf(e).overflowX;
       if (ox === 'auto' || ox === 'scroll') return true;
       e = e.parentElement;
@@ -47,17 +58,17 @@
   // layout bug. Their subtree is skipped while they sit off-screen.
   const offCanvas = [];
   for (const sel of CONFIG.offCanvasSelectors || []) {
-    for (const p of Array.from(document.querySelectorAll(sel))) {
+    for (const p of Array.from(doc.querySelectorAll(sel))) {
       const r = p.getBoundingClientRect();
       if (r.width < 1 || r.height < 1) continue;
-      if (r.right <= 0 || r.left >= window.innerWidth || r.bottom <= 0 || r.top >= window.innerHeight) {
+      if (r.right <= 0 || r.left >= win.innerWidth || r.bottom <= 0 || r.top >= win.innerHeight) {
         offCanvas.push(p);
       }
     }
   }
   const insideOffCanvas = (el) => {
     let e = el.parentElement;
-    while (e && e !== document.body) {
+    while (e && e !== doc.body) {
       if (offCanvas.indexOf(e) !== -1) return true;
       e = e.parentElement;
     }
@@ -74,7 +85,7 @@
 
   const panels = [];
   for (const sel of CONFIG.panelSelectors || []) {
-    for (const p of Array.from(document.querySelectorAll(sel))) {
+    for (const p of Array.from(doc.querySelectorAll(sel))) {
       const i = idx.get(p);
       if (i === undefined) continue;
       panels.push({ index: i, rect: rectOf(p) });
@@ -134,7 +145,7 @@
     if (tag === 'td' || tag === 'th') return 'cell';
     if (tag === 'img') return 'image';
     if (tag === 'svg') return 'group';
-    if (el instanceof SVGElement) {
+    if (el.namespaceURI === 'http://www.w3.org/2000/svg') {
       const n = el.localName;
       if (n === 'rect') return 'rect';
       if (n === 'path') return 'path';
@@ -210,7 +221,7 @@
   // which is in the element list, and without it every piece of text looks
   // like it is floating on nothing.
   let pageBackground = null;
-  for (const root of [document.body, document.documentElement]) {
+  for (const root of [doc.body, doc.documentElement]) {
     if (!root) continue;
     const c = parseColor(getComputedStyle(root).backgroundColor);
     if (c && c.a > 0) {
@@ -220,13 +231,14 @@
   }
 
   return {
-    viewport: { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight },
-    devicePixelRatio: window.devicePixelRatio || 1,
-    bodyClass: document.body ? document.body.className : '',
+    viewport: { width: doc.documentElement.clientWidth, height: doc.documentElement.clientHeight },
+    devicePixelRatio: win.devicePixelRatio || 1,
+    bodyClass: doc.body ? doc.body.className : '',
     pageBackground,
     // Which engine produced these numbers. Two machines on different Chrome
     // versions can legitimately disagree, and this is how you tell.
-    userAgent: navigator.userAgent,
+    userAgent: win.navigator ? win.navigator.userAgent : undefined,
     els,
+  };
   };
 })();
