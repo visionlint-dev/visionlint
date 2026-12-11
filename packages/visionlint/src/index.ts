@@ -1,6 +1,8 @@
 export * from './ir.js';
 export { DEFAULT_CONFIG, makeConfig, type ConfigOverrides } from './config.js';
 export { lint, compareFindings, type LintOptions } from './engine.js';
+// SVG 通道的入口 —— 量一批图标(而不是一���)时要它
+export { parseSvg } from './svg/index.js';
 export { RULES } from './rules/index.js';
 export { renderOverlay, renderOverlayBody, mergeIntoDesign, type OverlayOptions } from './overlay.js';
 export { fmtNum, escapeXml } from './format.js';
