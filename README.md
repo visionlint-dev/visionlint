@@ -23,10 +23,13 @@ npm i -g visionlint        # 提供 vlint 与 visionlint 两个命令
 npx visionlint check ./design.svg
 ```
 
-检查网页需要一个浏览器。用 **版本钉住的 Chromium**（结果才可复现）:
+检查网页需要一个浏览器 —— **系统 Chrome 就够**（`CHROME_PATH` 可以指定别的）。
+
+只有在 **CI 里做回归对比** 时才需要版本钉住的 Chromium：同一份代码隔天跑，
+浏览器升级了结果就会变，分不清是页面改了还是引擎变了。
 
 ```sh
-npx playwright install chromium
+npx playwright install chromium   # 可选
 ```
 
 ## 用

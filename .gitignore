@@ -4,3 +4,4 @@ dist/
 .visionlint/
 target/
 .wrangler/
+*.tgz

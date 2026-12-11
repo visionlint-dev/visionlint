@@ -25,11 +25,15 @@ npm i -g visionlint        # provides both `vlint` and `visionlint`
 npx visionlint check ./design.svg
 ```
 
-Checking a web page needs a browser. Use a **version-pinned Chromium**, otherwise
-the results move with whatever Chrome happens to be installed:
+Checking a web page needs a browser — **the system Chrome is enough** (`CHROME_PATH`
+points at a different one).
+
+A **version-pinned Chromium** only matters in **CI, for regression comparison**: run the
+same code a day later, the browser upgraded, and the result changed — now you cannot tell
+whether the page changed or the engine did.
 
 ```sh
-npx playwright install chromium
+npx playwright install chromium   # optional
 ```
 
 ## Use
@@ -105,8 +109,9 @@ The same input must produce byte-identical guidelines: no timestamps, no
 randomness, no version strings; one float formatter; a total order over
 findings; no hash-map iteration on the output path.
 
-**Pin the engine too** — with a system Chrome, the result depends on which
-version that machine happens to run.
+**The engine is part of the result** — `engine.browser` in the JSON report records which
+browser produced the numbers. When two machines disagree, check it first: was the engine
+different, or the rules?
 
 ## For agents
 
