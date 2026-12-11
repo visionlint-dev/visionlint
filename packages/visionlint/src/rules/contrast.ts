@@ -1,4 +1,4 @@
-import type { Finding, LayoutTree, RGBA, Rule, RuleConfig } from '../ir.js';
+import type { Finding, LayoutNode, LayoutTree, Rect, RGBA, Rule, RuleConfig } from '../ir.js';
 
 /**
  * WCAG contrast.
@@ -19,6 +19,20 @@ export const contrast: Rule = {
   channels: ['dom'],
   run(tree: LayoutTree, cfg: RuleConfig): Finding[] {
     const findings: Finding[] = [];
+    const groups = new Map<
+      string,
+      {
+        nodes: number[];
+        texts: string[];
+        rects: Rect[];
+        ratio: number;
+        required: number;
+        foreground: string;
+        background: string;
+        fontSize: number;
+        large: boolean;
+      }
+    >();
 
     for (const n of tree.nodes) {
       if (!n.text || !n.text.trim()) continue;
@@ -37,20 +51,51 @@ export const contrast: Rule = {
 
       if (ratio >= min) continue;
 
+      // One root cause is one finding. A page whose secondary text is 3.8:1
+      // has one problem, not sixty-four — reporting it sixty-four times
+      // buries the one finding that matters.
+      const key = `${hex(fg)}|${hex(bg)}|${min}`;
+      const group = groups.get(key);
+      if (group) {
+        group.nodes.push(n.index);
+        group.texts.push(n.text.trim().slice(0, 24));
+        group.rects.push(n.rect);
+        continue;
+      }
+      groups.set(key, {
+        nodes: [n.index],
+        texts: [n.text.trim().slice(0, 24)],
+        rects: [n.rect],
+        ratio,
+        required: min,
+        foreground: hex(fg),
+        background: hex(bg),
+        fontSize: size,
+        large,
+      });
+    }
+
+    for (const g of groups.values()) {
+      const where = `${g.foreground} 压在 ${g.background} 上`;
       findings.push({
         rule: 'contrast',
         level: 'error',
-        message: `「${n.text.trim().slice(0, 24)}」对比度只有 ${ratio.toFixed(2)}:1(要 ${min}:1)`,
-        nodes: [n.index],
+        message:
+          g.nodes.length === 1
+            ? `「${g.texts[0]}」对比度只有 ${g.ratio.toFixed(2)}:1(要 ${g.required}:1)`
+            : `${g.nodes.length} 处文字对比度只有 ${g.ratio.toFixed(2)}:1(要 ${g.required}:1)—— ${where}`,
+        nodes: g.nodes,
         detail: {
-          ratio: Math.round(ratio * 100) / 100,
-          required: min,
-          fontSize: size,
-          large,
-          foreground: hex(fg),
-          background: hex(bg),
+          ratio: Math.round(g.ratio * 100) / 100,
+          required: g.required,
+          count: g.nodes.length,
+          fontSize: g.fontSize,
+          large: g.large,
+          foreground: g.foreground,
+          background: g.background,
+          samples: g.texts.slice(0, 5),
         },
-        guidelines: [{ kind: 'outline', rect: n.rect, color: 'bad' }],
+        guidelines: g.rects.map((r) => ({ kind: 'outline' as const, rect: r, color: 'bad' as const })),
       });
     }
 
@@ -66,10 +111,13 @@ export const contrast: Rule = {
  */
 function effectiveBackground(tree: LayoutTree, index: number): RGBA | null {
   const layers: RGBA[] = [];
-  let cursor = tree.nodes[index]?.parent ?? null;
+  // **From the element itself**, not from its parent. A button with an orange
+  // background and dark text is dark-on-orange; looking only at ancestors
+  // would measure it against the page and call it unreadable.
+  let cursor: number | null = index;
 
   while (cursor !== null && cursor !== undefined) {
-    const node = tree.nodes[cursor];
+    const node: LayoutNode | undefined = tree.nodes[cursor];
     if (!node) break;
     const bg = node.background;
     if (bg && bg.a > 0) {

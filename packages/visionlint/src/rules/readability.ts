@@ -1,4 +1,4 @@
-import type { Finding, LayoutNode, LayoutTree, Rule, RuleConfig } from '../ir.js';
+import type { Finding, LayoutNode, LayoutTree, Rect, Rule, RuleConfig } from '../ir.js';
 import { bottom, right } from '../format.js';
 import { hasText, isAncestor, labelOf, textNodes } from '../tree.js';
 
@@ -158,20 +158,58 @@ export const tap: Rule = {
   level: 'warn',
   needs: ['semantics'],
   run(tree: LayoutTree, cfg: RuleConfig): Finding[] {
-    const out: Finding[] = [];
+    // One root cause, one finding. A nav whose links are all 21px tall has
+    // one problem, not nine.
+    const groups = new Map<
+      string,
+      {
+        nodes: number[];
+        sels: string[];
+        rects: Rect[];
+        w: number;
+        h: number;
+      }
+    >();
+
     for (const n of tree.nodes) {
       if (!n.isControl) continue;
       // Inline links ride along with body text and are not touch targets
       // (WCAG 2.5.8 excludes them too).
       if (n.display === 'inline') continue;
-      if (n.rect.width >= cfg.minTapSize && n.rect.height >= cfg.minTapSize) continue;
+
+      const tooNarrow = n.rect.width < cfg.minTapSize;
+      const tooShort = n.rect.height < cfg.minTapSize;
+      if (!tooNarrow && !tooShort) continue;
+
+      const w = Math.round(n.rect.width);
+      const h = Math.round(n.rect.height);
+      const key = `${tooNarrow ? 'w' : ''}${tooShort ? 'h' : ''}|${w}|${h}`;
+      const g = groups.get(key);
+      if (g) {
+        g.nodes.push(n.index);
+        g.sels.push(n.sel ?? '');
+        g.rects.push(n.rect);
+      } else {
+        groups.set(key, { nodes: [n.index], sels: [n.sel ?? ''], rects: [n.rect], w, h });
+      }
+    }
+
+    const out: Finding[] = [];
+    for (const g of groups.values()) {
+      const parts: string[] = [];
+      if (g.w < cfg.minTapSize) parts.push(`宽只有 ${g.w}`);
+      if (g.h < cfg.minTapSize) parts.push(`高只有 ${g.h}`);
+      const what = parts.join('、');
       out.push({
         rule: 'tap',
         level: 'warn',
-        message: `可点区域只有 ${Math.round(n.rect.width)}×${Math.round(n.rect.height)}(${n.sel ?? labelOf(n)})`,
-        nodes: [n.index],
-        detail: { width: n.rect.width, height: n.rect.height },
-        guidelines: [{ kind: 'outline', rect: n.rect, color: 'bad' }],
+        message:
+          g.nodes.length === 1
+            ? `可点区域只有 ${g.w}×${g.h}(${g.sels[0]})`
+            : `${g.nodes.length} 处可点区域${what}(要 ${cfg.minTapSize}×${cfg.minTapSize})`,
+        nodes: g.nodes,
+        detail: { width: g.w, height: g.h, count: g.nodes.length, samples: g.sels.slice(0, 5) },
+        guidelines: g.rects.map((r) => ({ kind: 'outline' as const, rect: r, color: 'bad' as const })),
       });
     }
     return out;

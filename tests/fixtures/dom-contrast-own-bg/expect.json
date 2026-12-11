@@ -1,0 +1,6 @@
+{
+  "case": "dom-contrast-own-bg",
+  "input": "design.html",
+  "channel": "dom",
+  "findings": []
+}

@@ -10,13 +10,6 @@
 - 能力不足 → 该规则 **skipped 并说明**,不静默通过。
 - 输出顺序:findings 收集后由引擎统一全序排序(见 [IR 契约](ir.md))。
 
-## 规则分两族
-
-`layout` 是版面那套(对齐、网格、溢出……),`logo` 是图标那套(占多大、摆正没……)。
-**两族不能混**:量图标时跑版面那套,出来的全是「偏离 8px 网格 1.8px」这种废话。
-
-跑哪一族由 `cfg.scope` 决定(`vlint check --scope logo`)✓
-
 ## 配置项
 
 ```ts
@@ -45,7 +38,6 @@ export interface RuleConfig {
   gridUnit: number;          // 默认 8 (px)
   gridToleranceRatio: number;// 默认 0.01 (unit 的比例)
   gridCheckSize: boolean;    // 默认 false
-
   // 配色平衡
   colorMinShare: number;      // 小于这个占比的颜色不算「看得见」
   colorDominantMin: number;   // 主色至少要占画过的面积的这么多
@@ -55,17 +47,6 @@ export interface RuleConfig {
   contrastMinLarge: number;
   contrastLargeSize: number;
   contrastLargeBoldSize: number;
-
-  // logo —— 阈值都是从一批真图标里量的,不是拍脑袋
-  logoMinFill: number;       // 图形至少占画布的几成,默认 0.68
-  logoBleedEpsilon: number;  // 出画布多少算越界,默认 0.01
-  logoCenterTol: number;     // 偏离中心多少算没摆正,默认 0.08
-  logoMaxElements: number;   // 图元数上限,默认 10
-  logoMaxHues: number;       // 色相数上限,默认 4
-  logoMinFeature: number;    // 最小形状(画布最小边的倍数),默认 0.05
-  logoMinStroke: number;     // 最小笔画宽度(画布最小边的倍数),默认 0.04
-  scope: Scope;              // 跑哪一族,默认 layout
-
 }
 ```
 
@@ -79,6 +60,7 @@ export interface RuleConfig {
 1. 取所有满足 text 非空且 len > 1 的节点
 2. 排除 position === 'fixed'
 3. 按 x 排序,扫描线剪枝:对 i,只与 j > i 且 s[j].x < s[i].right 的比较
+   (同一「尺寸+方向」的合并成一条:一排 21px 高的导航链接是一个问题,不是九个)
 4. 跳过:同一节点 / 互为祖先(走 parent 链) / 任一方 coveredBy 非空
 5. **用行盒算交叠**:每个元素取 rects(行盒),没有就取 rect
    对 a 的每个行盒 × b 的每个行盒,取面积最大的那一对
@@ -189,13 +171,18 @@ export interface RuleConfig {
 算不出有效背景。
 
 ```
-1. 有效背景:从最近的祖先往上找第一个不透明背景;半透明的往下合成;
+1. **有效背景从元素自己开始往上找**,不是从父元素开始 ——
+   文字压的是它自己那块背景。橙底深字的按钮,量的是橙底;
+   只看祖先会把它算成深底深字(这是从 iconbase 上抓出来的真 bug)
+2. 找到第一个不透明背景就停;半透明的往下合成;
    最底下是页面自己的底色(tree.background)
-2. 找不到不透明底色 → 跳过(透明页面没有确定的背景,猜一个会给出胡话)
-3. 前景色也按 alpha 合成到背景上
-4. 对比度 = (L1+0.05)/(L2+0.05),L 是 WCAG 相对亮度
-5. 大字阈值:字号 >= 24,或 >= 18.66 且粗体 → 要 3:1;否则要 4.5:1
-6. 低于阈值 → 报
+3. 找不到不透明底色 → 跳过(透明页面没有确定的背景,猜一个会给出胡话)
+4. 前景色也按 alpha 合成到背景上
+5. 对比度 = (L1+0.05)/(L2+0.05),L 是 WCAG 相对亮度
+6. 大字阈值:字号 >= 24,或 >= 18.66 且粗体 → 要 3:1;否则要 4.5:1
+7. 低于阈值 → 报
+8. **同一个「前景+背景+阈值」只报一条**,元素列在 nodes 里。
+   一个根因一条 —— 64 个同样灰的字不是 64 个问题,是 1 个。
 ```
 
 ## 预设(不是规则)

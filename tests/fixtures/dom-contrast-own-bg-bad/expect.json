@@ -1,0 +1,8 @@
+{
+  "case": "dom-contrast-own-bg-bad",
+  "input": "design.html",
+  "channel": "dom",
+  "findings": [
+    { "rule": "contrast", "level": "error", "message": "「复制」对比度只有 1.06:1(要 4.5:1)" }
+  ]
+}
