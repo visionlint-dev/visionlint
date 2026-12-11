@@ -1,5 +1,5 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { isAbsolute, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
   applyIgnores,
@@ -17,8 +17,23 @@ import {
   type LintReport,
 } from '../index.js';
 import { collect } from './channels.js';
+import { parseSvg } from '../svg/index.js';
 import { formatReport, levelRank } from './report.js';
 import { loadRules } from './rules-loader.js';
+
+/** 目录下的 svg(递归)—— 量一批图标用 */
+function svgUnder(dir: string): string[] {
+  const out: string[] = [];
+  const walk = (d: string) => {
+    for (const e of readdirSync(d, { withFileTypes: true })) {
+      const p = join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name.toLowerCase().endsWith('.svg')) out.push(p);
+    }
+  };
+  walk(dir);
+  return out.sort();
+}
 
 const USAGE = `vlint —— 给设计 Agent 用的版面检查与 SVG 辅助线
 
@@ -183,6 +198,51 @@ export async function main(argv: string[]): Promise<void> {
   const fontPath = args.values.font as string | undefined;
   const font = fontPath ? new Uint8Array(readFileSync(resolve(fontPath))) : undefined;
 
+  // 目录:量一批图标 —— 一枚一枚量,汇总出来
+  const failOnEarly = (args.values['fail-on'] as string) ?? 'error';
+  const thresholdEarly = failOnEarly === 'none' ? -1 : levelRank(failOnEarly as Level);
+  if (statSync(args.input).isDirectory()) {
+    const files = svgUnder(args.input);
+    const reports = [];
+    for (const f of files) {
+      const bytes = readFileSync(f);
+      const t = await parseSvg(bytes, undefined, font);
+      const r = lint(t, cfg, f, {
+        only: splitList(args.values.only),
+        skip: splitList(args.values.skip),
+        extraRules,
+      });
+      if (ignores.length) r.findings = applyIgnores(r.findings, { ignore: ignores }, f, t);
+      reports.push(r);
+    }
+    const flagged = reports.filter((r) => r.findings.length);
+    if (args.values.json) {
+      const out = {
+        version: reports[0]?.version ?? 1,
+        channel: 'svg' as const,
+        file: args.input,
+        canvas: { width: 0, height: 0 },
+        findings: [],
+        skipped: [],
+        total: reports.length,
+        flagged: flagged.length,
+        reports,
+      };
+      process.stdout.write(`${JSON.stringify(out, null, 2)}\n`);
+    } else {
+      console.log(`量了 ${reports.length} 个文件,${flagged.length} 个有问题`);
+      for (const r of flagged) {
+        console.log(`\n${r.file}`);
+        for (const f of r.findings) console.log(`  [${f.level}] ${f.rule}  ${f.message}`);
+      }
+    }
+    const worst = reports.flatMap((r) => r.findings).reduce((m, f) => Math.max(m, levelRank(f.level)), -1);
+    if (worst >= thresholdEarly) process.exit(1);
+    return;
+  }
+
+
+  
   const { tree, engine } = await collect(args.input, {
     browser: {
       ...(viewport ? { viewport } : {}),
