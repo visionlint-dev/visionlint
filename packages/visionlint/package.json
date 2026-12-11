@@ -1,6 +1,6 @@
 {
   "name": "visionlint",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "type": "module",
   "description": "vlint — deterministic SVG guidelines and layout checks for design agents",
   "license": "MIT OR Apache-2.0",
