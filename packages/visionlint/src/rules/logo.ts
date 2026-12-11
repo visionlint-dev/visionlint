@@ -181,7 +181,7 @@ export const logoHues: Rule = {
  */
 function invisibleBelow(cfg: RuleConfig, tree: LayoutTree): number {
   const unit = Math.min(tree.canvas.width, tree.canvas.height);
-  return (1.5 * 24) / Math.max(cfg.logoAtSize, 1);
+  return (1.2 * 24) / Math.max(cfg.logoAtSize, 1);
 }
 
 /** 有细到看不见的东西 —— 在这个尺寸下看不见 */
