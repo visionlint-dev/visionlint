@@ -45,7 +45,10 @@ function hueOf(c: { r: number; g: number; b: number } | undefined): number | nul
   if (max === r) h = ((g - b) / d) % 6;
   else if (max === g) h = (b - r) / d + 2;
   else h = (r - g) / d + 4;
-  return Math.round(((((h * 60) + 360) % 360) / 30) * 30);
+  // 分桶到 30° 一档 —— 注意括号:先算角度,再分桶,别把 *30 落进 round 里
+  // (落进去就等于没分桶:198°/200°/204° 三个蓝会算成三个色相 ✗)
+  const deg = ((h * 60) + 360) % 360;
+  return Math.round(deg / 30) * 30;
 }
 
 /** 图形出了画布 —— 会被裁掉一截,这是硬错 */
