@@ -1,7 +1,7 @@
 {
   "name": "visionlint-workspace",
   "private": true,
-  "version": "0.3.2",
+  "version": "0.3.3",
   "type": "module",
   "description": "VisionLint \u2014 deterministic SVG guidelines & visual prompts for multimodal design agents",
   "license": "MIT OR Apache-2.0",

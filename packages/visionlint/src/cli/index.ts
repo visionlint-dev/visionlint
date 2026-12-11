@@ -237,7 +237,8 @@ export async function main(argv: string[]): Promise<void> {
       }
     }
     const worst = reports.flatMap((r) => r.findings).reduce((m, f) => Math.max(m, levelRank(f.level)), -1);
-    if (worst >= thresholdEarly) process.exit(1);
+    // 用 exitCode 而不是 exit —— process.exit 会把管道里没写完的截断 ✗(JSON 会缺尾巴)
+    if (worst >= thresholdEarly) process.exitCode = 1;
     return;
   }
 
@@ -310,5 +311,6 @@ export async function main(argv: string[]): Promise<void> {
   }
 
   const failing = report.findings.some((f) => levelRank(f.level) <= threshold && threshold >= 0);
-  if (threshold >= 0 && failing) process.exit(1);
+  // exitCode 而不是 exit —— process.exit 会把管道里没写完的截断 ✗(JSON 会缺尾巴)
+  if (threshold >= 0 && failing) process.exitCode = 1;
 }
