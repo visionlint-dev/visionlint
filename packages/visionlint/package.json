@@ -27,6 +27,7 @@
     "wasm",
     "fonts",
     "playground",
+    "skill",
     "src/probe/dom-extractor.js"
   ],
   "scripts": {

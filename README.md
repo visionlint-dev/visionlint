@@ -32,6 +32,16 @@ npx visionlint check ./design.svg
 npx playwright install chromium   # 可选
 ```
 
+## 三分钟上手
+
+完整版在 [`docs/getting-started.md`](docs/getting-started.md)。
+
+```sh
+npm i -g visionlint        # 提供 vlint 与 visionlint 两个命令
+vlint check ./design.svg
+vlint skill --out ~/.claude/skills/visionlint/SKILL.md   # 装进你自己的 agent
+```
+
 ## 用
 
 ```sh
@@ -165,7 +175,8 @@ vlint check ./design.svg --rules ./my-rules
 
 ## 给 Agent 用
 
-`SKILL.md` 是给 agent 看的用法。核心就一句:
+仓里有现成的 skill —— clone 下来就有(`.claude/skills/visionlint/`),或者
+`vlint skill` 打印出来自己装。核心就一句:
 
 > **You can't see pixels. Take the ruler.**
 

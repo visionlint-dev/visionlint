@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.3.3",
   "type": "module",
-  "description": "VisionLint \u2014 deterministic SVG guidelines & visual prompts for multimodal design agents",
+  "description": "VisionLint — deterministic SVG guidelines & visual prompts for multimodal design agents",
   "license": "MIT OR Apache-2.0",
   "repository": "https://github.com/visionlint-dev/visionlint",
   "workspaces": [
@@ -14,11 +14,12 @@
   },
   "scripts": {
     "build:wasm": "cd crates/visionlint-svg-core && cargo build --release --target wasm32-unknown-unknown --lib && mkdir -p ../../packages/visionlint/wasm && cp target/wasm32-unknown-unknown/release/visionlint_svg_core.wasm ../../packages/visionlint/wasm/",
-    "build": "npm run build:wasm && tsc --build packages/visionlint",
+    "build": "npm run build:wasm && npm run sync:skill && tsc --build packages/visionlint",
     "clean": "tsc --build --clean packages/visionlint",
     "test": "npm run build && node --test packages/visionlint/test/*.test.js",
     "pack": "npm pack -w packages/visionlint",
-    "lint:cases": "node ../mneme/scripts/check-cases.mjs"
+    "lint:cases": "node ../mneme/scripts/check-cases.mjs",
+    "sync:skill": "node scripts/sync-skill.mjs"
   },
   "devDependencies": {
     "typescript": "^5.9.2",

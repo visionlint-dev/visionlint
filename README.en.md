@@ -36,6 +36,16 @@ whether the page changed or the engine did.
 npx playwright install chromium   # optional
 ```
 
+## Three minutes
+
+The full version is [`docs/getting-started.md`](docs/getting-started.md).
+
+```sh
+npm i -g visionlint        # provides both `vlint` and `visionlint`
+vlint check ./design.svg
+vlint skill --out ~/.claude/skills/visionlint/SKILL.md   # drop it into your own agent
+```
+
 ## Use
 
 ```sh
@@ -156,7 +166,8 @@ different, or the rules?
 
 ## For agents
 
-`SKILL.en.md` is the agent-facing usage. The short version:
+There is a ready-made skill in the repository — clone it and it is there
+(`.claude/skills/visionlint/`), or print it with `vlint skill`. The short version:
 
 > **You can't see pixels. Take the ruler.**
 

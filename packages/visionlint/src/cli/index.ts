@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { fileURLToPath } from 'node:url';
 import {
   applyIgnores,
   lint,
@@ -42,6 +43,7 @@ const USAGE = `vlint —— 给设计 Agent 用的版面检查与 SVG 辅助线
   vlint check <输入>      检查一个设计稿(.svg / .html / 网址)
   vlint overlay <输入>    只出辅助线 SVG
   vlint rules             列出规则
+  vlint skill             打印 skill(装进你自己的 agent 用)
 
 选项:
   --json                  输出机器可读的 JSON
@@ -147,6 +149,22 @@ export async function main(argv: string[]): Promise<void> {
   }
 
   const extraRules = args.values.rules ? await loadRules(args.values.rules as string) : [];
+
+  if (args.command === 'skill') {
+    // 把 skill 打印出来,让人装进自己的 agent
+    const skill = readFileSync(
+      fileURLToPath(new URL('../../skill/SKILL.md', import.meta.url)),
+      'utf8',
+    );
+    const out = args.values.out as string | undefined;
+    if (out) {
+      writeFileSync(resolve(out), skill);
+      console.error(`skill 写到 ${resolve(out)}`);
+    } else {
+      process.stdout.write(skill);
+    }
+    return;
+  }
 
   if (args.command === 'rules') {
     for (const rule of [...RULES, ...extraRules]) {
