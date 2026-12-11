@@ -166,7 +166,7 @@ export async function main(argv: string[]): Promise<void> {
   if (panels) probe.panelSelectors = panels;
   if (offCanvas) probe.offCanvasSelectors = offCanvas;
 
-  const { tree } = await collect(args.input, {
+  const { tree, engine } = await collect(args.input, {
     browser: {
       ...(viewport ? { viewport } : {}),
       ...(args.values.chrome ? { chromePath: args.values.chrome as string } : {}),
@@ -178,6 +178,7 @@ export async function main(argv: string[]): Promise<void> {
     only: splitList(args.values.only),
     skip: splitList(args.values.skip),
   });
+  if (engine.browser) report.engine = { browser: engine.browser };
 
   if (ignores.length) {
     report.findings = applyIgnores(report.findings, { ignore: ignores }, args.input, tree);

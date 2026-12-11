@@ -38,6 +38,8 @@ export interface RawProbe {
   viewport: { width: number; height: number };
   devicePixelRatio: number;
   bodyClass: string;
+  /** the user agent of the browser that produced these numbers */
+  userAgent?: string;
   els: Array<Record<string, unknown>>;
 }
 

@@ -209,6 +209,9 @@
     viewport: { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight },
     devicePixelRatio: window.devicePixelRatio || 1,
     bodyClass: document.body ? document.body.className : '',
+    // Which engine produced these numbers. Two machines on different Chrome
+    // versions can legitimately disagree, and this is how you tell.
+    userAgent: navigator.userAgent,
     els,
   };
 })();

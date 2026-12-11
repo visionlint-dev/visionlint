@@ -94,6 +94,9 @@ image with rulers on it.
   device pixels.
 - `element#123` in a message means that element has neither an id nor text — use
   the `nodes` index to locate it.
+- **`engine.browser` in the JSON is the browser that produced the numbers.** When
+  two machines disagree, check it first: it may be a different engine version
+  rather than a rule change.
 
 ## More
 

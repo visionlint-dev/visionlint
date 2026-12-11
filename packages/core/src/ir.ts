@@ -184,6 +184,13 @@ export interface LintReport {
   version: number;
   channel: Channel;
   file: string;
+  /**
+   * Which engine produced the numbers.
+   *
+   * Two machines on different browser versions can legitimately disagree; this
+   * is how you tell that apart from a rule change.
+   */
+  engine?: { browser?: string };
   canvas: { width: number; height: number };
   findings: Finding[];
   skipped: { rule: string; reason: string }[];
