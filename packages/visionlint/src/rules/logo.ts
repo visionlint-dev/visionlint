@@ -84,7 +84,7 @@ export const logoBleed: Rule = {
 /** 图形太小 —— 24px 的格子里缩成一小块,认不出来 */
 export const logoSize: Rule = {
   id: 'logo-size',
-  level: 'warn',
+  level: 'info',
   needs: ['transform'],
   channels: ['svg'],
   scope: 'logo',
@@ -97,8 +97,8 @@ export const logoSize: Rule = {
     return [
       {
         rule: 'logo-size',
-        level: 'warn',
-        message: `图形只占画布的 ${(fill * 100).toFixed(0)}% —— 在 24px 的格子里缩得太小`,
+        level: 'info',
+        message: `图形只占画布的 ${(fill * 100).toFixed(0)}% —— ${cfg.logoAtSize}px 的格子里偏小(放大没问题)`,
         nodes: ink.leaves.map((n) => n.index),
         detail: { fill, minFill: cfg.logoMinFill, canvas: tree.canvas },
         guidelines: [
@@ -113,7 +113,7 @@ export const logoSize: Rule = {
 /** 没居中 —— 主体偏一边,一眼看上去「没摆正」 */
 export const logoCenter: Rule = {
   id: 'logo-center',
-  level: 'warn',
+  level: 'info',
   needs: ['transform'],
   channels: ['svg'],
   scope: 'logo',
@@ -129,7 +129,7 @@ export const logoCenter: Rule = {
     return [
       {
         rule: 'logo-center',
-        level: 'warn',
+        level: 'info',
         message: `主体偏了 ${off.toFixed(2)}px(横 ${dx.toFixed(2)} / 竖 ${dy.toFixed(2)})—— 看着没摆正`,
         nodes: ink.leaves.map((n) => n.index),
         detail: { dx, dy, tol },
@@ -143,34 +143,10 @@ export const logoCenter: Rule = {
   },
 };
 
-/** 细节太多 —— 每个细节缩到 24px 都糊成一团,不如没有 */
-export const logoDetail: Rule = {
-  id: 'logo-detail',
-  level: 'warn',
-  needs: ['transform'],
-  channels: ['svg'],
-  scope: 'logo',
-  run(tree: LayoutTree, cfg: RuleConfig): Finding[] {
-    const ink = inkOf(tree);
-    if (!ink) return [];
-    const n = ink.leaves.length;
-    if (n <= cfg.logoMaxElements) return [];
-    return [
-      {
-        rule: 'logo-detail',
-        level: 'warn',
-        message: `${n} 个图元 —— 缩到 24px 时细节会糊成一团`,
-        nodes: ink.leaves.map((x) => x.index),
-        detail: { elements: n, max: cfg.logoMaxElements },
-      },
-    ];
-  },
-};
-
 /** 颜色太杂 —— 小图标上多色相读不出主体 */
 export const logoHues: Rule = {
   id: 'logo-hues',
-  level: 'warn',
+  level: 'info',
   needs: ['transform'],
   channels: ['svg'],
   scope: 'logo',
@@ -187,7 +163,7 @@ export const logoHues: Rule = {
     return [
       {
         rule: 'logo-hues',
-        level: 'warn',
+        level: 'info',
         message: `${hues.size} 个色相 —— 小图标上多色相读不出主体`,
         nodes: ink.leaves.map((n) => n.index),
         detail: { hues: [...hues], max: cfg.logoMaxHues },
@@ -196,7 +172,19 @@ export const logoHues: Rule = {
   },
 };
 
-/** 有细到看不见的东西 —— 24px 下一根 0.6px 的线等于没有 */
+/**
+ * 这个尺寸下「看不见」的门槛(画布单位的倍数)。
+ *
+ * 图标不是只在一个大小上用:目录页 24px、架构图里 48px 或更大。
+ * 一根 1px 的线在 24px 下是半像素(等于没有),在 48px 下是两像素(清清楚楚)。
+ * 所以门槛跟着尺寸走 —— 同一枚图标,换个尺寸判定就不同 ✓
+ */
+function invisibleBelow(cfg: RuleConfig, tree: LayoutTree): number {
+  const unit = Math.min(tree.canvas.width, tree.canvas.height);
+  return (1.5 * 24) / Math.max(cfg.logoAtSize, 1);
+}
+
+/** 有细到看不见的东西 —— 在这个尺寸下看不见 */
 export const logoFine: Rule = {
   id: 'logo-fine',
   level: 'warn',
@@ -206,15 +194,14 @@ export const logoFine: Rule = {
   run(tree: LayoutTree, cfg: RuleConfig): Finding[] {
     const ink = inkOf(tree);
     if (!ink) return [];
-    const unit = Math.min(tree.canvas.width, tree.canvas.height);
-    const limit = cfg.logoMinFeature * unit;
+    const limit = invisibleBelow(cfg, tree);
     const thin = ink.leaves.filter((n) => Math.min(n.rect.width, n.rect.height) < limit);
     if (!thin.length) return [];
     return [
       {
         rule: 'logo-fine',
         level: 'warn',
-        message: `有 ${thin.length} 处细到 ${(limit / unit * 100).toFixed(1)}% 画布宽 —— 缩到 24px 就看不见了`,
+        message: `有 ${thin.length} 处细到 ${((limit / Math.min(tree.canvas.width, tree.canvas.height)) * 100).toFixed(1)}% 画布宽 —— ${cfg.logoAtSize}px 下看不见(放大就出来了)`,
         nodes: thin.map((n) => n.index),
         detail: {
           thin: thin.map((n) => ({ id: n.id, width: n.rect.width, height: n.rect.height })),
@@ -235,15 +222,14 @@ export const logoStroke: Rule = {
   run(tree: LayoutTree, cfg: RuleConfig): Finding[] {
     const ink = inkOf(tree);
     if (!ink) return [];
-    const unit = Math.min(tree.canvas.width, tree.canvas.height);
-    const limit = cfg.logoMinStroke * unit;
+    const limit = invisibleBelow(cfg, tree);
     const thin = ink.leaves.filter((n) => n.strokeWidth !== undefined && n.strokeWidth < limit);
     if (!thin.length) return [];
     return [
       {
         rule: 'logo-stroke',
         level: 'warn',
-        message: `有 ${thin.length} 处笔画细到 ${(limit / unit * 100).toFixed(1)}% 画布宽 —— 缩到 24px 就看不见了`,
+        message: `有 ${thin.length} 处笔画细到 ${((limit / Math.min(tree.canvas.width, tree.canvas.height)) * 100).toFixed(1)}% 画布宽 —— ${cfg.logoAtSize}px 下看不见(放大就出来了)`,
         nodes: thin.map((n) => n.index),
         detail: {
           thin: thin.map((n) => ({ id: n.id, strokeWidth: n.strokeWidth })),

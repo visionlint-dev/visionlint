@@ -58,6 +58,8 @@ export const DEFAULT_CONFIG: RuleConfig = {
   // 笔画:实测自绘那批的笔画中位数是 1.4px(24px 画布),一成在 1.0px 以下 ——
   // 低于 1.0px 的那笔缩到 24px 就真的没了 ✗
   logoMinStroke: 0.04,
+  // 默认按 24px 判(图标的目录页是那个大小);架构图里 48px —— 那些细笔画就看得见了
+  logoAtSize: 24,
 
   // 默认量版面;量图标时改成 logo —— 两族混着跑全是噪声
   scope: 'layout',

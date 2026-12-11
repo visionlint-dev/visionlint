@@ -50,6 +50,7 @@ const USAGE = `vlint —— 给设计 Agent 用的版面检查与 SVG 辅助线
   --out <路径>            结果写文件而不是 stdout
   --fail-on <级别>        none|info|warn|error,默认 error
   --scope <族>           layout|logo,默认 layout(图标用 logo)
+  --at <像素>            logo 族按多大的尺寸判(默认 24;架构图里用 48)
   --only <规则,规则>      只跑这几条
   --skip <规则,规则>      跳过这几条
   --grid <像素>           网格基准,默认 8
@@ -90,6 +91,7 @@ function parse(argv: string[]): Args {
       out: { type: 'string' },
       'fail-on': { type: 'string', default: 'error' },
       scope: { type: 'string' },
+      at: { type: 'string' },
       only: { type: 'string' },
       skip: { type: 'string' },
       grid: { type: 'string' },
@@ -202,6 +204,7 @@ export async function main(argv: string[]): Promise<void> {
   const ignoreFile = readJson<IgnoreConfig>(args.values.ignore as string | undefined);
   if (ignoreFile?.ignore) ignores = [...ignores, ...ignoreFile.ignore];
   if (args.values.scope !== undefined) overrides.scope = args.values.scope as 'layout' | 'logo';
+  if (args.values.at !== undefined) overrides.logoAtSize = Number(args.values.at);
   if (args.values.grid !== undefined) overrides.gridUnit = Number(args.values.grid);
   if (args.values.tolerance !== undefined) overrides.alignTolerance = Number(args.values.tolerance);
   const cfg = makeConfig(overrides);

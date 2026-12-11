@@ -4,7 +4,7 @@ import { colorRatio } from './color.js';
 import { contrast } from './contrast.js';
 import { grid } from './grid.js';
 import { hues, jump, overflow, overlap, tap, tiny, truncated } from './readability.js';
-import { logoBleed, logoCenter, logoDetail, logoFine, logoHues, logoSize, logoStroke } from './logo.js';
+import { logoBleed, logoCenter, logoFine, logoHues, logoSize, logoStroke } from './logo.js';
 
 /**
  * The v0.1 rule set.
@@ -35,7 +35,6 @@ export const RULES: Rule[] = [
   logoBleed,
   logoSize,
   logoCenter,
-  logoDetail,
   logoHues,
   logoFine,
   logoStroke,
@@ -43,5 +42,5 @@ export const RULES: Rule[] = [
 
 export {
   align, alignTop, colorRatio, contrast, grid, hues, jump, overflow, overlap, tap, tiny, truncated,
-  logoBleed, logoSize, logoCenter, logoDetail, logoHues, logoFine, logoStroke,
+  logoBleed, logoSize, logoCenter, logoHues, logoFine, logoStroke,
 };

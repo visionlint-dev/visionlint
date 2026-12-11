@@ -233,6 +233,8 @@ export interface RuleConfig {
   logoMinFeature: number;
   /** 最小笔画宽度(画布最小边的倍数)—— 比这更细的线等于没有 */
   logoMinStroke: number;
+  /** 按多大的尺寸来判(px)。图标会用在不同大小上 —— 24px 的列表里糊的东西,48px 的图里清清楚楚。 */
+  logoAtSize: number;
 
   /** 跑哪一族规则:版面(layout)还是图标(logo) */
   scope: Scope;

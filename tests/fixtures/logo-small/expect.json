@@ -4,6 +4,10 @@
   "channel": "svg",
   "scope": "logo",
   "findings": [
-    { "rule": "logo-size", "level": "warn", "message": "图形只占画布的 25% —— 在 24px 的格子里缩得太小" }
+    {
+      "rule": "logo-size",
+      "level": "info",
+      "message": "图形只占画布的 25% —— 24px 的格子里偏小(放大没问题)"
+    }
   ]
 }
