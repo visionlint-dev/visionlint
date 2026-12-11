@@ -72,6 +72,7 @@ export function toTree(raw: RawProbe): LayoutTree {
     version: IR_VERSION,
     channel: 'dom',
     canvas: { width: raw.viewport.width, height: raw.viewport.height },
+    ...(raw.pageBackground ? { background: raw.pageBackground } : {}),
     capabilities,
     nodes,
   };

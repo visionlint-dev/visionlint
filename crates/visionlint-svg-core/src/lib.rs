@@ -26,14 +26,22 @@ static BUNDLED_FONT: &[u8] = include_bytes!("../fonts/Inter-Regular-Subset.ttf")
 
 const FONT_KEY: usvg::FontKey = usvg::FontKey(1);
 
-/// A resolver that always hands back the bundled face.
+/// A resolver that always hands back one face.
 ///
 /// The document may ask for `Helvetica Neue` or `Noto Sans CJK`; we answer with
-/// the one face we ship. That keeps text metrics identical on every machine,
-/// which is the whole point of a deterministic tool.
-pub struct BundledFont;
+/// the one face we were given. That keeps text metrics identical on every
+/// machine, which is the whole point of a deterministic tool.
+pub struct OneFont {
+    data: Vec<u8>,
+}
 
-impl usvg::FontResolver for BundledFont {
+impl Default for OneFont {
+    fn default() -> Self {
+        OneFont { data: BUNDLED_FONT.to_vec() }
+    }
+}
+
+impl usvg::FontResolver for OneFont {
     fn select_font(&self, _font: &usvg::Font) -> Option<usvg::FontKey> {
         Some(FONT_KEY)
     }
@@ -43,7 +51,7 @@ impl usvg::FontResolver for BundledFont {
     }
 
     fn load(&self, _key: usvg::FontKey) -> Option<usvg::FontData> {
-        Some(usvg::FontData::new(BUNDLED_FONT.to_vec(), 0))
+        Some(usvg::FontData::new(self.data.clone(), 0))
     }
 }
 
@@ -111,11 +119,24 @@ pub struct IrTree {
     pub nodes: Vec<IrNode>,
 }
 
-/// Parse an SVG document and return the IR.
+/// Parse an SVG document and return the IR, measuring text with the bundled
+/// face.
 pub fn parse_svg(data: &[u8]) -> Result<IrTree, String> {
+    parse_svg_with_font(data, None)
+}
+
+/// Parse an SVG document, measuring text with a given font.
+///
+/// The bundled face is Latin only, so Chinese or Japanese text would be
+/// measured as empty boxes without this. Pass the bytes of a font that
+/// covers the script you care about.
+pub fn parse_svg_with_font(data: &[u8], font: Option<&[u8]>) -> Result<IrTree, String> {
     let opt = usvg::Options::default();
+    let resolver = OneFont {
+        data: font.map(|f| f.to_vec()).unwrap_or_else(|| BUNDLED_FONT.to_vec()),
+    };
     let resolvers = usvg::Resolvers {
-        font: &BundledFont,
+        font: &resolver,
         ..usvg::Resolvers::default()
     };
 

@@ -29,6 +29,20 @@ export const DEFAULT_CONFIG: RuleConfig = {
   gridUnit: 8,
   gridToleranceRatio: 0.01,
   gridCheckSize: false,
+
+  // colour balance — below colorMinShare a colour is not "visible"
+  colorMinShare: 0.02,
+  colorDominantMin: 0.4,
+  colorMaxKinds: 4,
+
+  // safe margin
+  safeMargin: 16,
+
+  // WCAG AA contrast
+  contrastMinNormal: 4.5,
+  contrastMinLarge: 3,
+  contrastLargeSize: 24,
+  contrastLargeBoldSize: 18.66,
 };
 
 export type ConfigOverrides = Partial<RuleConfig>;

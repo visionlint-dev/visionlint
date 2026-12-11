@@ -8,7 +8,9 @@ import {
   mergeIntoDesign,
   renderOverlay,
   renderOverlayBody,
+  PRESETS,
   RULES,
+  findPreset,
   type ConfigOverrides,
   type IgnoreConfig,
   type Level,
@@ -16,6 +18,7 @@ import {
 } from '../index.js';
 import { collect } from './channels.js';
 import { formatReport, levelRank } from './report.js';
+import { loadRules } from './rules-loader.js';
 
 const USAGE = `vlint —— 给设计 Agent 用的版面检查与 SVG 辅助线
 
@@ -37,6 +40,9 @@ const USAGE = `vlint —— 给设计 Agent 用的版面检查与 SVG 辅助线
   --width <像素>          浏览器视口宽(HTML 通道)
   --height <像素>         浏览器视口高
   --chrome <路径>         指定浏览器
+  --rules <目录>          从目录加载外部规则(.mjs / .js)
+  --font <路径>           用指定的字体度量文字(内置字体只有拉丁字符)
+  --preset <名字>         辅助线预设:golden-spiral / icon-grid
   --panel <选择器,选择器>  视作浮层面板的选择器
   --off-canvas <选择器,选择器>  关闭时停在视口外的容器(侧抽屉之类)
   --for-ai                把辅助线并进设计稿(给视觉模型看)
@@ -74,6 +80,9 @@ function parse(argv: string[]): Args {
       chrome: { type: 'string' },
       panel: { type: 'string' },
       'off-canvas': { type: 'string' },
+      rules: { type: 'string' },
+      preset: { type: 'string' },
+      font: { type: 'string' },
       'for-ai': { type: 'boolean', default: false },
       'show-grid': { type: 'boolean', default: false },
       help: { type: 'boolean', default: false },
@@ -119,10 +128,12 @@ export async function main(argv: string[]): Promise<void> {
     return;
   }
 
+  const extraRules = args.values.rules ? await loadRules(args.values.rules as string) : [];
+
   if (args.command === 'rules') {
-    for (const rule of RULES) {
+    for (const rule of [...RULES, ...extraRules]) {
       const scope = rule.channels ? rule.channels.join('/') : 'all';
-      console.log(`${rule.id.padEnd(12)} ${rule.level.padEnd(6)} ${scope.padEnd(8)} ${rule.needs.join(', ') || '-'}`);
+      console.log(`${rule.id.padEnd(16)} ${rule.level.padEnd(6)} ${scope.padEnd(8)} ${rule.needs.join(', ') || '-'}`);
     }
     return;
   }
@@ -166,17 +177,22 @@ export async function main(argv: string[]): Promise<void> {
   if (panels) probe.panelSelectors = panels;
   if (offCanvas) probe.offCanvasSelectors = offCanvas;
 
+  const fontPath = args.values.font as string | undefined;
+  const font = fontPath ? new Uint8Array(readFileSync(resolve(fontPath))) : undefined;
+
   const { tree, engine } = await collect(args.input, {
     browser: {
       ...(viewport ? { viewport } : {}),
       ...(args.values.chrome ? { chromePath: args.values.chrome as string } : {}),
     },
     probe,
+    ...(font ? { font } : {}),
   });
 
   const report = lint(tree, cfg, args.input, {
     only: splitList(args.values.only),
     skip: splitList(args.values.skip),
+    extraRules,
   });
   if (engine.browser) report.engine = { browser: engine.browser };
 
@@ -185,9 +201,14 @@ export async function main(argv: string[]): Promise<void> {
   }
 
   if (args.command === 'overlay') {
+    const preset = args.values.preset ? findPreset(args.values.preset as string) : undefined;
+    if (args.values.preset && !preset) {
+      throw new Error(`没有这个预设:${args.values.preset}(有 ${PRESETS.map((p) => p.id).join(' / ')})`);
+    }
     const options = {
       showGrid: !!args.values['show-grid'],
       gridUnit: cfg.gridUnit,
+      guides: preset ? preset.guides(tree) : undefined,
     };
     let svg: string;
     if (args.values['for-ai'] && /\.svg$/i.test(args.input)) {

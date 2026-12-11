@@ -107,6 +107,14 @@ export interface LayoutTree {
   version: number;
   channel: Channel;
   canvas: { width: number; height: number };
+  /**
+   * The page's own background, when there is one.
+   *
+   * It is set on <body> or <html>, which are not elements of the tree, so it
+   * has to be carried separately — without it every piece of text looks like
+   * it is floating on nothing.
+   */
+  background?: RGBA;
   capabilities: Capabilities;
   nodes: LayoutNode[];
 }
@@ -139,7 +147,9 @@ export type Guideline =
   | { kind: 'ruler'; axis: 'x' | 'y'; from: number; to: number; at: number; label: string }
   | { kind: 'label'; x: number; y: number; text: string; color: 'ok' | 'bad' | 'neutral' }
   | { kind: 'outline'; rect: Rect; color: 'ok' | 'bad' | 'neutral' }
-  | { kind: 'grid'; axis: 'x' | 'y'; pos: number };
+  | { kind: 'grid'; axis: 'x' | 'y'; pos: number }
+  /** 一条自由形状的路径(黄金螺旋之类) */
+  | { kind: 'path'; d: string; color: 'ok' | 'bad' | 'neutral'; width?: number };
 
 /** A rule is a pure function. No fs, no npm, no clock, no globals. */
 export interface Rule {
@@ -178,6 +188,17 @@ export interface RuleConfig {
   gridUnit: number;
   gridToleranceRatio: number;
   gridCheckSize: boolean;
+  // colour balance
+  colorMinShare: number;
+  colorDominantMin: number;
+  colorMaxKinds: number;
+  // safe margin (the example rule ships with the docs)
+  safeMargin: number;
+  // contrast
+  contrastMinNormal: number;
+  contrastMinLarge: number;
+  contrastLargeSize: number;
+  contrastLargeBoldSize: number;
 }
 
 export interface LintReport {

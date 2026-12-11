@@ -33,11 +33,6 @@
     if (v) visibleEls.push({ el, ...v });
   }
 
-  // Indices are positions in the visible list, so parents and panels refer to
-  // the same numbering the IR uses.
-  const idx = new Map();
-  visibleEls.forEach((entry, i) => idx.set(entry.el, i));
-
   const inScroller = (el) => {
     let e = el.parentElement;
     while (e && e !== document.body) {
@@ -68,6 +63,14 @@
     }
     return false;
   };
+
+  // The off-canvas subtree is dropped before anything is numbered, so the
+  // indices below line up with the IR. Numbering first and filtering later
+  // would leave every parent pointing at the wrong node.
+  const kept = visibleEls.filter((entry) => !insideOffCanvas(entry.el));
+
+  const idx = new Map();
+  kept.forEach((entry, i) => idx.set(entry.el, i));
 
   const panels = [];
   for (const sel of CONFIG.panelSelectors || []) {
@@ -142,9 +145,7 @@
     return 'unknown';
   };
 
-  const els = visibleEls
-    .filter((entry) => !insideOffCanvas(entry.el))
-    .map((entry, i) => {
+  const els = kept.map((entry, i) => {
     const { el, cs, r } = entry;
     const own = ownText(el);
     const coveredBy = [];
@@ -205,10 +206,24 @@
     };
   });
 
+  // The page's own background. It is set on <body> or <html>, neither of
+  // which is in the element list, and without it every piece of text looks
+  // like it is floating on nothing.
+  let pageBackground = null;
+  for (const root of [document.body, document.documentElement]) {
+    if (!root) continue;
+    const c = parseColor(getComputedStyle(root).backgroundColor);
+    if (c && c.a > 0) {
+      pageBackground = c;
+      break;
+    }
+  }
+
   return {
     viewport: { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight },
     devicePixelRatio: window.devicePixelRatio || 1,
     bodyClass: document.body ? document.body.className : '',
+    pageBackground,
     // Which engine produced these numbers. Two machines on different Chrome
     // versions can legitimately disagree, and this is how you tell.
     userAgent: navigator.userAgent,

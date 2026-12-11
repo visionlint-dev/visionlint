@@ -100,8 +100,49 @@ A worked example lives in [`examples/nameprice.json`](examples/nameprice.json).
 | `grid` | warn | a position misses the base grid (SVG channel) |
 | `jump` | info | font size jumps a tier |
 | `hues` | info | too many hues on one screen |
+| `color-60-30-10` | info | no dominant colour, or too many colours |
+| `contrast` | error | text contrast misses WCAG AA (DOM channel) |
 
 Definitions and thresholds: [`docs/specs/rules.md`](docs/specs/rules.md).
+
+## Guideline presets
+
+A preset is not a rule — rules find problems, presets show you where to look:
+
+```sh
+vlint overlay ./design.svg --preset golden-spiral --out spiral.svg
+vlint overlay ./design.svg --preset icon-grid --out grid.svg
+```
+
+**golden-spiral** draws the logarithmic golden spiral (length times φ every quarter
+turn); **icon-grid** draws a ten by ten unit grid with the 20/20/30/30/60 key
+squares marked.
+
+## Writing your own rule
+
+A rule is a pure function from the collected tree to findings. The whole
+contract is `defineRule`:
+
+```js
+import { defineRule } from 'visionlint';
+
+export default defineRule({
+  id: 'safe-margin',
+  level: 'warn',
+  needs: [],
+  run(tree, cfg) {
+    return [];
+  },
+});
+```
+
+```sh
+vlint check ./design.svg --rules ./my-rules
+```
+
+A rule **must not touch the filesystem, npm, the clock or global state** — that
+is what makes the same rule produce the same answer in the terminal, at the edge
+and in a browser. Full guide and a worked example: [`docs/rules.md`](docs/rules.md).
 
 ## Determinism
 
@@ -122,6 +163,12 @@ different, or the rules?
 The JSON output carries the node indices, the measured evidence, and the
 guidelines to draw for every finding, so it can be turned straight into edits.
 
+## Try it in a browser
+
+[x-cmd.com/visionlint/playground](https://x-cmd.com/visionlint/playground/) — drop
+an SVG in and see the guidelines straight away. **It runs the same core**: the wasm
+module parses, the same rules judge, the same renderer draws.
+
 ## Repository layout
 
 ```
@@ -130,7 +177,17 @@ packages/visionlint/     one npm package, four directories
   src/probe/          DOM channel: in-page probe + Chrome CDP driver
   src/svg/            SVG channel: the usvg wasm module
   src/cli/            the vlint command
+  playground/         the browser version (native ES modules, no bundler)
 crates/                Rust: the usvg collection layer (native and wasm, one source)
+```
+
+## Fonts for other scripts
+
+The bundled face covers Latin only — Chinese would be measured as empty boxes.
+Give it a font that covers the script you care about:
+
+```sh
+vlint check ./design.svg --font /path/to/NotoSansSC.ttf
 ```
 
 ## Licence

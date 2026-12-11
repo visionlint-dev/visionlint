@@ -9,6 +9,12 @@
 export interface SvgExports {
   memory: WebAssembly.Memory;
   vlint_svg_parse(ptr: number, len: number): number;
+  vlint_svg_parse_with_font(
+    ptr: number,
+    len: number,
+    fontPtr: number,
+    fontLen: number,
+  ): number;
   vlint_svg_free(ptr: number): void;
 }
 
@@ -36,7 +42,11 @@ async function defaultWasmBytes(): Promise<Uint8Array> {
 }
 
 /** Call the module with SVG bytes and get JSON back. */
-export function parseSvgBytes(instance: WebAssembly.Instance, svg: Uint8Array): string {
+export function parseSvgBytes(
+  instance: WebAssembly.Instance,
+  svg: Uint8Array,
+  font?: Uint8Array,
+): string {
   const exports = instance.exports as unknown as SvgExports;
   const memory = exports.memory;
 
@@ -51,7 +61,16 @@ export function parseSvgBytes(instance: WebAssembly.Instance, svg: Uint8Array): 
   const base = memory.buffer.byteLength - needed;
   new Uint8Array(memory.buffer).set(svg, base);
 
-  const outPtr = exports.vlint_svg_parse(base, needed);
+  let outPtr: number;
+  if (font && font.length) {
+    const fontBytes = font.length;
+    memory.grow(Math.ceil(fontBytes / 65536));
+    const fontBase = memory.buffer.byteLength - fontBytes;
+    new Uint8Array(memory.buffer).set(font, fontBase);
+    outPtr = exports.vlint_svg_parse_with_font(base, needed, fontBase, fontBytes);
+  } else {
+    outPtr = exports.vlint_svg_parse(base, needed);
+  }
   if (!outPtr) throw new Error('SVG 解析器没有返回结果');
 
   const view = new DataView(memory.buffer);

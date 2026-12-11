@@ -39,6 +39,9 @@ warn — it looks off
 info — style advice
   jump        font size jumps a tier
   hues        too many hues on one screen
+  color-60-30-10  no dominant colour, or too many colours
+error — WCAG AA
+  contrast    text contrast against its effective background (DOM channel)
 
 ## Rules for reading the output
 
@@ -48,6 +51,20 @@ info — style advice
 - Coordinates are in user space.
 - Every finding carries the node indices, the measured numbers, and the
   guidelines to draw.
+
+## Guideline presets
+
+    vlint overlay ./design.svg --preset golden-spiral --out spiral.svg
+    vlint overlay ./design.svg --preset icon-grid --out grid.svg
+
+A preset draws what to look at; a rule finds what is wrong.
+
+## Writing your own rule
+
+    vlint check ./design.svg --rules ./my-rules
+
+A rule is a pure function from the collected tree to findings — no filesystem,
+no npm, no clock, no globals.
 
 ## Exemptions
 
@@ -62,6 +79,7 @@ False positives are the death of this class of tool. Exemptions are data:
 - IR contract: https://github.com/visionlint-dev/visionlint/blob/main/docs/specs/ir.md
 - Agent skill: https://github.com/visionlint-dev/visionlint/blob/main/SKILL.md
 - Site: https://x-cmd.com/visionlint
+- Playground: https://x-cmd.com/visionlint/playground/
 
 ## Licence
 

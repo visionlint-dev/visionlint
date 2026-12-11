@@ -106,6 +106,13 @@ export interface LayoutTree {
   channel: Channel;
   /** 用户空间画布尺寸 */
   canvas: { width: number; height: number };
+  /**
+   * 页面自己的底色。
+   *
+   * 它设在 <body> 或 <html> 上,而这两个不是树的节点,所以要单独带。
+   * 没有它,每段文字都像浮在空气里 —— 对比度判定会全部跳过。
+   */
+  background?: RGBA;
   capabilities: Capabilities;
   nodes: LayoutNode[];
 }
@@ -215,3 +222,5 @@ export interface LintReport {
 | 缺字体时 `<text>` 被整个丢掉 | 自带字体 + 自写 resolver,永远返回一个字体 |
 | `tiny_skia_path::Rect` 字段私有 | 自己定义 Rect(本文的 Rect) |
 | inline 元素换行后 bbox 是行盒的并集 | 重叠判定改用 `getClientRects()` 的行盒 |
+| `body` / `html` 不在 `body *` 的采集范围里 | 页面底色单独采,放进 `tree.background` |
+| off-canvas 过滤后下标会错位 | **先过滤再编号** —— 否则 parent 全指向错的节点 |

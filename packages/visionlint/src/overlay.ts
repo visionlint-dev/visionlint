@@ -29,6 +29,8 @@ export interface OverlayOptions {
   gridUnit?: number;
   /** which findings to draw */
   levels?: Array<'error' | 'warn' | 'info'>;
+  /** a preset's guides — the things to look at, not the things that are wrong */
+  guides?: Guideline[];
 }
 
 export function renderOverlayBody(
@@ -54,17 +56,21 @@ export function renderOverlayBody(
     }
   }
 
+  for (const g of options.guides ?? []) {
+    parts.push(renderGuideline(g, tree));
+  }
+
   for (const f of findings) {
     if (!wanted.has(f.level)) continue;
     for (const g of f.guidelines ?? []) {
-      parts.push(renderGuideline(g));
+      parts.push(renderGuideline(g, tree));
     }
   }
 
   return parts.join('\n');
 }
 
-function renderGuideline(g: Guideline): string {
+function renderGuideline(g: Guideline, tree: LayoutTree): string {
   switch (g.kind) {
     case 'line': {
       const [x1, y1, x2, y2] =
@@ -102,8 +108,20 @@ function renderGuideline(g: Guideline): string {
         `<rect x="${fmtNum(r.x)}" y="${fmtNum(r.y)}" width="${fmtNum(r.width)}" height="${fmtNum(r.height)}" fill="none" stroke="${color}" stroke-width="${LINE_WIDTH}"/>`
       );
     }
-    case 'grid':
-      return '';
+    case 'grid': {
+      const w = tree.canvas.width;
+      const h = tree.canvas.height;
+      const [x1, y1, x2, y2] = g.axis === 'x' ? [g.pos, 0, g.pos, h] : [0, g.pos, w, g.pos];
+      return `<line x1="${fmtNum(x1)}" y1="${fmtNum(y1)}" x2="${fmtNum(x2)}" y2="${fmtNum(y2)}" stroke="${COLORS.neutral}" stroke-width="${GRID_WIDTH}" stroke-opacity="0.25"/>`;
+    }
+    case 'path': {
+      const color = COLORS[g.color];
+      const w = g.width ?? 1.5;
+      return (
+        `<path d="${g.d}" fill="none" stroke="${COLORS.halo}" stroke-width="${w + 2}" stroke-opacity="0.65"/>` +
+        `<path d="${g.d}" fill="none" stroke="${color}" stroke-width="${w}"/>`
+      );
+    }
   }
 }
 

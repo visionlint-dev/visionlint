@@ -1,5 +1,7 @@
 import type { Rule } from '../ir.js';
 import { align, alignTop } from './align.js';
+import { colorRatio } from './color.js';
+import { contrast } from './contrast.js';
 import { grid } from './grid.js';
 import { hues, jump, overflow, overlap, tap, tiny, truncated } from './readability.js';
 
@@ -25,6 +27,8 @@ export const RULES: Rule[] = [
   // style — subjective suggestions
   jump,
   hues,
+  colorRatio,
+  contrast,
 ];
 
-export { align, alignTop, grid, hues, jump, overflow, overlap, tap, tiny, truncated };
+export { align, alignTop, colorRatio, contrast, grid, hues, jump, overflow, overlap, tap, tiny, truncated };

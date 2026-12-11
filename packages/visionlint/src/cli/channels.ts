@@ -10,6 +10,8 @@ export type Channel = 'svg' | 'dom';
 export interface CollectOptions {
   browser?: BrowserOptions;
   probe?: ProbeConfig;
+  /** a font to measure text with, for scripts the bundled face does not cover */
+  font?: Uint8Array;
 }
 
 /** Which engine produced the numbers, so a disagreement can be explained. */
@@ -40,7 +42,7 @@ export async function collect(
 
   if (/\.svg$/i.test(input)) {
     const bytes = readFileSync(resolve(input));
-    const tree = await parseSvg(bytes);
+    const tree = await parseSvg(bytes, undefined, options.font);
     return { tree, channel: 'svg', engine: {} };
   }
 

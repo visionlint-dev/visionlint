@@ -32,6 +32,15 @@ vlint rules
 `--json` 的每条 finding 带:`rule`、`level`、`message`、`nodes`(节点下标)、
 `detail`(量出来的证据)、`guidelines`(要画的辅助线)。**这些下标可以直接用来改代码。**
 
+## 两条通道
+
+| 输入 | 走哪条路 |
+|---|---|
+| `.svg` | usvg(wasm)—— 精确包围盒、变换、描边 |
+| `.html` / 网址 | 无头 Chrome(CDP)—— getBoundingClientRect + getComputedStyle + 语义 |
+
+两条通道吐同一份几何树,**规则只有一套**。
+
 ## 三级严重度
 
 | 级别 | 意思 | 例子 |
@@ -58,22 +67,21 @@ vlint check <输入> --config visionlint.config.json
 
 ## 检查网页需要浏览器
 
-用**版本钉住的 Chromium**,否则结果随你机器上的 Chrome 版本变:
+**系统 Chrome 就够**(`--chrome /path/to/chrome` 可以指定别的)。
 
-```sh
-npx playwright install chromium
-```
+只有在 **CI 里做回归对比** 时才需要版本钉住的 Chromium —— 同一份代码隔天跑,浏览器升级了
+结果就会变,分不清是页面改了还是引擎变了。报告里的 `engine.browser` 记着引擎版本。
 
-指定别的浏览器:`--chrome /path/to/chrome`。
-
-## 给视觉模型用
+## 想让 VLM 看
 
 ```sh
 vlint overlay design.svg --for-ai --out merged.svg
 ```
 
-把辅助线**并进设计稿**(画在最上层,底下垫一圈半透明白色光晕,任何底色上都看得见),
+辅助线**并进设计稿**(画在最上层,底下垫一圈半透明白色光晕,任何底色上都看得见),
 产出一张"带刻度的图"喂给模型。
+
+**浏览器里也有**:x-cmd.com/visionlint/playground —— 拖个 SVG 进去当场看,跑的是同一份核心。
 
 ## 判断输出的时候
 
@@ -84,7 +92,28 @@ vlint overlay design.svg --for-ai --out merged.svg
 - **JSON 里的 `engine.browser` 是跑出这些数的浏览器版本。** 两台机器结果不一样时先看这个 ——
   可能是引擎版本不同,不是规则变了。
 
+## 写自己的规则
+
+```js
+import { defineRule } from 'visionlint';
+
+export default defineRule({
+  id: 'my-rule',
+  level: 'warn',
+  needs: [],
+  run(tree, cfg) { return []; },
+});
+```
+
+```sh
+vlint check design.svg --rules ./my-rules
+```
+
+**规则必须是纯函数** —— 不碰 fs / npm / 时钟 / 全局状态。这样同一份规则在终端、边缘、
+浏览器里跑出来一样,将来也能原样搬进单文件二进制。详见 [`docs/rules.md`](docs/rules.md)。
+
 ## 更多
 
 - 规则定义与容差:[`docs/specs/rules.md`](docs/specs/rules.md)
+- 写规则:[`docs/rules.md`](docs/rules.md)
 - IR 契约(采集层与判定层之间):[`docs/specs/ir.md`](docs/specs/ir.md)

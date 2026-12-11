@@ -40,6 +40,8 @@ export interface RawProbe {
   bodyClass: string;
   /** the user agent of the browser that produced these numbers */
   userAgent?: string;
+  /** the page's own background, when it has one */
+  pageBackground?: { r: number; g: number; b: number; a: number };
   els: Array<Record<string, unknown>>;
 }
 

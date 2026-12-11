@@ -38,6 +38,15 @@ export interface RuleConfig {
   gridUnit: number;          // 默认 8 (px)
   gridToleranceRatio: number;// 默认 0.01 (unit 的比例)
   gridCheckSize: boolean;    // 默认 false
+  // 配色平衡
+  colorMinShare: number;      // 小于这个占比的颜色不算「看得见」
+  colorDominantMin: number;   // 主色至少要占画过的面积的这么多
+  colorMaxKinds: number;      // 超过这么多颜色就报
+  // WCAG AA
+  contrastMinNormal: number;
+  contrastMinLarge: number;
+  contrastLargeSize: number;
+  contrastLargeBoldSize: number;
 }
 ```
 
@@ -140,6 +149,43 @@ export interface RuleConfig {
 
 **要点**:位置检查是主判定(与设计师直觉一致:"所有东西都从 8px 网格起")。
 尺寸检查是弱信号,默认关。浮点容差必须给 —— 贝塞尔包围盒几乎不会正好等于 16.0。
+
+### `color-60-30-10` — info
+
+```
+1. 收集每个带背景色的节点的面积(节点自身的 rect 面积)
+   跳过与父节点同色的节点(同色套同色不增加颜色)
+2. **占比按「画过的总面积」归一化,不是按画布。**
+   空画布不是配色问题 —— 要判的是「你用的这些颜色之间怎么分」
+3. 占比小于 colorMinShare 的颜色不算「看得见」
+4. 最大占比 < colorDominantMin → 报「没有主色压住场面」
+5. 看得见的颜色数 > colorMaxKinds → 报「颜色太多」
+```
+
+**不判「主色太重」** —— 单色是合法选择,不是缺陷。
+
+### `contrast` — error
+
+**只跑 DOM 通道。** 矢量设计里没有层叠,文字底下的形状是兄弟节点不是祖先,
+算不出有效背景。
+
+```
+1. 有效背景:从最近的祖先往上找第一个不透明背景;半透明的往下合成;
+   最底下是页面自己的底色(tree.background)
+2. 找不到不透明底色 → 跳过(透明页面没有确定的背景,猜一个会给出胡话)
+3. 前景色也按 alpha 合成到背景上
+4. 对比度 = (L1+0.05)/(L2+0.05),L 是 WCAG 相对亮度
+5. 大字阈值:字号 >= 24,或 >= 18.66 且粗体 → 要 3:1;否则要 4.5:1
+6. 低于阈值 → 报
+```
+
+## 预设(不是规则)
+
+预设不进 findings,直接画辅助线。`renderOverlay` 多收一个 `guides` 参数。
+
+- `golden-spiral` —— 对数螺旋 r = a·e^(bθ),b = ln φ /(π/2)。
+  这是设计工具里「黄金螺旋」的实际画法。
+- `icon-grid` —— 10×10 单位网格,标出 20/20/30/30/60 几个关键方块。
 
 ## 豁免
 

@@ -39,6 +39,48 @@ pub unsafe extern "C" fn vlint_svg_parse(ptr: *const u8, len: usize) -> *mut u8 
     out
 }
 
+/// Parse an SVG with a caller-supplied font, for scripts the bundled face
+/// does not cover.
+///
+/// # Safety
+/// `ptr` must point to `len` readable bytes, and `font_ptr` to `font_len`
+/// readable bytes.
+#[no_mangle]
+pub unsafe extern "C" fn vlint_svg_parse_with_font(
+    ptr: *const u8,
+    len: usize,
+    font_ptr: *const u8,
+    font_len: usize,
+) -> *mut u8 {
+    let data = std::slice::from_raw_parts(ptr, len);
+    let font = if font_len == 0 {
+        None
+    } else {
+        Some(std::slice::from_raw_parts(font_ptr, font_len))
+    };
+
+    let json = match crate::parse_svg_with_font(data, font) {
+        Ok(tree) => serde_json::to_string(&tree).unwrap_or_else(|e| error_json(&e.to_string())),
+        Err(e) => error_json(e.as_str()),
+    };
+
+    let bytes = json.into_bytes();
+    let total = 4 + bytes.len();
+    let layout = match Layout::from_size_align(total, 1) {
+        Ok(l) => l,
+        Err(_) => return std::ptr::null_mut(),
+    };
+
+    let out = alloc(layout);
+    if out.is_null() {
+        return std::ptr::null_mut();
+    }
+
+    std::ptr::copy_nonoverlapping((bytes.len() as u32).to_le_bytes().as_ptr(), out, 4);
+    std::ptr::copy_nonoverlapping(bytes.as_ptr(), out.add(4), bytes.len());
+    out
+}
+
 /// Release a buffer returned by `vlint_svg_parse`.
 ///
 /// # Safety

@@ -94,8 +94,46 @@ vlint check https://example.com --config visionlint.config.json
 | `grid` | warn | 位置不落在基准网格上(SVG 通道) |
 | `jump` | info | 字号层级跳跃 |
 | `hues` | info | 一屏色相太多 |
+| `color-60-30-10` | info | 没有主色压住场面 / 颜色太多 |
+| `contrast` | error | 文字对比度不达 WCAG AA(DOM 通道) |
 
 判定式与容差见 [`docs/specs/rules.md`](docs/specs/rules.md)。
+
+## 辅助线预设
+
+预设不是规则 —— 规则挑毛病,预设给你看该看的地方:
+
+```sh
+vlint overlay ./design.svg --preset golden-spiral --out spiral.svg
+vlint overlay ./design.svg --preset icon-grid --out grid.svg
+```
+
+**golden-spiral** 画对数黄金螺旋(每转过四分之一圈长度乘以 φ),
+**icon-grid** 画 10×10 单位网格与 20/20/30/30/60 几个关键方块。
+
+## 写自己的规则
+
+规则是纯函数,从采集好的几何树到 findings。整个契约就是 `defineRule`:
+
+```js
+import { defineRule } from 'visionlint';
+
+export default defineRule({
+  id: 'safe-margin',
+  level: 'warn',
+  needs: [],
+  run(tree, cfg) {
+    return [];
+  },
+});
+```
+
+```sh
+vlint check ./design.svg --rules ./my-rules
+```
+
+规则**不许碰 fs、npm、时钟、全局状态** —— 这样同一份规则在终端、边缘、浏览器里跑出来是一样的。
+完整的说明与例子在 [`docs/rules.md`](docs/rules.md)。
 
 ## 确定性
 
@@ -112,15 +150,29 @@ vlint check https://example.com --config visionlint.config.json
 
 JSON 输出带每条 finding 的节点下标、量化的证据、和要画的辅助线,可以直接拿去改代码。
 
+## 浏览器里试
+
+[x-cmd.com/visionlint/playground](https://x-cmd.com/visionlint/playground/) —— 拖一个 SVG 进去,
+当场看到辅助线。**跑的是同一份核心**:wasm 解析、同一套规则、同一个渲染器。
+
 ## 仓
 
 ```
-packages/visionlint/     一个 npm 包,四个目录
+packages/visionlint/     一个 npm 包
   src/                IR 类型 + 规则引擎 + 辅助线渲染(纯函数,零重依赖)
   src/probe/          DOM 通道:页内探针 + Chrome CDP 驱动
   src/svg/            SVG 通道:usvg wasm 模块
   src/cli/            vlint 命令
+  playground/         浏览器版(原生 ES module,不引打包器)
 crates/                Rust:usvg 采集层(原生 + wasm 同源)
+```
+
+## 中文字体
+
+内置字体只覆盖拉丁字符 —— 中文会被量成空框。给一个带中文字形的字体:
+
+```sh
+vlint check ./design.svg --font /path/to/NotoSansSC.ttf
 ```
 
 ## 许可

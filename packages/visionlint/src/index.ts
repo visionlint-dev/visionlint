@@ -6,3 +6,13 @@ export { renderOverlay, renderOverlayBody, mergeIntoDesign, type OverlayOptions 
 export { fmtNum, escapeXml } from './format.js';
 export { labelOf, hasText, isAncestor, isAlignable, textNodes } from './tree.js';
 export { applyIgnores, type IgnoreRule, type IgnoreConfig } from './ignore.js';
+export { defineRule, validateRule } from './define.js';
+export {
+  PRESETS,
+  findPreset,
+  goldenSpiral,
+  iconGrid,
+  goldenSpiralPath,
+  type Preset,
+  type PresetId,
+} from './presets.js';

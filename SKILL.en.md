@@ -37,6 +37,15 @@ Every finding in `--json` carries `rule`, `level`, `message`, `nodes` (node
 indices), `detail` (the measured evidence) and `guidelines` (what to draw).
 **Those indices can be turned straight into edits.**
 
+## Two channels
+
+| Input | How it is measured |
+|---|---|
+| `.svg` | usvg (wasm) — exact boxes, transforms, strokes |
+| `.html` / URL | headless Chrome over CDP — getBoundingClientRect + getComputedStyle + semantics |
+
+Both produce the same tree, so there is exactly one rule set.
+
 ## Three levels
 
 | Level | Meaning | Examples |
@@ -66,14 +75,13 @@ or the url contains one of them), and (selector is absent or it matches).
 
 ## Checking a web page needs a browser
 
-Use a **version-pinned Chromium**, otherwise the result moves with whichever
-Chrome is installed on the machine:
+**The system Chrome is enough** (`--chrome /path/to/chrome` points at a
+different one).
 
-```sh
-npx playwright install chromium
-```
-
-Point at a different one with `--chrome /path/to/chrome`.
+A **version-pinned Chromium** only matters in **CI, for regression comparison**:
+same code, a day later, the browser upgraded — now you cannot tell whether the
+page changed or the engine did. The report records the engine in
+`engine.browser`.
 
 ## Feeding a vision model
 
@@ -81,9 +89,11 @@ Point at a different one with `--chrome /path/to/chrome`.
 vlint overlay design.svg --for-ai --out merged.svg
 ```
 
-Merges the guidelines **into** the design (drawn on top, each line sitting on a
-translucent white halo so it stays visible on any background), producing one
-image with rulers on it.
+Merges the guidelines into the design (drawn on top, each line on a translucent
+white halo so it stays visible on any background) — one image with rulers on it.
+
+**There is a browser version too**: x-cmd.com/visionlint/playground — drop an SVG
+in and see it immediately. It runs the same core.
 
 ## Reading the output
 
@@ -98,7 +108,30 @@ image with rulers on it.
   two machines disagree, check it first: it may be a different engine version
   rather than a rule change.
 
+## Writing your own rule
+
+```js
+import { defineRule } from 'visionlint';
+
+export default defineRule({
+  id: 'my-rule',
+  level: 'warn',
+  needs: [],
+  run(tree, cfg) { return []; },
+});
+```
+
+```sh
+vlint check design.svg --rules ./my-rules
+```
+
+**A rule must be pure** — no filesystem, no npm, no clock, no globals. That is what
+makes the same rule produce the same answer in the terminal, at the edge and in a
+browser, and what lets it move into a single-file binary unchanged later.
+See [`docs/rules.md`](docs/rules.md).
+
 ## More
 
 - Rule definitions and thresholds: [`docs/specs/rules.md`](docs/specs/rules.md)
+- Writing rules: [`docs/rules.md`](docs/rules.md)
 - The IR contract between collection and judging: [`docs/specs/ir.md`](docs/specs/ir.md)

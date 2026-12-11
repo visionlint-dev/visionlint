@@ -20,6 +20,8 @@ export interface LintOptions {
   only?: string[];
   /** skip these rules */
   skip?: string[];
+  /** rules loaded from outside the package */
+  extraRules?: Rule[];
 }
 
 /**
@@ -38,7 +40,7 @@ export function lint(
   const findings: Finding[] = [];
   const skipped: { rule: string; reason: string }[] = [];
 
-  for (const rule of RULES) {
+  for (const rule of [...RULES, ...(options.extraRules ?? [])]) {
     if (options.only && options.only.length && !options.only.includes(rule.id)) continue;
     if (options.skip?.includes(rule.id)) continue;
 
