@@ -32,10 +32,14 @@ export interface BrowserOptions {
   /** how long to wait for the page to settle, ms */
   settleMs?: number;
   timeoutMs?: number;
+  /** take a screenshot of the viewport while we are there */
+  screenshot?: boolean;
 }
 
 export interface RawProbe {
   viewport: { width: number; height: number };
+  /** base64 PNG of the viewport, when a screenshot was asked for */
+  screenshot?: string;
   devicePixelRatio: number;
   bodyClass: string;
   /** the user agent of the browser that produced these numbers */
@@ -207,6 +211,12 @@ export async function probeUrl(url: string, options: BrowserOptions = {}, config
       `__vlintCollect(document, window, ${JSON.stringify(config)})`,
     );
     if (!data) throw new Error('探针没有返回结果');
+
+    if (options.screenshot) {
+      const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+      if (shot?.result?.data) (data as RawProbe).screenshot = shot.result.data;
+    }
+
     return data as RawProbe;
   } finally {
     cdp.close();

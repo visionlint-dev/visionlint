@@ -1,0 +1,8 @@
+{
+  "case": "dom-hues",
+  "input": "design.html",
+  "channel": "dom",
+  "findings": [
+    { "rule": "hues", "level": "info", "message": "一屏里有 7 种色相" }
+  ]
+}

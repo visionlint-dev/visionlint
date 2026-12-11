@@ -61,6 +61,7 @@ const USAGE = `vlint —— 给设计 Agent 用的版面检查与 SVG 辅助线
   --chrome <路径>         指定浏览器
   --rules <目录>          从目录加载外部规则(.mjs / .js)
   --font <路径>           用指定的字体度量文字(默认用内置的:拉丁 + 3755 常用汉字)
+  --screenshot <路径>     顺便截一张视口的图(网页通道)
   --preset <名字>         辅助线预设:golden-spiral / icon-grid
   --panel <选择器,选择器>  视作浮层面板的选择器
   --off-canvas <选择器,选择器>  关闭时停在视口外的容器(侧抽屉之类)
@@ -103,6 +104,7 @@ function parse(argv: string[]): Args {
       rules: { type: 'string' },
       preset: { type: 'string' },
       font: { type: 'string' },
+      screenshot: { type: 'string' },
       'for-ai': { type: 'boolean', default: false },
       'show-grid': { type: 'boolean', default: false },
       help: { type: 'boolean', default: false },
@@ -268,10 +270,12 @@ export async function main(argv: string[]): Promise<void> {
 
 
   
-  const { tree, engine } = await collect(args.input, {
+  const shotPath = args.values.screenshot as string | undefined;
+  const { tree, engine, screenshot } = await collect(args.input, {
     browser: {
       ...(viewport ? { viewport } : {}),
       ...(args.values.chrome ? { chromePath: args.values.chrome as string } : {}),
+      ...(shotPath ? { screenshot: true } : {}),
     },
     probe,
     ...(font ? { font } : {}),
@@ -283,6 +287,10 @@ export async function main(argv: string[]): Promise<void> {
     extraRules,
   });
   if (engine.browser) report.engine = { browser: engine.browser };
+  if (shotPath && screenshot) {
+    writeFileSync(resolve(shotPath), Buffer.from(screenshot, 'base64'));
+    console.error(`截图写到 ${resolve(shotPath)}`);
+  }
 
   if (ignores.length) {
     report.findings = applyIgnores(report.findings, { ignore: ignores }, args.input, tree);

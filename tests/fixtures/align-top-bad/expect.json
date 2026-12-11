@@ -1,0 +1,8 @@
+{
+  "case": "align-top-bad",
+  "input": "design.svg",
+  "channel": "svg",
+  "findings": [
+    { "rule": "align-top", "level": "warn", "message": "「d」上边差 88px(同组多数在 32)" }
+  ]
+}

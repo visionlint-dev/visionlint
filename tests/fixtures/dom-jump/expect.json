@@ -1,0 +1,8 @@
+{
+  "case": "dom-jump",
+  "input": "design.html",
+  "channel": "dom",
+  "findings": [
+    { "rule": "jump", "level": "info", "message": "字号从 14px 直接跳到 40px" }
+  ]
+}

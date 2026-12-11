@@ -1,0 +1,9 @@
+{
+  "case": "dom-color-balance",
+  "input": "design.html",
+  "channel": "dom",
+  "findings": [
+    { "rule": "color-60-30-10", "level": "info", "message": "画面里有 6 种看得见的颜色" },
+    { "rule": "color-60-30-10", "level": "info", "message": "没有主色压住场面(最多的一种只占 17%,6 种颜色平分)" }
+  ]
+}

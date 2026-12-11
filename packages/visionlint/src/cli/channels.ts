@@ -19,6 +19,14 @@ export interface Engine {
   browser?: string;
 }
 
+/** A PNG of the measured viewport, base64. Only the DOM channel has one. */
+export interface CollectResult {
+  tree: LayoutTree;
+  channel: Channel;
+  engine: Engine;
+  screenshot?: string;
+}
+
 /**
  * Work out which channel an input belongs to, and collect it.
  *
@@ -28,16 +36,26 @@ export interface Engine {
 export async function collect(
   input: string,
   options: CollectOptions = {},
-): Promise<{ tree: LayoutTree; channel: Channel; engine: Engine }> {
+): Promise<CollectResult> {
   if (/^https?:\/\//i.test(input)) {
     const raw = await probeUrl(input, options.browser, options.probe);
-    return { tree: toTree(raw), channel: 'dom', engine: { browser: chromeVersion(raw.userAgent) } };
+    return {
+      tree: toTree(raw),
+      channel: 'dom',
+      engine: { browser: chromeVersion(raw.userAgent) },
+      ...(raw.screenshot ? { screenshot: raw.screenshot } : {}),
+    };
   }
 
   if (/\.html?$/i.test(input)) {
     const file = pathToFileURL(resolve(input)).href;
     const raw = await probeUrl(file, options.browser, options.probe);
-    return { tree: toTree(raw), channel: 'dom', engine: { browser: chromeVersion(raw.userAgent) } };
+    return {
+      tree: toTree(raw),
+      channel: 'dom',
+      engine: { browser: chromeVersion(raw.userAgent) },
+      ...(raw.screenshot ? { screenshot: raw.screenshot } : {}),
+    };
   }
 
   if (/\.svg$/i.test(input)) {
