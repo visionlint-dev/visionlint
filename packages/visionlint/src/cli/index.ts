@@ -20,6 +20,7 @@ import { collect } from './channels.js';
 import { parseSvg } from '../svg/index.js';
 import { formatReport, levelRank } from './report.js';
 import { loadRules } from './rules-loader.js';
+import { bundledFont } from './fonts.js';
 
 /** 目录下的 svg(递归)—— 量一批图标用 */
 function svgUnder(dir: string): string[] {
@@ -57,7 +58,7 @@ const USAGE = `vlint —— 给设计 Agent 用的版面检查与 SVG 辅助线
   --height <像素>         浏览器视口高
   --chrome <路径>         指定浏览器
   --rules <目录>          从目录加载外部规则(.mjs / .js)
-  --font <路径>           用指定的字体度量文字(内置字体只有拉丁字符)
+  --font <路径>           用指定的字体度量文字(默认用内置的:拉丁 + 3755 常用汉字)
   --preset <名字>         辅助线预设:golden-spiral / icon-grid
   --panel <选择器,选择器>  视作浮层面板的选择器
   --off-canvas <选择器,选择器>  关闭时停在视口外的容器(侧抽屉之类)
@@ -195,8 +196,10 @@ export async function main(argv: string[]): Promise<void> {
   if (panels) probe.panelSelectors = panels;
   if (offCanvas) probe.offCanvasSelectors = offCanvas;
 
+  // A font of your own wins; otherwise the bundled one, which covers Latin
+  // and the 3755 common Chinese characters.
   const fontPath = args.values.font as string | undefined;
-  const font = fontPath ? new Uint8Array(readFileSync(resolve(fontPath))) : undefined;
+  const font = fontPath ? new Uint8Array(readFileSync(resolve(fontPath))) : bundledFont();
 
   // 目录:量一批图标 —— 一枚一枚量,汇总出来
   const failOnEarly = (args.values['fail-on'] as string) ?? 'error';

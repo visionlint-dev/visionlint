@@ -29,6 +29,23 @@ async function loadWasm() {
   return wasmBytes;
 }
 
+let fontBytes = null;
+
+/**
+ * The same face the terminal uses — Latin plus the 3755 common Chinese
+ * characters. Loaded once and cached by the browser.
+ */
+async function loadFont() {
+  if (fontBytes !== null) return fontBytes;
+  try {
+    const res = await fetch('../fonts/NotoSansSC-Regular-Subset.ttf');
+    fontBytes = res.ok ? new Uint8Array(await res.arrayBuffer()) : undefined;
+  } catch {
+    fontBytes = undefined;
+  }
+  return fontBytes;
+}
+
 function escapeXml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
@@ -41,7 +58,8 @@ async function handleText(text, name) {
   drop.style.display = 'none';
 
   const bytes = new Uint8Array(await loadWasm());
-  const tree = await parseSvg(new TextEncoder().encode(text), bytes);
+  const font = await loadFont();
+  const tree = await parseSvg(new TextEncoder().encode(text), bytes, font);
 
   state = { name, text, tree, report: lint(tree, makeConfig(), name) };
   design.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(text)}`;

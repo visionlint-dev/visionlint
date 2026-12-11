@@ -183,12 +183,20 @@ crates/                Rust: the usvg collection layer (native and wasm, one sou
 
 ## Fonts for other scripts
 
-The bundled face covers Latin only — Chinese would be measured as empty boxes.
-Give it a font that covers the script you care about:
+The bundled face covers **Latin plus the GB2312 level-1 set (3755 common Chinese
+characters)**, so a Chinese design measures correctly out of the box — no extra
+font to install. The font is not baked into the wasm module (that would triple
+its size); it ships with the package and is handed to the parser at runtime.
+
+To use a different one:
 
 ```sh
-vlint check ./design.svg --font /path/to/NotoSansSC.ttf
+vlint check ./design.svg --font /path/to/YourFont.ttf
 ```
+
+**Why bundle a font at all**: the font decides the text metrics, and the metrics
+decide the findings. The same design measuring differently on your machine and
+in CI means the result cannot be reproduced.
 
 ## Licence
 

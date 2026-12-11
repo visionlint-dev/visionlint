@@ -190,11 +190,17 @@ crates/                Rust:usvg 采集层(原生 + wasm 同源)
 
 ## 中文字体
 
-内置字体只覆盖拉丁字符 —— 中文会被量成空框。给一个带中文字形的字体:
+内置字体覆盖**拉丁 + GB2312 一级字表(3755 个常用汉字)** —— 所以中文稿子开箱就能量准,
+不需要另外装字体。字体不在 wasm 里(那会让 wasm 胖三倍),而是随包发布、运行时传进去。
+
+要换字体:
 
 ```sh
-vlint check ./design.svg --font /path/to/NotoSansSC.ttf
+vlint check ./design.svg --font /path/to/YourFont.ttf
 ```
+
+**为什么要自带字体**:字体决定文字度量,而度量决定结论。同一份稿子在这台机器和在 CI 上
+量出不一样的框,结果就没法复现。
 
 ## 许可
 

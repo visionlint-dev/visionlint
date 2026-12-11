@@ -2,7 +2,7 @@
   "name": "visionlint",
   "version": "0.3.3",
   "type": "module",
-  "description": "vlint \u2014 deterministic SVG guidelines and layout checks for design agents",
+  "description": "vlint — deterministic SVG guidelines and layout checks for design agents",
   "license": "MIT OR Apache-2.0",
   "repository": "https://github.com/visionlint-dev/visionlint",
   "bin": {
@@ -25,6 +25,7 @@
     "dist",
     "bin",
     "wasm",
+    "fonts",
     "playground",
     "src/probe/dom-extractor.js"
   ],
