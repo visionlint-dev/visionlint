@@ -1,0 +1,9 @@
+{
+  "case": "logo-small",
+  "input": "design.svg",
+  "channel": "svg",
+  "scope": "logo",
+  "findings": [
+    { "rule": "logo-size", "level": "warn", "message": "图形只占画布的 25% —— 在 24px 的格子里缩得太小" }
+  ]
+}

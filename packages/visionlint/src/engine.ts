@@ -44,6 +44,13 @@ export function lint(
     if (options.only && options.only.length && !options.only.includes(rule.id)) continue;
     if (options.skip?.includes(rule.id)) continue;
 
+    // 族别不对就不跑 —— 版面那套量图标,出来的全是废话
+    const scope = rule.scope ?? 'layout';
+    if (scope !== cfg.scope) {
+      skipped.push({ rule: rule.id, reason: `不跑:当前是 ${cfg.scope} 族,这条是 ${scope} 族` });
+      continue;
+    }
+
     if (rule.channels && !rule.channels.includes(tree.channel)) {
       skipped.push({ rule: rule.id, reason: `此规则不适用于 ${tree.channel} 通道` });
       continue;

@@ -10,6 +10,13 @@
 - 能力不足 → 该规则 **skipped 并说明**,不静默通过。
 - 输出顺序:findings 收集后由引擎统一全序排序(见 [IR 契约](ir.md))。
 
+## 规则分两族
+
+`layout` 是版面那套(对齐、网格、溢出……),`logo` 是图标那套(占多大、摆正没……)。
+**两族不能混**:量图标时跑版面那套,出来的全是「偏离 8px 网格 1.8px」这种废话。
+
+跑哪一族由 `cfg.scope` 决定(`vlint check --scope logo`)✓
+
 ## 配置项
 
 ```ts
@@ -38,6 +45,7 @@ export interface RuleConfig {
   gridUnit: number;          // 默认 8 (px)
   gridToleranceRatio: number;// 默认 0.01 (unit 的比例)
   gridCheckSize: boolean;    // 默认 false
+
   // 配色平衡
   colorMinShare: number;      // 小于这个占比的颜色不算「看得见」
   colorDominantMin: number;   // 主色至少要占画过的面积的这么多
@@ -47,6 +55,17 @@ export interface RuleConfig {
   contrastMinLarge: number;
   contrastLargeSize: number;
   contrastLargeBoldSize: number;
+
+  // logo —— 阈值都是从一批真图标里量的,不是拍脑袋
+  logoMinFill: number;       // 图形至少占画布的几成,默认 0.68
+  logoBleedEpsilon: number;  // 出画布多少算越界,默认 0.01
+  logoCenterTol: number;     // 偏离中心多少算没摆正,默认 0.08
+  logoMaxElements: number;   // 图元数上限,默认 10
+  logoMaxHues: number;       // 色相数上限,默认 4
+  logoMinFeature: number;    // 最小形状(画布最小边的倍数),默认 0.05
+  logoMinStroke: number;     // 最小笔画宽度(画布最小边的倍数),默认 0.04
+  scope: Scope;              // 跑哪一族,默认 layout
+
 }
 ```
 

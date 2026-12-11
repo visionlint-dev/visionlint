@@ -18,7 +18,7 @@ mod wasm;
 
 use serde::Serialize;
 
-pub const IR_VERSION: u32 = 1;
+pub const IR_VERSION: u32 = 2;
 
 /// The bundled face. Subset of Inter (SIL OFL 1.1), Latin plus common
 /// punctuation — enough to measure most Latin designs reproducibly.
@@ -89,6 +89,13 @@ pub struct IrNode {
     pub color: Option<IrColor>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub background: Option<IrColor>,
+    /// 描边宽度(用户空间)。None = 没有描边。
+    /// 细笔画在 24px 的格子里等于没有 —— 图标那族规则要看它。
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_width: Option<f32>,
+    /// 描边颜色。只描边不填色的形状,颜色在这里 —— 色相那族规则要看它。
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_color: Option<IrColor>,
 }
 
 #[derive(Serialize, Clone, Debug)]
@@ -207,6 +214,8 @@ fn walk(
                 text: None,
                 color: None,
                 background: None,
+                stroke_width: None,
+                stroke_color: None,
             });
             for child in group.children() {
                 walk(child, Some(index), out, z, sx, sy);
@@ -236,6 +245,17 @@ fn walk(
                 text: None,
                 color: None,
                 background: fill,
+                // 描边宽度也量 —— 细笔画是「缩到 24px 就没了」的主因
+                stroke_width: path.stroke().map(|s| s.width().get() / sx),
+                stroke_color: path.stroke().and_then(|s| match s.paint() {
+                    usvg::Paint::Color(c) => Some(IrColor {
+                        r: c.red,
+                        g: c.green,
+                        b: c.blue,
+                        a: s.opacity().to_u8() as f32 / 255.0,
+                    }),
+                    _ => None,
+                }),
             });
         }
         usvg::Node::Image(image) => {
@@ -251,6 +271,8 @@ fn walk(
                 text: None,
                 color: None,
                 background: None,
+                stroke_width: None,
+                stroke_color: None,
             });
         }
         usvg::Node::Text(text) => {
@@ -268,6 +290,8 @@ fn walk(
                 text: Some(content),
                 color: fill,
                 background: None,
+                stroke_width: None,
+                stroke_color: None,
             });
         }
     }

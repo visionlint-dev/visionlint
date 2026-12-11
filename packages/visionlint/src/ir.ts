@@ -5,7 +5,7 @@
  * Adding a required field means bumping IR_VERSION.
  */
 
-export const IR_VERSION = 1;
+export const IR_VERSION = 2;
 
 /** What a channel can tell us. Rules declare what they need. */
 export interface Capabilities {
@@ -97,6 +97,10 @@ export interface LayoutNode {
   clickable?: boolean;
   /** semantically an interactive control */
   isControl?: boolean;
+  /** 描边宽度(用户空间)。SVG 通道才有 —— 图标那族规则靠它判「细到看不见」 */
+  strokeWidth?: number;
+  /** 描边颜色。只描边不填色的形状,颜色在这里 */
+  strokeColor?: RGBA;
   /** CSS selector string (DOM channel) */
   sel?: string;
   /** synthesised path, for locating things in a report (DOM channel) */
@@ -151,6 +155,17 @@ export type Guideline =
   /** 一条自由形状的路径(黄金螺旋之类) */
   | { kind: 'path'; d: string; color: 'ok' | 'bad' | 'neutral'; width?: number };
 
+/**
+ * 规则属于哪一族。
+ *
+ * `layout` 是版面那套(对齐、网格、溢出……)—— 给网页与设计稿看。
+ * `logo` 是图标那套(占多大、摆正没、细节多不多……)—— 给小图标看。
+ *
+ * 两族不能混:拿版面那套去量一个 24×24 的图标,满屏都是
+ * 「偏离 8px 网格 1.8px」这种废话 —— 规则没错,对象不对。
+ */
+export type Scope = 'layout' | 'logo';
+
 /** A rule is a pure function. No fs, no npm, no clock, no globals. */
 export interface Rule {
   id: string;
@@ -159,6 +174,8 @@ export interface Rule {
   needs: (keyof Capabilities)[];
   /** channels this rule applies to. Omit for "all channels" */
   channels?: Channel[];
+  /** 哪一族,默认 layout */
+  scope?: Scope;
   run(tree: LayoutTree, cfg: RuleConfig): Finding[];
 }
 
@@ -188,6 +205,7 @@ export interface RuleConfig {
   gridUnit: number;
   gridToleranceRatio: number;
   gridCheckSize: boolean;
+
   // colour balance
   colorMinShare: number;
   colorDominantMin: number;
@@ -199,6 +217,26 @@ export interface RuleConfig {
   contrastMinLarge: number;
   contrastLargeSize: number;
   contrastLargeBoldSize: number;
+
+  // logo 规则(图标审美)—— 都是画布的比例,不是绝对像素
+  /** 图形至少要占画布的几成(最大边),太小就认不出了 */
+  logoMinFill: number;
+  /** 出画布多少算越界(画布最小边的倍数) */
+  logoBleedEpsilon: number;
+  /** 主体偏离画布中心多少算没摆正(画布最小边的倍数) */
+  logoCenterTol: number;
+  /** 图元数上限 */
+  logoMaxElements: number;
+  /** 色相数上限 */
+  logoMaxHues: number;
+  /** 最小特征(画布最小边的倍数)—— 比这更细的等于看不见 */
+  logoMinFeature: number;
+  /** 最小笔画宽度(画布最小边的倍数)—— 比这更细的线等于没有 */
+  logoMinStroke: number;
+
+  /** 跑哪一族规则:版面(layout)还是图标(logo) */
+  scope: Scope;
+
 }
 
 export interface LintReport {

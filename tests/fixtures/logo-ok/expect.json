@@ -1,0 +1,7 @@
+{
+  "case": "logo-ok",
+  "input": "design.svg",
+  "channel": "svg",
+  "scope": "logo",
+  "findings": []
+}

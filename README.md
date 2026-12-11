@@ -97,6 +97,27 @@ vlint check https://example.com --config visionlint.config.json
 | `color-60-30-10` | info | 没有主色压住场面 / 颜色太多 |
 | `contrast` | error | 文字对比度不达 WCAG AA(DOM 通道) |
 
+### 图标那族(`--scope logo`)
+
+版面那套是给网页与设计稿看的;**量图标要换一族** —— 拿「偏离 8px 网格」去量一个
+24×24 的图标,满屏都是废话。图标自己关心的是另一回事:
+
+| id | 级别 | 说什么 |
+|---|---|---|
+| `logo-bleed` | error | 图形出了画布 —— 裁切时会少一截 |
+| `logo-size` | warn | 图形占画布太少,缩到 24px 认不出 |
+| `logo-center` | warn | 主体没摆正 |
+| `logo-detail` | warn | 图元太多,细节糊成一团 |
+| `logo-hues` | warn | 色相太多,读不出主体 |
+| `logo-fine` | warn | 有细到看不见的形状 |
+| `logo-stroke` | warn | 有笔画细到看不见 |
+
+```sh
+vlint check ./icon.svg --scope logo
+```
+
+阈值全是**画布的比例**,不是绝对像素 —— 同一个图标放大十倍,判定不变 ✓
+
 判定式与容差见 [`docs/specs/rules.md`](docs/specs/rules.md)。
 
 ## 辅助线预设

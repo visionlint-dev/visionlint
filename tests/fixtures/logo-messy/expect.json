@@ -1,0 +1,18 @@
+{
+  "case": "logo-messy",
+  "input": "design.svg",
+  "channel": "svg",
+  "scope": "logo",
+  "findings": [
+    {
+      "rule": "logo-hues",
+      "level": "warn",
+      "message": "5 个色相 —— 小图标上多色相读不出主体"
+    },
+    {
+      "rule": "logo-stroke",
+      "level": "warn",
+      "message": "有 1 处笔画细到 4.0% 画布宽 —— 缩到 24px 就看不见了"
+    }
+  ]
+}
