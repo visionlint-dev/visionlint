@@ -112,11 +112,12 @@ JSON 输出带每条 finding 的节点下标、量化的证据、和要画的辅
 ## 仓
 
 ```
-packages/core     IR 类型 + 规则引擎 + 辅助线渲染(纯函数,零重依赖)
-packages/probe    DOM 通道:页内探针 + Chrome CDP 驱动
-packages/svg      SVG 通道:usvg wasm 模块
-packages/cli      vlint 命令
-crates/           Rust:usvg 采集层(原生 + wasm 同源)
+packages/visionlint/     一个 npm 包,四个目录
+  src/                IR 类型 + 规则引擎 + 辅助线渲染(纯函数,零重依赖)
+  src/probe/          DOM 通道:页内探针 + Chrome CDP 驱动
+  src/svg/            SVG 通道:usvg wasm 模块
+  src/cli/            vlint 命令
+crates/                Rust:usvg 采集层(原生 + wasm 同源)
 ```
 
 ## 许可

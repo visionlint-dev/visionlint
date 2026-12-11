@@ -1,5 +1,5 @@
-import type { Capabilities, LayoutNode, LayoutTree, NodeKind, Position } from 'visionlint-core';
-import { IR_VERSION } from 'visionlint-core';
+import type { Capabilities, LayoutNode, LayoutTree, NodeKind, Position } from '../ir.js';
+import { IR_VERSION } from '../ir.js';
 import type { RawProbe } from './browser.js';
 
 /**

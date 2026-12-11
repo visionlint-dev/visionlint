@@ -7,20 +7,18 @@
   "license": "MIT OR Apache-2.0",
   "repository": "https://github.com/visionlint-dev/visionlint",
   "workspaces": [
-    "packages/core",
-    "packages/probe",
-    "packages/svg",
-    "packages/cli"
+    "packages/visionlint"
   ],
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "build": "npm run build:wasm && tsc --build packages/core packages/probe packages/svg packages/cli",
-    "clean": "tsc --build --clean packages/core packages/probe packages/cli",
-    "test": "npm run build && node --test packages/*/test/*.test.js",
-    "lint:cases": "node ../mneme/scripts/check-cases.mjs",
-    "build:wasm": "cd crates/visionlint-svg-core && cargo build --release --target wasm32-unknown-unknown --lib && mkdir -p ../../packages/svg/wasm && cp target/wasm32-unknown-unknown/release/visionlint_svg_core.wasm ../../packages/svg/wasm/"
+    "build:wasm": "cd crates/visionlint-svg-core && cargo build --release --target wasm32-unknown-unknown --lib && mkdir -p ../../packages/visionlint/wasm && cp target/wasm32-unknown-unknown/release/visionlint_svg_core.wasm ../../packages/visionlint/wasm/",
+    "build": "npm run build:wasm && tsc --build packages/visionlint",
+    "clean": "tsc --build --clean packages/visionlint",
+    "test": "npm run build && node --test packages/visionlint/test/*.test.js",
+    "pack": "npm pack -w packages/visionlint",
+    "lint:cases": "node ../mneme/scripts/check-cases.mjs"
   },
   "devDependencies": {
     "typescript": "^5.9.2",

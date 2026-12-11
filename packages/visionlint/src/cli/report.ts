@@ -1,4 +1,4 @@
-import type { LintReport, Level } from 'visionlint-core';
+import type { LintReport, Level } from '../ir.js';
 
 const LEVELS: Level[] = ['error', 'warn', 'info'];
 

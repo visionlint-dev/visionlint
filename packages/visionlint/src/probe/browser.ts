@@ -71,7 +71,7 @@ export function findChrome(explicit?: string): string {
 
 function probeSource(): string {
   const here = fileURLToPath(new URL('.', import.meta.url));
-  for (const rel of ['../src/dom-extractor.js', './dom-extractor.js']) {
+  for (const rel of ['../../src/probe/dom-extractor.js', './dom-extractor.js']) {
     const p = join(here, rel);
     if (existsSync(p)) return readFileSync(p, 'utf8');
   }

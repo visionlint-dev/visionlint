@@ -13,7 +13,7 @@ import {
   type IgnoreConfig,
   type Level,
   type LintReport,
-} from 'visionlint-core';
+} from '../index.js';
 import { collect } from './channels.js';
 import { formatReport, levelRank } from './report.js';
 

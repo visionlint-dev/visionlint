@@ -31,7 +31,7 @@ export async function getSvgModule(wasmBytes?: BufferSource | Uint8Array): Promi
 async function defaultWasmBytes(): Promise<Uint8Array> {
   const { readFile } = await import('node:fs/promises');
   const { fileURLToPath } = await import('node:url');
-  const path = fileURLToPath(new URL('../wasm/visionlint_svg_core.wasm', import.meta.url));
+  const path = fileURLToPath(new URL('../../wasm/visionlint_svg_core.wasm', import.meta.url));
   return new Uint8Array(await readFile(path));
 }
 

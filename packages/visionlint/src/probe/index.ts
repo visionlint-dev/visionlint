@@ -1,4 +1,4 @@
-import type { LayoutTree } from 'visionlint-core';
+import type { LayoutTree } from '../ir.js';
 import { probeUrl, type BrowserOptions, type ProbeConfig, type RawProbe } from './browser.js';
 import { toTree } from './parse.js';
 

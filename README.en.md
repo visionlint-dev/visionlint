@@ -120,11 +120,12 @@ guidelines to draw for every finding, so it can be turned straight into edits.
 ## Repository layout
 
 ```
-packages/core     IR types + rule engine + guideline renderer (pure, no heavy deps)
-packages/probe    DOM channel: in-page probe + Chrome CDP driver
-packages/svg      SVG channel: the usvg wasm module
-packages/cli      the vlint command
-crates/           Rust: the usvg collection layer (native and wasm, one source)
+packages/visionlint/     one npm package, four directories
+  src/                IR types + rule engine + guideline renderer (pure, no heavy deps)
+  src/probe/          DOM channel: in-page probe + Chrome CDP driver
+  src/svg/            SVG channel: the usvg wasm module
+  src/cli/            the vlint command
+crates/                Rust: the usvg collection layer (native and wasm, one source)
 ```
 
 ## Licence

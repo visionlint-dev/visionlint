@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import type { LayoutTree } from 'visionlint-core';
-import { probeUrl, toTree, type BrowserOptions, type ProbeConfig } from 'visionlint-probe';
-import { parseSvg } from 'visionlint-svg';
+import type { LayoutTree } from '../ir.js';
+import { probeUrl, toTree, type BrowserOptions, type ProbeConfig } from '../probe/index.js';
+import { parseSvg } from '../svg/index.js';
 
 export type Channel = 'svg' | 'dom';
 

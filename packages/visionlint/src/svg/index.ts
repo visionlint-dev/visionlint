@@ -1,4 +1,4 @@
-import type { LayoutTree } from 'visionlint-core';
+import type { LayoutTree } from '../ir.js';
 import { getSvgModule, instantiateSvg, parseSvgBytes } from './wasm.js';
 
 export { getSvgModule, instantiateSvg, parseSvgBytes, type SvgExports } from './wasm.js';

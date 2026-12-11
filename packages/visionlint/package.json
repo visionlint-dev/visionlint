@@ -1,10 +1,14 @@
 {
-  "name": "visionlint-svg",
+  "name": "visionlint",
   "version": "0.1.0",
   "type": "module",
-  "description": "VisionLint SVG channel — parses vector designs into the LayoutTree IR using a usvg wasm module",
+  "description": "vlint — deterministic SVG guidelines and layout checks for design agents",
   "license": "MIT OR Apache-2.0",
   "repository": "https://github.com/visionlint-dev/visionlint",
+  "bin": {
+    "vlint": "./bin/vlint.mjs",
+    "visionlint": "./bin/vlint.mjs"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -13,11 +17,16 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist", "wasm"],
+  "files": [
+    "dist",
+    "bin",
+    "wasm",
+    "src/probe/dom-extractor.js"
+  ],
   "scripts": {
     "build": "tsc --build"
   },
-  "dependencies": {
-    "visionlint-core": "0.1.0"
+  "engines": {
+    "node": ">=20"
   }
 }

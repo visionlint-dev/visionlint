@@ -1,6 +1,6 @@
 # IR 契约:LayoutTree
 
-> 2026-12-11 定。**这是采集层与判定层之间的唯一契约。** 公开仓 `packages/core` 的类型定义
+> 2026-12-11 定。**这是采集层与判定层之间的唯一契约。** 公开仓 `packages/visionlint/src/ir.ts` 的类型定义
 > 必须与本文逐字对齐;改这里就要同步改那里,并升 `version`。
 
 ## 为什么要有 IR
@@ -181,7 +181,7 @@ export interface LintReport {
   (丢掉会让"文字溢出"这类检查静默失效)
 - 输出 JSON,与本文字段逐字对应
 
-### DOM 通道(`packages/probe`)
+### DOM 通道(`packages/visionlint/src/probe`)
 
 - 一次采集全部度量,不要一条规则开一次 CDP 往返
 - 祖先关系用 parent 下标表达,不用路径字符串
