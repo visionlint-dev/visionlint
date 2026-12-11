@@ -5,7 +5,12 @@ edition = "2021"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/visionlint-dev/visionlint"
-description = "SVG collection for VisionLint — parses a design into the LayoutTree IR with usvg"
+description = "SVG collection for VisionLint — parses a vector design into the LayoutTree IR with usvg"
+readme = "README.md"
+homepage = "https://github.com/visionlint-dev/visionlint"
+documentation = "https://docs.rs/visionlint-svg-core"
+keywords = ["svg", "usvg", "layout", "linter", "design"]
+categories = ["graphics", "command-line-utilities", "wasm", "development-tools"]
 
 [dependencies]
 usvg = { version = "0.51", default-features = false, features = ["text"] }
@@ -25,3 +30,7 @@ opt-level = "z"
 lto = true
 codegen-units = 1
 strip = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
