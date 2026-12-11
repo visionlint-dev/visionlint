@@ -1,0 +1,8 @@
+{
+  "case": "dom-contrast",
+  "input": "design.html",
+  "channel": "dom",
+  "findings": [
+    { "rule": "contrast", "level": "error", "message": "「免费」对比度只有 3.21:1(要 4.5:1)" }
+  ]
+}

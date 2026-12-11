@@ -1,0 +1,8 @@
+{
+  "case": "dom-tap",
+  "input": "design.html",
+  "channel": "dom",
+  "findings": [
+    { "rule": "tap", "level": "warn", "message": "可点区域只有 20×20(button)" }
+  ]
+}

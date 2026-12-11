@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><title>linebox</title></head>
+<body style="margin:0">
+  <!-- 一段会换行的 inline 文字,它的包围盒是各行盒的并集 —— 一条横跨整行的空带子。
+       下面那个链接正好落在两条行之间:在并集里,但不在任何一行盒里。
+       用包围盒判重叠会误报,用行盒才不会。这条样例就是守着这个的。
+       注意:换行的那段必须在正常流里 —— 绝对定位会让 inline 被 blockify,
+       getClientRects 就只返回整块框,没有行盒了。 -->
+  <div style="position:relative;width:430px;font-size:17px;line-height:50px;color:#333">
+    <span>很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长</span>
+    <span style="position:absolute;left:200px;top:40px;font-size:20px;line-height:20px;color:#333">Namecheap</span>
+  </div>
+</body></html>

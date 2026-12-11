@@ -79,10 +79,9 @@ function effectiveBackground(tree: LayoutTree, index: number): RGBA | null {
     cursor = node.parent;
   }
 
-  if (!layers.length) return null;
-
-  // The page's own background is the floor. Without one there is nothing to
-  // measure against, so the rule says so rather than guessing.
+  // The page's own background is the floor — it applies whether or not any
+  // ancestor painted one. Without it there is nothing to measure against, so
+  // the rule says so rather than guessing.
   const base = tree.background;
   if (!base) return null;
   let out: RGBA = base;

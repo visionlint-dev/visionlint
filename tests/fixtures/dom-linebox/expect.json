@@ -1,0 +1,6 @@
+{
+  "case": "dom-linebox",
+  "input": "design.html",
+  "channel": "dom",
+  "findings": []
+}

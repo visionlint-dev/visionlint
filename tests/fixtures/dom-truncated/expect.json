@@ -1,0 +1,8 @@
+{
+  "case": "dom-truncated",
+  "input": "design.html",
+  "channel": "dom",
+  "findings": [
+    { "rule": "truncated", "level": "warn", "message": "「这一段文字很长会被切掉看不见后面」被切了" }
+  ]
+}

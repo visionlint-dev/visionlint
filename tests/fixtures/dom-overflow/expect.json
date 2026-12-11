@@ -1,0 +1,8 @@
+{
+  "case": "dom-overflow",
+  "input": "design.html",
+  "channel": "dom",
+  "findings": [
+    { "rule": "overflow", "level": "error", "message": "「wide」超出屏幕 120px" }
+  ]
+}

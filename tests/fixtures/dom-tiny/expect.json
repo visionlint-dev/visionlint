@@ -1,0 +1,8 @@
+{
+  "case": "dom-tiny",
+  "input": "design.html",
+  "channel": "dom",
+  "findings": [
+    { "rule": "tiny", "level": "warn", "message": "9px 的「太小了」太小" }
+  ]
+}
