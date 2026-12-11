@@ -136,17 +136,38 @@ export const tiny: Rule = {
   level: 'warn',
   needs: ['computedStyle'],
   run(tree: LayoutTree, cfg: RuleConfig): Finding[] {
-    const out: Finding[] = [];
+    // One root cause, one finding: a table of 200 rows with 11px labels has
+    // one problem, not two hundred.
+    const groups = new Map<number, { nodes: number[]; texts: string[]; rects: Rect[] }>();
+
     for (const n of textNodes(tree)) {
       if (n.fontSize === undefined) continue;
       if (n.fontSize >= cfg.minFontSize) continue;
+
+      const g = groups.get(n.fontSize);
+      if (g) {
+        g.nodes.push(n.index);
+        g.texts.push(labelOf(n));
+        g.rects.push(n.rect);
+      } else {
+        groups.set(n.fontSize, { nodes: [n.index], texts: [labelOf(n)], rects: [n.rect] });
+      }
+    }
+
+    const out: Finding[] = [];
+    for (const [size, g] of [...groups.entries()].sort((a, b) => a[0] - b[0])) {
       out.push({
         rule: 'tiny',
         level: 'warn',
-        message: `${n.fontSize}px 的「${labelOf(n)}」太小`,
-        nodes: [n.index],
-        detail: { fontSize: n.fontSize },
-        guidelines: [{ kind: 'outline', rect: n.rect, color: 'bad' }],
+        message:
+          g.nodes.length === 1
+            ? `${size}px 的「${g.texts[0]}」太小`
+            : `${g.nodes.length} 处文字只有 ${size}px(要 ≥ ${cfg.minFontSize}px)`,
+        nodes: g.nodes,
+        detail: { fontSize: size, count: g.nodes.length, samples: g.texts.slice(0, 5) },
+        guidelines: g.rects
+          .slice(0, 40)
+          .map((r) => ({ kind: 'outline' as const, rect: r, color: 'bad' as const })),
       });
     }
     return out;

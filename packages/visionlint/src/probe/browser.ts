@@ -75,7 +75,8 @@ export function findChrome(explicit?: string): string {
   );
 }
 
-function probeSource(): string {
+/** The probe's source, read from wherever this package keeps it. */
+export function readProbeSource(): string {
   const here = fileURLToPath(new URL('.', import.meta.url));
   for (const rel of ['../../src/probe/dom-extractor.js', './dom-extractor.js']) {
     const p = join(here, rel);
@@ -84,13 +85,17 @@ function probeSource(): string {
   throw new Error('找不到 dom-extractor.js');
 }
 
-interface Cdp {
+export interface Cdp {
   send(method: string, params?: Record<string, unknown>): Promise<any>;
   evaluate(expression: string): Promise<any>;
   close(): void;
 }
 
-async function connect(chromePath: string, opts: BrowserOptions): Promise<{ cdp: Cdp; proc: ChildProcess }> {
+/** Open a browser session. The caller drives it and closes it when done. */
+export async function connect(
+  chromePath: string,
+  opts: BrowserOptions,
+): Promise<{ cdp: Cdp; proc: ChildProcess }> {
   const port = 9000 + Math.floor(Math.random() * 900);
   const profile = mkdtempSync(join(tmpdir(), 'vlint-chrome-'));
   const args = [
@@ -206,7 +211,7 @@ export async function probeUrl(url: string, options: BrowserOptions = {}, config
     await sleep(settle);
 
     // 先把探针装进页面,再带着配置调用它
-    await cdp.evaluate(probeSource());
+    await cdp.evaluate(readProbeSource());
     const data = await cdp.evaluate(
       `__vlintCollect(document, window, ${JSON.stringify(config)})`,
     );

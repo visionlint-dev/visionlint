@@ -19,8 +19,10 @@ import {
 } from '../index.js';
 import { collect } from './channels.js';
 import { parseSvg } from '../svg/index.js';
-import { formatReport, levelRank } from './report.js';
+import { formatReport, levelRank } from './format.js';
 import { loadRules } from './rules-loader.js';
+import { applyExcludes, EXCLUDE_PATH, type ExcludeConfig } from '../excludes.js';
+import { buildReport } from './report.js';
 import { bundledFont } from './fonts.js';
 
 /** 目录下的 svg(递归)—— 量一批图标用 */
@@ -43,6 +45,7 @@ const USAGE = `vlint —— 给设计 Agent 用的版面检查与 SVG 辅助线
   vlint check <输入>      检查一个设计稿(.svg / .html / 网址)
   vlint overlay <输入>    只出辅助线 SVG
   vlint rules             列出规则
+  vlint report <输入>     生成 issue 报告(markdown + 每条一张示意图)
   vlint skill             打印 skill(装进你自己的 agent 用)
 
 选项:
@@ -63,6 +66,8 @@ const USAGE = `vlint —— 给设计 Agent 用的版面检查与 SVG 辅助线
   --rules <目录>          从目录加载外部规则(.mjs / .js)
   --font <路径>           用指定的字体度量文字(默认用内置的:拉丁 + 3755 常用汉字)
   --screenshot <路径>     顺便截一张视口的图(网页通道)
+  --exclude <路径>        已知例外的 json(默认找 .x-cmd/visionlint/known-exceptions.json)
+  --report <目录>         生成 issue 报告(markdown + 每条一张示意图)
   --preset <名字>         辅助线预设:golden-spiral / icon-grid
   --panel <选择器,选择器>  视作浮层面板的选择器
   --off-canvas <选择器,选择器>  关闭时停在视口外的容器(侧抽屉之类)
@@ -107,6 +112,8 @@ function parse(argv: string[]): Args {
       preset: { type: 'string' },
       font: { type: 'string' },
       screenshot: { type: 'string' },
+      exclude: { type: 'string' },
+      report: { type: 'string' },
       'for-ai': { type: 'boolean', default: false },
       'show-grid': { type: 'boolean', default: false },
       help: { type: 'boolean', default: false },
@@ -178,7 +185,7 @@ export async function main(argv: string[]): Promise<void> {
     return;
   }
 
-  if (args.command !== 'check' && args.command !== 'overlay') {
+  if (args.command !== 'check' && args.command !== 'overlay' && args.command !== 'report') {
     console.error(`不知道的命令:${args.command}\n`);
     console.error(USAGE);
     process.exit(3);
@@ -203,6 +210,19 @@ export async function main(argv: string[]): Promise<void> {
 
   const ignoreFile = readJson<IgnoreConfig>(args.values.ignore as string | undefined);
   if (ignoreFile?.ignore) ignores = [...ignores, ...ignoreFile.ignore];
+
+  // 已知例外:参数优先,否则找项目里的 .x-cmd/visionlint/known-exceptions.json
+  let excludeConfig: ExcludeConfig | undefined;
+  const excludeArg = args.values.exclude as string | undefined;
+  if (excludeArg) {
+    excludeConfig = readJson<ExcludeConfig>(excludeArg);
+  } else {
+    const inProject = resolve(process.cwd(), EXCLUDE_PATH);
+    if (existsSync(inProject)) {
+      excludeConfig = readJson<ExcludeConfig>(inProject);
+      console.error(`用项目里的已知例外:${inProject}`);
+    }
+  }
   if (args.values.scope !== undefined) overrides.scope = args.values.scope as 'layout' | 'logo';
   if (args.values.at !== undefined) overrides.logoAtSize = Number(args.values.at);
   if (args.values.grid !== undefined) overrides.gridUnit = Number(args.values.grid);
@@ -295,8 +315,37 @@ export async function main(argv: string[]): Promise<void> {
     console.error(`截图写到 ${resolve(shotPath)}`);
   }
 
+  if (args.command === 'report') {
+    const outDir = (args.values.report as string | undefined) ?? 'vlint-report';
+    const extraRules = args.values.rules ? await loadRules(args.values.rules as string) : [];
+    const result = await buildReport({
+      input: args.input!,
+      outDir: resolve(outDir),
+      cfg,
+      browser: {
+        ...(viewport ? { viewport } : {}),
+        ...(args.values.chrome ? { chromePath: args.values.chrome as string } : {}),
+      },
+      probe,
+      extraRules,
+    });
+    console.error(
+      `报告写到 ${resolve(outDir)}(${result.findings.length} 处,${result.pictures.length} 张示意图)`,
+    );
+    for (const f of result.findings) console.error(`  [${f.level}] ${f.rule}  ${f.message}`);
+    return;
+  }
+
+
   if (ignores.length) {
     report.findings = applyIgnores(report.findings, { ignore: ignores }, args.input, tree);
+  }
+  if (excludeConfig) {
+    const { kept, excluded } = applyExcludes(report.findings, excludeConfig, args.input, tree);
+    report.findings = kept;
+    for (const e of excluded) {
+      console.error(`已排除(已知例外):${e.finding.rule} —— ${e.finding.message}${e.note ? ` —— ${e.note}` : ''}`);
+    }
   }
 
   if (args.command === 'overlay') {

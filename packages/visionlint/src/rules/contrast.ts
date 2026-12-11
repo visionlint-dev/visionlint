@@ -29,6 +29,8 @@ export const contrast: Rule = {
         required: number;
         foreground: string;
         background: string;
+        fgRgb: { r: number; g: number; b: number };
+        bgRgb: { r: number; g: number; b: number };
         fontSize: number;
         large: boolean;
       }
@@ -70,6 +72,8 @@ export const contrast: Rule = {
         required: min,
         foreground: hex(fg),
         background: hex(bg),
+        fgRgb: { r: fg.r, g: fg.g, b: fg.b },
+        bgRgb: { r: bg.r, g: bg.g, b: bg.b },
         fontSize: size,
         large,
       });
@@ -93,6 +97,8 @@ export const contrast: Rule = {
           large: g.large,
           foreground: g.foreground,
           background: g.background,
+          fgRgb: g.fgRgb,
+          bgRgb: g.bgRgb,
           samples: g.texts.slice(0, 5),
         },
         guidelines: g.rects.map((r) => ({ kind: 'outline' as const, rect: r, color: 'bad' as const })),
