@@ -56,6 +56,7 @@ vlint check ./design.svg --json                # machine readable
 vlint overlay ./design.svg --out overlay.svg   # guidelines only
 vlint overlay ./design.svg --for-ai --out merged.svg   # merged into the design, for a VLM
 vlint rules                                    # list the rules
+vlint check https://example.com --screenshot shot.png   # and bring back a picture
 ```
 
 Three levels: **error = the information cannot be read** (overlap, overflow,

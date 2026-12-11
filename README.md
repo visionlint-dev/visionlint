@@ -52,6 +52,7 @@ vlint check ./design.svg --json                # 机器可读
 vlint overlay ./design.svg --out overlay.svg   # 只出辅助线
 vlint overlay ./design.svg --for-ai --out merged.svg   # 辅助线并进设计稿,给视觉模型看
 vlint rules                                    # 列出规则
+vlint check https://example.com --screenshot shot.png   # 顺便截一张视口的图
 ```
 
 输出分三级:**error = 信息读不到**(重叠、溢出、截断)、**warn = 看着别扭**(没对齐、点击区小、
