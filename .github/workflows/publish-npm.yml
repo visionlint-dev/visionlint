@@ -1,0 +1,46 @@
+name: publish-npm
+
+# Trusted publishing: npm hands out a short-lived token in exchange for this
+# workflow's OIDC identity. No long-lived secret to leak, no .npmrc to rotate.
+# The package name, repository and this workflow's filename must match what is
+# configured on npmjs.com -> the package -> Access Tokens -> Trusted Publisher.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+
+      # npm 11.5.1+ exchanges the OIDC token for a publish token on its own.
+      - run: npm install -g npm@latest
+
+      - name: Build the wasm SVG collector
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Publish
+        run: npm publish -w packages/visionlint --access public
+
+      - name: Verify it landed
+        run: |
+          sleep 30
+          npm view visionlint@0.1.0 version
+          npm view visionlint dist-tags --json
