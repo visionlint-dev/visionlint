@@ -54,16 +54,32 @@ const MEASURE = `
 `;
 
 /**
+ * Put a screenshot into the page, in pieces.
+ *
+ * A tall page's screenshot is megabytes of base64, and a message that size
+ * hangs the connection — the same failure the probe's result had. So it goes
+ * in 200 KB at a time and waits in the page for the crop to use.
+ */
+export async function putScreenshot(cdp: { evaluate: (expression: string) => Promise<any> }, b64: string): Promise<void> {
+  await cdp.evaluate(`(() => { window.__vlintShot = ''; return true; })()`);
+  const CHUNK = 200_000;
+  for (let i = 0; i < b64.length; i += CHUNK) {
+    await cdp.evaluate(`window.__vlintShot += ${JSON.stringify(b64.slice(i, i + CHUNK))}`);
+  }
+}
+
+/**
  * Crop a region out of a screenshot and measure it.
  *
- * `srcWidth` is the width of the source image in CSS pixels — the full-page
- * shot is as wide as the page, the viewport shot as wide as the window. The
- * region is in the same CSS pixels, measured from the top left of the source.
+ * The screenshot waits in the page (see putScreenshot). `srcWidth` is the
+ * width of the source image in CSS pixels — the full-page shot is as wide as
+ * the page, the viewport shot as wide as the window. The region is in the
+ * same CSS pixels, measured from the top left of the source.
  */
-export function cropScript(b64: string, region: Rect, srcWidth: number): string {
+export function cropScript(region: Rect, srcWidth: number): string {
   return `(async () => {
     const img = new Image();
-    img.src = 'data:image/png;base64,${b64}';
+    img.src = 'data:image/png;base64,' + window.__vlintShot;
     await img.decode();
     const s = img.width / ${srcWidth};
     const x = Math.max(0, Math.round(${region.x} * s));

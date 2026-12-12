@@ -44,14 +44,21 @@
     if (v) visibleEls.push({ el, ...v });
   }
 
+  // 祖先链每个元素重走一遍,大页上就是几万次 getComputedStyle —— 慢到出不来。
+  // 答案是祖先链的函数,同一个祖先的答案一样,记下来就够。
+  const scrollerCache = new Map();
   const inScroller = (el) => {
-    let e = el.parentElement;
-    while (e && e !== doc.body) {
-      const ox = styleOf(e).overflowX;
-      if (ox === 'auto' || ox === 'scroll') return true;
-      e = e.parentElement;
+    if (scrollerCache.has(el)) return scrollerCache.get(el);
+    const parent = el.parentElement;
+    let res;
+    if (!parent || parent === doc.body) {
+      res = false;
+    } else {
+      const ox = styleOf(parent).overflowX;
+      res = ox === 'auto' || ox === 'scroll' ? true : inScroller(parent);
     }
-    return false;
+    scrollerCache.set(el, res);
+    return res;
   };
 
   // Containers parked outside the viewport: an off-canvas drawer is not a

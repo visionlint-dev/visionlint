@@ -180,6 +180,33 @@ function sleep(ms: number) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
+/**
+ * The probe's measurements, in pieces.
+ *
+ * A big page's result does not fit in one message: a list of 19,000 companies
+ * comes to 9.6 MB of JSON, and asking the browser to hand that over in one
+ * go hangs the connection. The result is parked on the page and read back in
+ * slices — 200 KB each, which is fast.
+ */
+const PROBE_CHUNK = 200_000;
+
+export async function collectProbe(cdp: Cdp, config: ProbeConfig = {}): Promise<RawProbe> {
+  await cdp.evaluate(readProbeSource());
+  const length = Number(
+    await cdp.evaluate(`(() => {
+      window.__vlintProbeJson = JSON.stringify(__vlintCollect(document, window, ${JSON.stringify(config)}));
+      return window.__vlintProbeJson.length;
+    })()`),
+  );
+  if (!length) throw new Error('探针没有返回结果');
+
+  let json = '';
+  for (let i = 0; i < length; i += PROBE_CHUNK) {
+    json += await cdp.evaluate(`window.__vlintProbeJson.slice(${i}, ${i + PROBE_CHUNK})`);
+  }
+  return JSON.parse(json) as RawProbe;
+}
+
 /** Load a page, run the probe, return the raw measurements. */
 export async function probeUrl(url: string, options: BrowserOptions = {}, config: ProbeConfig = {}): Promise<RawProbe> {
   const chromePath = findChrome(options.chromePath);
@@ -210,12 +237,7 @@ export async function probeUrl(url: string, options: BrowserOptions = {}, config
     }
     await sleep(settle);
 
-    // 先把探针装进页面,再带着配置调用它
-    await cdp.evaluate(readProbeSource());
-    const data = await cdp.evaluate(
-      `__vlintCollect(document, window, ${JSON.stringify(config)})`,
-    );
-    if (!data) throw new Error('探针没有返回结果');
+    const data = await collectProbe(cdp, config);
 
     if (options.screenshot) {
       const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });

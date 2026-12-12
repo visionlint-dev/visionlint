@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "input": "https://x-cmd.com/nameprice/stars",
+  "channel": "dom",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "findings": [
+    {
+      "rule": "contrast",
+      "level": "error",
+      "message": "「免费」对比度只有 3.19:1(要 4.5:1)",
+      "detail": {
+        "ratio": 3.19,
+        "required": 4.5,
+        "count": 1,
+        "fontSize": 11.5,
+        "large": false,
+        "foreground": "#0f8f7a",
+        "background": "#dce8e0",
+        "fgRgb": {
+          "r": 15,
+          "g": 143,
+          "b": 122
+        },
+        "bgRgb": {
+          "r": 220,
+          "g": 232,
+          "b": 224
+        },
+        "samples": [
+          "免费"
+        ]
+      },
+      "elements": [
+        {
+          "index": 32,
+          "selector": "span.side-free",
+          "text": "免费",
+          "rect": {
+            "x": 237.53125,
+            "y": 103.140625,
+            "width": 39.46875,
+            "height": 22.96875
+          },
+          "color": "#0f8f7a",
+          "background": "#dce8e0"
+        }
+      ],
+      "pictures": {
+        "diagram": "01-contrast-diagram.png",
+        "location": "01-contrast.png"
+      }
+    }
+  ],
+  "excluded": [],
+  "skipped": [
+    {
+      "rule": "grid",
+      "reason": "此规则不适用于 dom 通道"
+    },
+    {
+      "rule": "logo-bleed",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-size",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-center",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-hues",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-fine",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-stroke",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    }
+  ]
+}

@@ -10,11 +10,11 @@
     {
       "rule": "contrast",
       "level": "error",
-      "message": "「/」对比度只有 3.81:1(要 4.5:1)",
+      "message": "2 处文字对比度只有 3.81:1(要 4.5:1)—— #726f7e 压在 #131218 上",
       "detail": {
         "ratio": 3.81,
         "required": 4.5,
-        "count": 1,
+        "count": 2,
         "fontSize": 20,
         "large": false,
         "foreground": "#726f7e",
@@ -30,6 +30,7 @@
           "b": 24
         },
         "samples": [
+          "37 个 · 0 个待 review",
           "/"
         ]
       },
@@ -46,6 +47,19 @@
           },
           "color": "#726f7e",
           "background": "#131218"
+        },
+        {
+          "index": 168,
+          "selector": "span#m-meta.meta",
+          "text": "37 个 · 0 个待 review",
+          "rect": {
+            "x": 326,
+            "y": 82,
+            "width": 120.15625,
+            "height": 20.625
+          },
+          "color": "#726f7e",
+          "background": "#131218"
         }
       ],
       "pictures": {
@@ -56,11 +70,11 @@
     {
       "rule": "contrast",
       "level": "error",
-      "message": "「第三方分类不收。均分 < 8 或未评 = 。」对比度只有 3.64:1(要 4.5:1)",
+      "message": "33 处文字对比度只有 3.64:1(要 4.5:1)—— #726f7e 压在 #18171e 上",
       "detail": {
         "ratio": 3.64,
         "required": 4.5,
-        "count": 1,
+        "count": 33,
         "fontSize": 12,
         "large": false,
         "foreground": "#726f7e",
@@ -76,7 +90,11 @@
           "b": 30
         },
         "samples": [
-          "第三方分类不收。均分 < 8 或未评 = 。"
+          "第三方分类不收。均分 < 8 或未评 = 。",
+          "10",
+          "30",
+          "8",
+          "4"
         ]
       },
       "elements": [
@@ -92,11 +110,1941 @@
           },
           "color": "#726f7e",
           "background": "#18171e"
+        },
+        {
+          "index": 41,
+          "selector": "span.c",
+          "text": "10",
+          "rect": {
+            "x": 167.84375,
+            "y": 205.546875,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 45,
+          "selector": "span.c",
+          "text": "8",
+          "rect": {
+            "x": 174.84375,
+            "y": 244.640625,
+            "width": 7,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 49,
+          "selector": "span.c",
+          "text": "30",
+          "rect": {
+            "x": 160.84375,
+            "y": 283.734375,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 53,
+          "selector": "span.c",
+          "text": "4",
+          "rect": {
+            "x": 174.84375,
+            "y": 322.828125,
+            "width": 7,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 57,
+          "selector": "span.c",
+          "text": "5",
+          "rect": {
+            "x": 174.84375,
+            "y": 361.921875,
+            "width": 7,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 61,
+          "selector": "span.c",
+          "text": "55",
+          "rect": {
+            "x": 160.84375,
+            "y": 401.015625,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 65,
+          "selector": "span.c",
+          "text": "9",
+          "rect": {
+            "x": 174.84375,
+            "y": 440.109375,
+            "width": 7,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 69,
+          "selector": "span.c",
+          "text": "9",
+          "rect": {
+            "x": 218,
+            "y": 479.203125,
+            "width": 7,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 72,
+          "selector": "span.c",
+          "text": "21",
+          "rect": {
+            "x": 167.84375,
+            "y": 518.296875,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 76,
+          "selector": "span.c",
+          "text": "49",
+          "rect": {
+            "x": 160.84375,
+            "y": 557.390625,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 80,
+          "selector": "span.c",
+          "text": "5",
+          "rect": {
+            "x": 174.84375,
+            "y": 596.484375,
+            "width": 7,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 84,
+          "selector": "span.c",
+          "text": "37",
+          "rect": {
+            "x": 160.84375,
+            "y": 635.578125,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 88,
+          "selector": "span.c",
+          "text": "27",
+          "rect": {
+            "x": 167.84375,
+            "y": 674.671875,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 92,
+          "selector": "span.c",
+          "text": "8",
+          "rect": {
+            "x": 174.84375,
+            "y": 713.765625,
+            "width": 7,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 96,
+          "selector": "span.c",
+          "text": "17",
+          "rect": {
+            "x": 167.84375,
+            "y": 752.859375,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 100,
+          "selector": "span.c",
+          "text": "16",
+          "rect": {
+            "x": 167.84375,
+            "y": 791.953125,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 104,
+          "selector": "span.c",
+          "text": "23",
+          "rect": {
+            "x": 167.84375,
+            "y": 831.046875,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 108,
+          "selector": "span.c",
+          "text": "8",
+          "rect": {
+            "x": 174.84375,
+            "y": 870.140625,
+            "width": 7,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 112,
+          "selector": "span.c",
+          "text": "11",
+          "rect": {
+            "x": 167.84375,
+            "y": 909.234375,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 116,
+          "selector": "span.c",
+          "text": "36",
+          "rect": {
+            "x": 160.84375,
+            "y": 948.328125,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 120,
+          "selector": "span.c",
+          "text": "8",
+          "rect": {
+            "x": 218,
+            "y": 987.421875,
+            "width": 7,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 123,
+          "selector": "span.c",
+          "text": "10",
+          "rect": {
+            "x": 167.84375,
+            "y": 1026.515625,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 127,
+          "selector": "span.c",
+          "text": "15",
+          "rect": {
+            "x": 167.84375,
+            "y": 1065.609375,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 131,
+          "selector": "span.c",
+          "text": "8",
+          "rect": {
+            "x": 174.84375,
+            "y": 1104.703125,
+            "width": 7,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 135,
+          "selector": "span.c",
+          "text": "4",
+          "rect": {
+            "x": 174.84375,
+            "y": 1143.796875,
+            "width": 7,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 139,
+          "selector": "span.c",
+          "text": "29",
+          "rect": {
+            "x": 167.84375,
+            "y": 1182.890625,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 143,
+          "selector": "span.c",
+          "text": "20",
+          "rect": {
+            "x": 167.84375,
+            "y": 1221.984375,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 147,
+          "selector": "span.c",
+          "text": "21",
+          "rect": {
+            "x": 167.84375,
+            "y": 1261.078125,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 151,
+          "selector": "span.c",
+          "text": "8",
+          "rect": {
+            "x": 174.84375,
+            "y": 1300.171875,
+            "width": 7,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 155,
+          "selector": "span.c",
+          "text": "17",
+          "rect": {
+            "x": 167.84375,
+            "y": 1339.265625,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 159,
+          "selector": "span.c",
+          "text": "51",
+          "rect": {
+            "x": 160.84375,
+            "y": 1378.359375,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        },
+        {
+          "index": 163,
+          "selector": "span.c",
+          "text": "28",
+          "rect": {
+            "x": 167.84375,
+            "y": 1417.453125,
+            "width": 14,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
         }
       ],
       "pictures": {
         "diagram": "02-contrast-diagram.png",
         "location": "02-contrast.png"
+      }
+    },
+    {
+      "rule": "contrast",
+      "level": "error",
+      "message": "37 处文字对比度只有 3.49:1(要 4.5:1)—— #726f7e 压在 #1c1b22 上",
+      "detail": {
+        "ratio": 3.49,
+        "required": 4.5,
+        "count": 37,
+        "fontSize": 10.5,
+        "large": false,
+        "foreground": "#726f7e",
+        "background": "#1c1b22",
+        "fgRgb": {
+          "r": 114,
+          "g": 111,
+          "b": 126
+        },
+        "bgRgb": {
+          "r": 28,
+          "g": 27,
+          "b": 34
+        },
+        "samples": [
+          "屋顶十字架、蓝色尖顶墙身、白色拱门与两侧立柱",
+          "深色机身、取景凸起、蓝色大光圈与白色内芯",
+          "烈日、沙丘曲线、绿色仙人掌",
+          "圆形表盘、红黑双色指针",
+          "海浪、沙洲小岛、椰树"
+        ]
+      },
+      "elements": [
+        {
+          "index": 176,
+          "selector": "div.el",
+          "text": "深色机身、取景凸起、蓝色大光圈与白色内芯",
+          "rect": {
+            "x": 286,
+            "y": 243.375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 184,
+          "selector": "div.el",
+          "text": "屋顶十字架、蓝色尖顶墙身、白色拱门与两侧立柱",
+          "rect": {
+            "x": 427.140625,
+            "y": 243.375,
+            "width": 109.140625,
+            "height": 45.65625
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 192,
+          "selector": "div.el",
+          "text": "圆形表盘、红黑双色指针",
+          "rect": {
+            "x": 568.28125,
+            "y": 243.375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 200,
+          "selector": "div.el",
+          "text": "烈日、沙丘曲线、绿色仙人掌",
+          "rect": {
+            "x": 709.421875,
+            "y": 243.375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 208,
+          "selector": "div.el",
+          "text": "海浪、沙洲小岛、椰树",
+          "rect": {
+            "x": 850.5625,
+            "y": 243.375,
+            "width": 109.140625,
+            "height": 15.21875
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 216,
+          "selector": "div.el",
+          "text": "三角檐顶、三根立柱与台基",
+          "rect": {
+            "x": 991.703125,
+            "y": 243.375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 224,
+          "selector": "div.el",
+          "text": "三折彩色地图页",
+          "rect": {
+            "x": 1132.84375,
+            "y": 243.375,
+            "width": 109.140625,
+            "height": 15.21875
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 232,
+          "selector": "div.el",
+          "text": "层叠山脊线与右上落日",
+          "rect": {
+            "x": 286,
+            "y": 427.765625,
+            "width": 109.140625,
+            "height": 15.21875
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 240,
+          "selector": "div.el",
+          "text": "紫色证件本、圆形印章与横线文字",
+          "rect": {
+            "x": 427.140625,
+            "y": 427.765625,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 248,
+          "selector": "div.el",
+          "text": "橙色三角帐篷、支架杆与白色门帘",
+          "rect": {
+            "x": 568.28125,
+            "y": 427.765625,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 256,
+          "selector": "div.el",
+          "text": "橙色票面、右侧虚线撕口与两侧半圆缺口",
+          "rect": {
+            "x": 709.421875,
+            "y": 427.765625,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 264,
+          "selector": "div.el",
+          "text": "斜向升空的客机、橙色尾翼、跑道与中线虚线",
+          "rect": {
+            "x": 850.5625,
+            "y": 427.765625,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 272,
+          "selector": "div.el",
+          "text": "红白遮阳伞、太阳、沙岸弧线",
+          "rect": {
+            "x": 991.703125,
+            "y": 427.765625,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 280,
+          "selector": "div.el",
+          "text": "赭红岩壁、层理线、谷底溪流、远处台地",
+          "rect": {
+            "x": 1132.84375,
+            "y": 427.765625,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 288,
+          "selector": "div.el",
+          "text": "尖顶塔楼、垛口主楼、拱门与旗",
+          "rect": {
+            "x": 286,
+            "y": 596.9375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 296,
+          "selector": "div.el",
+          "text": "$ 与 ¥ 双币硬币、上下循环箭头",
+          "rect": {
+            "x": 427.140625,
+            "y": 612.53125,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 304,
+          "selector": "div.el",
+          "text": "三棵错落的松树、深浅两层绿、草地条",
+          "rect": {
+            "x": 568.28125,
+            "y": 596.9375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 312,
+          "selector": "div.el",
+          "text": "锯齿状冰崖、两道深蓝裂隙、融水涟漪",
+          "rect": {
+            "x": 709.421875,
+            "y": 596.9375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 320,
+          "selector": "div.el",
+          "text": "龙门吊、集装箱、码头边扬帆的船",
+          "rect": {
+            "x": 850.5625,
+            "y": 596.9375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 328,
+          "selector": "div.el",
+          "text": "石环围起的水池、三缕升腾的蒸汽、水面涟漪",
+          "rect": {
+            "x": 991.703125,
+            "y": 596.9375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 336,
+          "selector": "div.el",
+          "text": "楼顶 H 字招牌、成排的窗与门",
+          "rect": {
+            "x": 1132.84375,
+            "y": 596.9375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 344,
+          "selector": "div.el",
+          "text": "红色图钉、数字站牌站点、行程条目",
+          "rect": {
+            "x": 286,
+            "y": 781.703125,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 352,
+          "selector": "div.el",
+          "text": "行李车横杆、条纹箱体、双轮",
+          "rect": {
+            "x": 427.140625,
+            "y": 781.703125,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 360,
+          "selector": "div.el",
+          "text": "起伏草丘、绵羊、雏菊、飞鸟",
+          "rect": {
+            "x": 568.28125,
+            "y": 781.703125,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 368,
+          "selector": "div.el",
+          "text": "亭亭如盖的树、木质长椅、草地线",
+          "rect": {
+            "x": 709.421875,
+            "y": 781.703125,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 376,
+          "selector": "div.el",
+          "text": "绿色起点圆点、虚线弯路、红色终点图钉",
+          "rect": {
+            "x": 850.5625,
+            "y": 781.703125,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 384,
+          "selector": "div.el",
+          "text": "断裂的山花墙、折断的残柱、倾倒的柱段",
+          "rect": {
+            "x": 991.703125,
+            "y": 781.703125,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 392,
+          "selector": "div.el",
+          "text": "屈膝前倾的滑雪者、双雪板与雪杖、雪道斜线与雪雾",
+          "rect": {
+            "x": 1132.84375,
+            "y": 781.703125,
+            "width": 109.140625,
+            "height": 45.65625
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 400,
+          "selector": "div.el",
+          "text": "拉杆拉出的行李箱、滚轮、身后动感线",
+          "rect": {
+            "x": 286,
+            "y": 966.09375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 408,
+          "selector": "div.el",
+          "text": "立板滑行的冲浪者、浪花、双道涌浪",
+          "rect": {
+            "x": 427.140625,
+            "y": 966.09375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 416,
+          "selector": "div.el",
+          "text": "三重飞檐、层层收分的塔身、塔刹",
+          "rect": {
+            "x": 568.28125,
+            "y": 966.09375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 424,
+          "selector": "div.el",
+          "text": "证件页与证件照、倾斜的圆形出入境章",
+          "rect": {
+            "x": 709.421875,
+            "y": 966.09375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 432,
+          "selector": "div.el",
+          "text": "双色锥形山体、下淌的岩浆、喷发的熔岩团",
+          "rect": {
+            "x": 850.5625,
+            "y": 966.09375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 440,
+          "selector": "div.el",
+          "text": "两侧崖壁、直落的水帘、溅起的水花与水潭",
+          "rect": {
+            "x": 991.703125,
+            "y": 966.09375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 448,
+          "selector": "div.el",
+          "text": "白塔红纹、灯室与分层光束、拱门",
+          "rect": {
+            "x": 1132.84375,
+            "y": 966.09375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 456,
+          "selector": "div.el",
+          "text": "大帆船(主帆前帆齐扬)、日轮与三层海浪",
+          "rect": {
+            "x": 286,
+            "y": 1135.265625,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 465,
+          "selector": "div.el",
+          "text": "雪花玻璃球、球内雪山、木质底座与心形吊牌",
+          "rect": {
+            "x": 427.140625,
+            "y": 1135.265625,
+            "width": 109.140625,
+            "height": 45.65625
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        }
+      ],
+      "pictures": {
+        "diagram": "03-contrast-diagram.png",
+        "location": "03-contrast.png"
+      }
+    },
+    {
+      "rule": "tiny",
+      "level": "warn",
+      "message": "75 处文字只有 10.5px(要 ≥ 11px)",
+      "detail": {
+        "fontSize": 10.5,
+        "count": 75,
+        "samples": [
+          "深色机身、取景凸起、蓝色大光圈与白色内芯",
+          "通过",
+          "屋顶十字架、蓝色尖顶墙身、白色拱门与两侧立柱",
+          "通过",
+          "圆形表盘、红黑双色指针"
+        ]
+      },
+      "elements": [
+        {
+          "index": 176,
+          "selector": "div.el",
+          "text": "深色机身、取景凸起、蓝色大光圈与白色内芯",
+          "rect": {
+            "x": 286,
+            "y": 243.375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 179,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 335.984375,
+            "y": 281,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 184,
+          "selector": "div.el",
+          "text": "屋顶十字架、蓝色尖顶墙身、白色拱门与两侧立柱",
+          "rect": {
+            "x": 427.140625,
+            "y": 243.375,
+            "width": 109.140625,
+            "height": 45.65625
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 187,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 477.125,
+            "y": 296.21875,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 192,
+          "selector": "div.el",
+          "text": "圆形表盘、红黑双色指针",
+          "rect": {
+            "x": 568.28125,
+            "y": 243.375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 195,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 618.265625,
+            "y": 281,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 200,
+          "selector": "div.el",
+          "text": "烈日、沙丘曲线、绿色仙人掌",
+          "rect": {
+            "x": 709.421875,
+            "y": 243.375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 203,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 759.40625,
+            "y": 281,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 208,
+          "selector": "div.el",
+          "text": "海浪、沙洲小岛、椰树",
+          "rect": {
+            "x": 850.5625,
+            "y": 243.375,
+            "width": 109.140625,
+            "height": 15.21875
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 211,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 900.546875,
+            "y": 265.78125,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 216,
+          "selector": "div.el",
+          "text": "三角檐顶、三根立柱与台基",
+          "rect": {
+            "x": 991.703125,
+            "y": 243.375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 219,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 1041.6875,
+            "y": 281,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 224,
+          "selector": "div.el",
+          "text": "三折彩色地图页",
+          "rect": {
+            "x": 1132.84375,
+            "y": 243.375,
+            "width": 109.140625,
+            "height": 15.21875
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 227,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 1182.828125,
+            "y": 265.78125,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 232,
+          "selector": "div.el",
+          "text": "层叠山脊线与右上落日",
+          "rect": {
+            "x": 286,
+            "y": 427.765625,
+            "width": 109.140625,
+            "height": 15.21875
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 235,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 335.984375,
+            "y": 450.171875,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 240,
+          "selector": "div.el",
+          "text": "紫色证件本、圆形印章与横线文字",
+          "rect": {
+            "x": 427.140625,
+            "y": 427.765625,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 243,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 477.125,
+            "y": 465.390625,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 248,
+          "selector": "div.el",
+          "text": "橙色三角帐篷、支架杆与白色门帘",
+          "rect": {
+            "x": 568.28125,
+            "y": 427.765625,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 251,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 618.265625,
+            "y": 465.390625,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 256,
+          "selector": "div.el",
+          "text": "橙色票面、右侧虚线撕口与两侧半圆缺口",
+          "rect": {
+            "x": 709.421875,
+            "y": 427.765625,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 259,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 759.40625,
+            "y": 465.390625,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 264,
+          "selector": "div.el",
+          "text": "斜向升空的客机、橙色尾翼、跑道与中线虚线",
+          "rect": {
+            "x": 850.5625,
+            "y": 427.765625,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 267,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 900.546875,
+            "y": 465.390625,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 272,
+          "selector": "div.el",
+          "text": "红白遮阳伞、太阳、沙岸弧线",
+          "rect": {
+            "x": 991.703125,
+            "y": 427.765625,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 275,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 1041.6875,
+            "y": 465.390625,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 280,
+          "selector": "div.el",
+          "text": "赭红岩壁、层理线、谷底溪流、远处台地",
+          "rect": {
+            "x": 1132.84375,
+            "y": 427.765625,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 283,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 1182.828125,
+            "y": 465.390625,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 288,
+          "selector": "div.el",
+          "text": "尖顶塔楼、垛口主楼、拱门与旗",
+          "rect": {
+            "x": 286,
+            "y": 596.9375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 291,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 335.984375,
+            "y": 634.5625,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 296,
+          "selector": "div.el",
+          "text": "$ 与 ¥ 双币硬币、上下循环箭头",
+          "rect": {
+            "x": 427.140625,
+            "y": 612.53125,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 299,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 477.125,
+            "y": 650.15625,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 304,
+          "selector": "div.el",
+          "text": "三棵错落的松树、深浅两层绿、草地条",
+          "rect": {
+            "x": 568.28125,
+            "y": 596.9375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 307,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 618.265625,
+            "y": 634.5625,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 312,
+          "selector": "div.el",
+          "text": "锯齿状冰崖、两道深蓝裂隙、融水涟漪",
+          "rect": {
+            "x": 709.421875,
+            "y": 596.9375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 315,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 759.40625,
+            "y": 634.5625,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 320,
+          "selector": "div.el",
+          "text": "龙门吊、集装箱、码头边扬帆的船",
+          "rect": {
+            "x": 850.5625,
+            "y": 596.9375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 323,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 900.546875,
+            "y": 634.5625,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 328,
+          "selector": "div.el",
+          "text": "石环围起的水池、三缕升腾的蒸汽、水面涟漪",
+          "rect": {
+            "x": 991.703125,
+            "y": 596.9375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 331,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 1041.6875,
+            "y": 634.5625,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 336,
+          "selector": "div.el",
+          "text": "楼顶 H 字招牌、成排的窗与门",
+          "rect": {
+            "x": 1132.84375,
+            "y": 596.9375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 339,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 1182.828125,
+            "y": 634.5625,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 344,
+          "selector": "div.el",
+          "text": "红色图钉、数字站牌站点、行程条目",
+          "rect": {
+            "x": 286,
+            "y": 781.703125,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 347,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 335.984375,
+            "y": 819.328125,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 352,
+          "selector": "div.el",
+          "text": "行李车横杆、条纹箱体、双轮",
+          "rect": {
+            "x": 427.140625,
+            "y": 781.703125,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 355,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 477.125,
+            "y": 819.328125,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 360,
+          "selector": "div.el",
+          "text": "起伏草丘、绵羊、雏菊、飞鸟",
+          "rect": {
+            "x": 568.28125,
+            "y": 781.703125,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 363,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 618.265625,
+            "y": 819.328125,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 368,
+          "selector": "div.el",
+          "text": "亭亭如盖的树、木质长椅、草地线",
+          "rect": {
+            "x": 709.421875,
+            "y": 781.703125,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 371,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 759.40625,
+            "y": 819.328125,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 376,
+          "selector": "div.el",
+          "text": "绿色起点圆点、虚线弯路、红色终点图钉",
+          "rect": {
+            "x": 850.5625,
+            "y": 781.703125,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 379,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 900.546875,
+            "y": 819.328125,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 384,
+          "selector": "div.el",
+          "text": "断裂的山花墙、折断的残柱、倾倒的柱段",
+          "rect": {
+            "x": 991.703125,
+            "y": 781.703125,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 387,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 1041.6875,
+            "y": 819.328125,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 392,
+          "selector": "div.el",
+          "text": "屈膝前倾的滑雪者、双雪板与雪杖、雪道斜线与雪雾",
+          "rect": {
+            "x": 1132.84375,
+            "y": 781.703125,
+            "width": 109.140625,
+            "height": 45.65625
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 395,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 1182.828125,
+            "y": 834.546875,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 400,
+          "selector": "div.el",
+          "text": "拉杆拉出的行李箱、滚轮、身后动感线",
+          "rect": {
+            "x": 286,
+            "y": 966.09375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 403,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 335.984375,
+            "y": 1003.71875,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 408,
+          "selector": "div.el",
+          "text": "立板滑行的冲浪者、浪花、双道涌浪",
+          "rect": {
+            "x": 427.140625,
+            "y": 966.09375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 411,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 477.125,
+            "y": 1003.71875,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 416,
+          "selector": "div.el",
+          "text": "三重飞檐、层层收分的塔身、塔刹",
+          "rect": {
+            "x": 568.28125,
+            "y": 966.09375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 419,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 618.265625,
+            "y": 1003.71875,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 424,
+          "selector": "div.el",
+          "text": "证件页与证件照、倾斜的圆形出入境章",
+          "rect": {
+            "x": 709.421875,
+            "y": 966.09375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 427,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 759.40625,
+            "y": 1003.71875,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 432,
+          "selector": "div.el",
+          "text": "双色锥形山体、下淌的岩浆、喷发的熔岩团",
+          "rect": {
+            "x": 850.5625,
+            "y": 966.09375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 435,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 900.546875,
+            "y": 1003.71875,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 440,
+          "selector": "div.el",
+          "text": "两侧崖壁、直落的水帘、溅起的水花与水潭",
+          "rect": {
+            "x": 991.703125,
+            "y": 966.09375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 443,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 1041.6875,
+            "y": 1003.71875,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 448,
+          "selector": "div.el",
+          "text": "白塔红纹、灯室与分层光束、拱门",
+          "rect": {
+            "x": 1132.84375,
+            "y": 966.09375,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 451,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 1182.828125,
+            "y": 1003.71875,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 456,
+          "selector": "div.el",
+          "text": "大帆船(主帆前帆齐扬)、日轮与三层海浪",
+          "rect": {
+            "x": 286,
+            "y": 1135.265625,
+            "width": 109.140625,
+            "height": 30.4375
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 459,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 335.984375,
+            "y": 1172.890625,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        },
+        {
+          "index": 460,
+          "selector": "span.fb",
+          "text": "1 人评 · 均 5",
+          "rect": {
+            "x": 310.40625,
+            "y": 1194.84375,
+            "width": 60.3125,
+            "height": 17.3125
+          },
+          "color": "#fdba74",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 465,
+          "selector": "div.el",
+          "text": "雪花玻璃球、球内雪山、木质底座与心形吊牌",
+          "rect": {
+            "x": 427.140625,
+            "y": 1135.265625,
+            "width": 109.140625,
+            "height": 45.65625
+          },
+          "color": "#726f7e",
+          "background": "#1c1b22"
+        },
+        {
+          "index": 468,
+          "selector": "span.flag.ok",
+          "text": "通过",
+          "rect": {
+            "x": 477.125,
+            "y": 1188.109375,
+            "width": 33,
+            "height": 15.75
+          },
+          "color": "#22c55e",
+          "background": "#1d312a"
+        }
+      ],
+      "pictures": {
+        "location": "04-tiny.png"
       }
     }
   ],

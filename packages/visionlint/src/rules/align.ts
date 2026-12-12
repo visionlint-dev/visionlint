@@ -9,6 +9,18 @@ import { isAlignable, labelOf } from '../tree.js';
  * what keeps this quiet: a page full of unrelated boxes never forms a group,
  * so only siblings that genuinely belong together are compared.
  */
+/**
+ * True when the node's position is decided by the text flow, not the author.
+ *
+ * An inline element that wrapped to the next line sits lower than its
+ * siblings — that is how text works, not a misalignment. Comparing the tops
+ * of inline elements across lines compares apples to oranges, so they are
+ * left out. `inline-block` has its own box and stays in.
+ */
+function isInline(node: LayoutNode): boolean {
+  return node.display === 'inline';
+}
+
 export const align: Rule = {
   id: 'align',
   level: 'warn',
@@ -18,6 +30,7 @@ export const align: Rule = {
 
     for (const n of tree.nodes) {
       if (!isAlignable(n)) continue;
+      if (isInline(n)) continue;
       const key = `${n.parent ?? -1}|${n.kind}`;
       const g = groups.get(key);
       if (g) g.push(n);
@@ -90,6 +103,7 @@ export const alignTop: Rule = {
     const groups = new Map<string, LayoutNode[]>();
     for (const n of tree.nodes) {
       if (!isAlignable(n)) continue;
+      if (isInline(n)) continue;
       const key = `${n.parent ?? -1}|${n.kind}`;
       const g = groups.get(key);
       if (g) g.push(n);

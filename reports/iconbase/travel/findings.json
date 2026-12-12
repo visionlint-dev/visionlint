@@ -3166,141 +3166,6 @@
       }
     },
     {
-      "rule": "tap",
-      "level": "warn",
-      "message": "3 处可点区域高只有 21(要 24×24)",
-      "detail": {
-        "width": 26,
-        "height": 21,
-        "count": 3,
-        "samples": [
-          "a",
-          "a",
-          "a"
-        ]
-      },
-      "elements": [
-        {
-          "index": 1318,
-          "selector": "a",
-          "text": "图库",
-          "rect": {
-            "x": 256,
-            "y": 7290.9375,
-            "width": 26,
-            "height": 21.4375
-          },
-          "color": "#a09cab",
-          "background": "#131218"
-        },
-        {
-          "index": 1319,
-          "selector": "a",
-          "text": "合成",
-          "rect": {
-            "x": 298,
-            "y": 7290.9375,
-            "width": 26,
-            "height": 21.4375
-          },
-          "color": "#a09cab",
-          "background": "#131218"
-        },
-        {
-          "index": 1321,
-          "selector": "a",
-          "text": "文档",
-          "rect": {
-            "x": 395,
-            "y": 7290.9375,
-            "width": 26,
-            "height": 21.4375
-          },
-          "color": "#a09cab",
-          "background": "#131218"
-        }
-      ],
-      "pictures": {
-        "location": "13-tap.png"
-      }
-    },
-    {
-      "rule": "tap",
-      "level": "warn",
-      "message": "2 处可点区域高只有 21(要 24×24)",
-      "detail": {
-        "width": 39,
-        "height": 21,
-        "count": 2,
-        "samples": [
-          "a",
-          "a"
-        ]
-      },
-      "elements": [
-        {
-          "index": 1320,
-          "selector": "a",
-          "text": "编辑器",
-          "rect": {
-            "x": 340,
-            "y": 7290.9375,
-            "width": 39,
-            "height": 21.4375
-          },
-          "color": "#a09cab",
-          "background": "#131218"
-        },
-        {
-          "index": 1323,
-          "selector": "a",
-          "text": "数据仓",
-          "rect": {
-            "x": 496.953125,
-            "y": 7290.9375,
-            "width": 39,
-            "height": 21.4375
-          },
-          "color": "#a09cab",
-          "background": "#131218"
-        }
-      ],
-      "pictures": {
-        "location": "14-tap.png"
-      }
-    },
-    {
-      "rule": "tap",
-      "level": "warn",
-      "message": "可点区域只有 44×21(a)",
-      "detail": {
-        "width": 44,
-        "height": 21,
-        "count": 1,
-        "samples": [
-          "a"
-        ]
-      },
-      "elements": [
-        {
-          "index": 1322,
-          "selector": "a",
-          "text": "llms.txt",
-          "rect": {
-            "x": 437,
-            "y": 7290.9375,
-            "width": 43.953125,
-            "height": 21.4375
-          },
-          "color": "#a09cab",
-          "background": "#131218"
-        }
-      ],
-      "pictures": {
-        "location": "15-tap.png"
-      }
-    },
-    {
       "rule": "tiny",
       "level": "warn",
       "message": "69 处文字只有 10.5px(要 ≥ 11px)",
@@ -4215,7 +4080,7 @@
         }
       ],
       "pictures": {
-        "location": "16-tiny.png"
+        "location": "13-tiny.png"
       }
     },
     {
@@ -6030,7 +5895,7 @@
         }
       ],
       "pictures": {
-        "location": "17-tiny.png"
+        "location": "14-tiny.png"
       }
     }
   ],

@@ -877,172 +877,6 @@
       }
     },
     {
-      "rule": "tap",
-      "level": "warn",
-      "message": "可点区域只有 20×30(button#lang.lang-toggle)",
-      "detail": {
-        "width": 20,
-        "height": 30,
-        "count": 1,
-        "samples": [
-          "button#lang.lang-toggle"
-        ]
-      },
-      "elements": [
-        {
-          "index": 21,
-          "selector": "button#lang.lang-toggle",
-          "text": "EN",
-          "rect": {
-            "x": 1090.34375,
-            "y": 11,
-            "width": 19.609375,
-            "height": 30
-          },
-          "color": "#a09cab",
-          "background": "#131218"
-        }
-      ],
-      "pictures": {
-        "location": "02-tap.png"
-      }
-    },
-    {
-      "rule": "tap",
-      "level": "warn",
-      "message": "3 处可点区域高只有 21(要 24×24)",
-      "detail": {
-        "width": 26,
-        "height": 21,
-        "count": 3,
-        "samples": [
-          "a",
-          "a",
-          "a"
-        ]
-      },
-      "elements": [
-        {
-          "index": 616,
-          "selector": "a",
-          "text": "图库",
-          "rect": {
-            "x": 290,
-            "y": 2306.65625,
-            "width": 26,
-            "height": 21.4375
-          },
-          "color": "#a09cab",
-          "background": "#131218"
-        },
-        {
-          "index": 617,
-          "selector": "a",
-          "text": "合成",
-          "rect": {
-            "x": 332,
-            "y": 2306.65625,
-            "width": 26,
-            "height": 21.4375
-          },
-          "color": "#a09cab",
-          "background": "#131218"
-        },
-        {
-          "index": 619,
-          "selector": "a",
-          "text": "文档",
-          "rect": {
-            "x": 429,
-            "y": 2306.65625,
-            "width": 26,
-            "height": 21.4375
-          },
-          "color": "#a09cab",
-          "background": "#131218"
-        }
-      ],
-      "pictures": {
-        "location": "03-tap.png"
-      }
-    },
-    {
-      "rule": "tap",
-      "level": "warn",
-      "message": "2 处可点区域高只有 21(要 24×24)",
-      "detail": {
-        "width": 39,
-        "height": 21,
-        "count": 2,
-        "samples": [
-          "a",
-          "a"
-        ]
-      },
-      "elements": [
-        {
-          "index": 618,
-          "selector": "a",
-          "text": "编辑器",
-          "rect": {
-            "x": 374,
-            "y": 2306.65625,
-            "width": 39,
-            "height": 21.4375
-          },
-          "color": "#a09cab",
-          "background": "#131218"
-        },
-        {
-          "index": 621,
-          "selector": "a",
-          "text": "数据仓",
-          "rect": {
-            "x": 530.953125,
-            "y": 2306.65625,
-            "width": 39,
-            "height": 21.4375
-          },
-          "color": "#a09cab",
-          "background": "#131218"
-        }
-      ],
-      "pictures": {
-        "location": "04-tap.png"
-      }
-    },
-    {
-      "rule": "tap",
-      "level": "warn",
-      "message": "可点区域只有 44×21(a)",
-      "detail": {
-        "width": 44,
-        "height": 21,
-        "count": 1,
-        "samples": [
-          "a"
-        ]
-      },
-      "elements": [
-        {
-          "index": 620,
-          "selector": "a",
-          "text": "llms.txt",
-          "rect": {
-            "x": 471,
-            "y": 2306.65625,
-            "width": 43.953125,
-            "height": 21.4375
-          },
-          "color": "#a09cab",
-          "background": "#131218"
-        }
-      ],
-      "pictures": {
-        "location": "05-tap.png"
-      }
-    },
-    {
       "rule": "truncated",
       "level": "warn",
       "message": "「PostgreSQL(自绘抽象符号,非官方标识)」被切了",
@@ -1066,7 +900,7 @@
         }
       ],
       "pictures": {
-        "location": "06-truncated.png"
+        "location": "02-truncated.png"
       }
     },
     {
@@ -1093,7 +927,7 @@
         }
       ],
       "pictures": {
-        "location": "07-truncated.png"
+        "location": "03-truncated.png"
       }
     }
   ],

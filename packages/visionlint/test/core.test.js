@@ -186,3 +186,67 @@ test('exemptions are data and remove findings', () => {
   const kept = applyIgnores(report.findings, { ignore: [{ rule: 'overlap', selector: 'a.price' }] }, 'x.html', t);
   assert.equal(kept.filter((f) => f.rule === 'overlap').length, 0);
 });
+
+test('a fixed drawer parked off-screen does not overflow the page', () => {
+  // The drawer is fixed and sits past the right edge. It is out of the flow,
+  // so it cannot make the document scroll — reporting it as an overflow is a
+  // false positive. (Found on x-cmd.com/nameprice.)
+  const nodes = [
+    node(0, { rect: { x: 20, y: 20, width: 200, height: 40 } }),
+    node(1, { position: 'fixed', rect: { x: 1280, y: 0, width: 520, height: 900 } }),
+    node(2, { parent: 1, rect: { x: 1280, y: 0, width: 520, height: 56 } }),
+    node(3, { parent: 2, rect: { x: 1300, y: 14, width: 50, height: 28 } }),
+  ];
+  const report = lint(tree(nodes, 'dom'), makeConfig(), 'x.html');
+  const overflow = report.findings.filter((f) => f.rule === 'overflow');
+  assert.equal(overflow.length, 0, 'a fixed subtree cannot overflow the document');
+});
+
+test('real overflow is still reported', () => {
+  // the test canvas is 400 wide
+  const nodes = [node(0, { rect: { x: 350, y: 20, width: 300, height: 40 } })];
+  const report = lint(tree(nodes, 'dom'), makeConfig(), 'x.html');
+  const overflow = report.findings.filter((f) => f.rule === 'overflow');
+  assert.equal(overflow.length, 1);
+  assert.match(overflow[0].message, /超出屏幕 250px/);
+});
+
+test('a small target with room around it passes WCAG 2.5.8', () => {
+  // The spacing exception: a 24px circle centred on the target touches
+  // nothing else. (These are the header links of x-cmd.com/nameprice.)
+  const nodes = [
+    node(0, { kind: 'link', isControl: true, text: '跑分文档', sel: 'a.gh-link', rect: { x: 1066, y: 14, width: 56, height: 23 } }),
+    node(1, { kind: 'link', isControl: true, text: '指南', sel: 'a.gh-link', rect: { x: 1136, y: 14, width: 28, height: 23 } }),
+    node(2, { kind: 'link', isControl: true, text: 'EN', sel: 'a.lang-toggle', rect: { x: 1178, y: 14, width: 30, height: 23 } }),
+  ];
+  const report = lint(tree(nodes, 'dom'), makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'tap').length, 0);
+});
+
+test('a small target crowded by its neighbour is reported', () => {
+  // 16x16 icons 4px apart: the 24px circle centred on one hits the other,
+  // so the spacing exception does not apply.
+  const nodes = [
+    node(0, { kind: 'link', isControl: true, text: 'a', sel: 'a.x', rect: { x: 100, y: 14, width: 16, height: 16 } }),
+    node(1, { kind: 'link', isControl: true, text: 'b', sel: 'a.y', rect: { x: 120, y: 14, width: 16, height: 16 } }),
+  ];
+  const report = lint(tree(nodes, 'dom'), makeConfig(), 'x.html');
+  const tap = report.findings.filter((f) => f.rule === 'tap');
+  assert.equal(tap.length, 1);
+  assert.match(tap[0].message, /宽只有 16|高只有 16/);
+});
+
+test('an inline element that wrapped to the next line is not a misalignment', () => {
+  // Three code chips on one line, the fourth wrapped. Its top is lower
+  // because of the text flow, not because the author misplaced it.
+  // (This is x-cmd.com/nameprice/guide/taken.)
+  const nodes = [
+    node(0, { kind: 'unknown', text: 'quartz', display: 'inline', parent: 4, rect: { x: 764, y: 544, width: 62, height: 19 } }),
+    node(1, { kind: 'unknown', text: 'quartzly', display: 'inline', parent: 4, rect: { x: 850, y: 544, width: 79, height: 19 } }),
+    node(2, { kind: 'unknown', text: 'nimbus', display: 'inline', parent: 4, rect: { x: 934, y: 544, width: 62, height: 19 } }),
+    node(3, { kind: 'unknown', text: 'nimbuslab', display: 'inline', parent: 4, rect: { x: 332, y: 572, width: 88, height: 19 } }),
+    node(4, { kind: 'unknown', text: '名字的核心是', display: 'block', rect: { x: 332, y: 539, width: 685, height: 56 } }),
+  ];
+  const report = lint(tree(nodes, 'dom'), makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'align-top').length, 0);
+});

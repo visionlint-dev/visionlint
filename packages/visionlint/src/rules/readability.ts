@@ -81,6 +81,25 @@ export const overlap: Rule = {
   },
 };
 
+/**
+ * True when the node lives inside a fixed-position ancestor.
+ *
+ * A fixed box is out of the flow: it is positioned against the viewport, and
+ * neither it nor anything inside it can make the document scroll. A drawer
+ * parked off-screen is the usual case — the whole panel sits past the right
+ * edge, and reporting it as "overflows the screen" is a false positive.
+ */
+function inFixedSubtree(tree: LayoutTree, index: number): boolean {
+  let cursor: number | null | undefined = index;
+  while (cursor !== null && cursor !== undefined) {
+    const node: LayoutNode | undefined = tree.nodes[cursor];
+    if (!node) return false;
+    if (node.position === 'fixed') return true;
+    cursor = node.parent;
+  }
+  return false;
+}
+
 export const overflow: Rule = {
   id: 'overflow',
   level: 'error',
@@ -89,7 +108,7 @@ export const overflow: Rule = {
     const viewport = tree.canvas.width;
     const out: Finding[] = [];
     for (const n of tree.nodes) {
-      if (n.position === 'fixed') continue;
+      if (inFixedSubtree(tree, n.index)) continue;
       if (n.inScroller) continue; // you can drag to it
       if (n.rect.width <= cfg.overflowMinWidth) continue;
       const over = right(n.rect) - viewport;
@@ -174,6 +193,38 @@ export const tiny: Rule = {
   },
 };
 
+/**
+ * WCAG 2.5.8's spacing exception.
+ *
+ * An undersized target is compliant if a 24 CSS pixel circle centred on its
+ * bounding box touches nothing else: no other target's box, and no other
+ * target's own 24 pixel circle. A 23px tall link with room around it is
+ * fine; the same link three pixels from its neighbour is not.
+ *
+ * Without this, every tight-but-adequate header nav gets reported, and a
+ * report that cries wolf on every page teaches the reader to skip it.
+ */
+function spacingSaves(tree: LayoutTree, targets: LayoutNode[], n: LayoutNode): boolean {
+  const cx = n.rect.x + n.rect.width / 2;
+  const cy = n.rect.y + n.rect.height / 2;
+  const r = 12; // 24 CSS pixel diameter
+
+  for (const o of targets) {
+    if (o.index === n.index) continue;
+
+    // 圆碰到别的目标的框
+    const dx = Math.max(o.rect.x - cx, 0, cx - (o.rect.x + o.rect.width));
+    const dy = Math.max(o.rect.y - cy, 0, cy - (o.rect.y + o.rect.height));
+    if (Math.hypot(dx, dy) < r) return false;
+
+    // 圆碰到别的目标的圆
+    const ox = o.rect.x + o.rect.width / 2;
+    const oy = o.rect.y + o.rect.height / 2;
+    if (Math.hypot(cx - ox, cy - oy) < r * 2) return false;
+  }
+  return true;
+}
+
 export const tap: Rule = {
   id: 'tap',
   level: 'warn',
@@ -192,15 +243,18 @@ export const tap: Rule = {
       }
     >();
 
-    for (const n of tree.nodes) {
-      if (!n.isControl) continue;
-      // Inline links ride along with body text and are not touch targets
-      // (WCAG 2.5.8 excludes them too).
-      if (n.display === 'inline') continue;
+    // The targets, by the same definition the rule uses: interactive, not
+    // inline. The spacing exception is measured against these.
+    const targets = tree.nodes.filter(
+      (n) => n.isControl && n.display !== 'inline',
+    );
 
+    for (const n of targets) {
       const tooNarrow = n.rect.width < cfg.minTapSize;
       const tooShort = n.rect.height < cfg.minTapSize;
       if (!tooNarrow && !tooShort) continue;
+      // 23px 高但四周有空间 —— WCAG 2.5.8 的间距例外,不是缺陷
+      if (spacingSaves(tree, targets, n)) continue;
 
       const w = Math.round(n.rect.width);
       const h = Math.round(n.rect.height);

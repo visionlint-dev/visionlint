@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import type { Finding, LayoutTree, Rect, RuleConfig } from '../ir.js';
 import { lint } from '../engine.js';
 import { mergeIntoDesign, renderOverlayBody } from '../overlay.js';
-import { connect, findChrome, readProbeSource, type BrowserOptions, type ProbeConfig } from '../probe/browser.js';
+import { collectProbe, connect, findChrome, readProbeSource, type BrowserOptions, type ProbeConfig } from '../probe/browser.js';
 import { toTree } from '../probe/parse.js';
 import { parseSvg } from '../svg/index.js';
 import { contrastDiagram } from '../diagram.js';
@@ -11,7 +11,7 @@ import { toHex } from '../color.js';
 import { labelOf } from '../tree.js';
 import { applyExcludes, type ExcludeConfig } from '../excludes.js';
 import { effectiveBackground } from '../rules/contrast.js';
-import { checkPicture, cropScript, svgScript, type Picture } from './picture.js';
+import { checkPicture, cropScript, putScreenshot, svgScript, type Picture } from './picture.js';
 
 /**
  * The report: a Markdown file, one picture per finding, and a JSON file for
@@ -58,6 +58,14 @@ const MIN_CROP_W = 120;
 const MIN_CROP_H = 60;
 /** how many findings get a picture */
 const MAX_PICTURES = 24;
+/**
+ * How much of a page one screenshot may cover.
+ *
+ * A list of nineteen thousand companies is 175,000 CSS pixels tall; handing
+ * that to the browser as one image is how the tool used to hang. The rest of
+ * the page is reached by scrolling to it.
+ */
+const MAX_CAPTURE_HEIGHT = 12000;
 
 function union(rects: Rect[]): Rect | null {
   if (!rects.length) return null;
@@ -205,9 +213,7 @@ export async function buildReport(options: ReportOptions): Promise<ReportResult>
     await cdp.evaluate(`(() => { window.scrollTo(0, 0); return true; })()`);
 
     await cdp.evaluate(readProbeSource());
-    const raw = await cdp.evaluate(
-      `__vlintCollect(document, window, ${JSON.stringify(options.probe ?? {})})`,
-    );
+    const raw = await collectProbe(cdp, options.probe ?? {});
     const tree = toTree(raw as never);
     // 哪台引擎出的数 —— 两台机器的数字可以不一样,这是分辨的依据
     const ua = (raw as { userAgent?: string }).userAgent ?? '';
@@ -253,22 +259,29 @@ export async function buildReport(options: ReportOptions): Promise<ReportResult>
     await sleep(300);
 
     // 整页截图 —— 视口以下的元素也在里面
+    // 页面太长时整页截图会撑爆浏览器(17 万像素高的列表页),只拍上面一段,
+    // 下面的靠滚动补 —— 报告里写明只量了上面多少。
+    const captureHeight = Math.min(page.height, MAX_CAPTURE_HEIGHT);
+    const truncatedPage = page.height > MAX_CAPTURE_HEIGHT;
     let full = '';
     try {
       const shot = await cdp.send('Page.captureScreenshot', {
         format: 'png',
         captureBeyondViewport: true,
-        clip: { x: 0, y: 0, width: page.width, height: page.height, scale: 1 },
+        clip: { x: 0, y: 0, width: page.width, height: captureHeight, scale: 1 },
       });
       full = shot.result.data as string;
     } catch {
       full = '';
     }
     if (!full) {
-      // 页面太长时整页截图会撑爆内存 —— 退回视口,靠滚动补
+      // 整页截图失败 —— 退回视口,靠滚动补
       const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
       full = shot.result.data as string;
     }
+
+    // 截图送进页面(分片)—— 裁剪在页面里做
+    await putScreenshot(cdp, full);
 
     const pictures: FindingPictures[] = [];
     const written: string[] = [];
@@ -305,7 +318,7 @@ export async function buildReport(options: ReportOptions): Promise<ReportResult>
       // 位置图:问题在页面上的哪儿
       const region = regionOf(tree, finding);
       if (region) {
-        const crop = await cropFrom(cdp, full, page.width, expand(region));
+        const crop = await cropFrom(cdp, page.width, expand(region));
         let check = crop ? checkPicture(crop.stats, { needsRed: true }) : { ok: false, why: '裁不到东西' };
         let data = crop;
 
@@ -313,8 +326,9 @@ export async function buildReport(options: ReportOptions): Promise<ReportResult>
           // 整页截图里没有 —— 滚到那儿再拍一张
           const shot = await shootAt(cdp, region, viewport);
           if (shot) {
+            await putScreenshot(cdp, shot.b64);
             const moved = { ...expand(region), y: expand(region).y - shot.scrollY };
-            const again = await cropFrom(cdp, shot.b64, viewport.width, moved);
+            const again = await cropFrom(cdp, viewport.width, moved);
             const againCheck = again ? checkPicture(again.stats, { needsRed: true }) : { ok: false, why: '裁不到东西' };
             if (againCheck.ok) {
               data = again;
@@ -342,6 +356,7 @@ export async function buildReport(options: ReportOptions): Promise<ReportResult>
       viewport,
       page,
       engine,
+      capturedHeight: truncatedPage ? captureHeight : undefined,
       excluded,
     });
     if (findings.length > pictures.filter((p) => p.location || p.diagram).length) {
@@ -359,13 +374,11 @@ export async function buildReport(options: ReportOptions): Promise<ReportResult>
 /** Crop a region out of a screenshot, measured in the page. */
 async function cropFrom(
   cdp: { evaluate: (expression: string) => Promise<any> },
-  b64: string,
   srcWidth: number,
   region: Rect,
 ): Promise<Picture | null> {
-  if (!b64) return null;
   try {
-    const png = await cdp.evaluate(cropScript(b64, region, srcWidth));
+    const png = await cdp.evaluate(cropScript(region, srcWidth));
     return (png as Picture) ?? null;
   } catch {
     return null;
@@ -460,6 +473,7 @@ export function renderMarkdown(
     viewport?: { width: number; height: number };
     page?: { width: number; height: number };
     engine?: string;
+    capturedHeight?: number;
     excluded?: { finding: Finding; note?: string }[];
   } = {},
 ): string {
@@ -476,9 +490,12 @@ export function renderMarkdown(
     context.viewport && context.page
       ? `视口 ${Math.round(context.viewport.width)}×${Math.round(context.viewport.height)} · 页面 ${Math.round(context.page.width)}×${Math.round(context.page.height)}`
       : `画布 ${Math.round(tree.canvas.width)}×${Math.round(tree.canvas.height)}`;
+  const capped = context.capturedHeight
+    ? ` · **只量了上面 ${Math.round(context.capturedHeight)}px**`
+    : '';
   const engine = context.engine ? ` · ${context.engine}` : '';
   lines.push(
-    `输入 \`${input}\` · 通道 ${report.channel ?? tree.channel} · ${size}${engine} · ${report.findings.length} 处`,
+    `输入 \`${input}\` · 通道 ${report.channel ?? tree.channel} · ${size}${capped}${engine} · ${report.findings.length} 处`,
   );
   lines.push('');
 
