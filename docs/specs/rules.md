@@ -80,7 +80,9 @@ export interface RuleConfig {
 ### `overflow` — error
 
 ```
-1. 跳过 position === 'fixed'
+1. 跳过自己或祖先里 position === 'fixed' 的节点
+   (fixed 的子树不在文档流里,撑不出横向滚动 —— 关着的侧抽屉停在视口外,
+   报它"超出屏幕"是误报。x-cmd.com/nameprice 的抽屉就是这么被报出来的)
 2. 跳过 inScroller(横向滚动区里的能拖过去)
 3. 若 rect.x + rect.width > 视口宽 + epsilon → 报
 4. 跳过 width <= 40(太窄的元素超出多半是无意义的)
@@ -103,23 +105,48 @@ export interface RuleConfig {
 ### `tap` — warn
 
 ```
-1. 取 isControl 的节点
+1. 取 isControl 的节点(目标 = 触摸目标)
 2. 跳过 display === 'inline'(行内文字链接跟着正文走,不是触摸目标;
    WCAG 2.5.8 也把它排除了)
-3. 若 width < minTapSize 或 height < minTapSize → 报
+3. 若 width < minTapSize 或 height < minTapSize,再看间距例外(见下):
+   例外成立 → 不报
+4. 否则按 (缺哪一维, 宽, 高) 聚合,一条根因一条
 ```
+
+**间距例外(WCAG 2.5.8 Spacing)**:欠尺寸的目标如果摆得开,就不算缺陷 ——
+以每个欠尺寸目标的包围盒为圆心画一个 24 CSS px 直径的圆,这些圆**不得**与
+另一个目标(它的包围盒)相交,也不得与另一个欠尺寸目标的圆相交。
+
+原文:「Undersized targets ... are positioned so that if a 24 CSS pixel diameter
+circle is centered on the bounding box of each, the circles do not intersect
+another target or the circle for another undersized target.」
+
+**要点**:不懂这条,每个页面的页眉导航都会被报一遍 —— 23px 高的链接四周有空间,
+其实是达标的。x-cmd.com/nameprice 与 x-cmd.com/iconbase 的 tap findings
+都是这么消掉的。
 
 ### `align` — warn
 
 ```
 1. 分组:key = parent 下标 + kind。父为 null 的按 -1 归一组
 2. 只取带文字且 len >= 2 的节点;组内元素数 < alignGroupMin → 跳过
-3. 众数:统计 rect.x 的出现次数,取次数最多者(并列时取较小值,保证确定性)
-4. 若 众数次数 / 组内元素数 < alignModeRatio → 跳过
-5. 逐个:若 |rect.x - 众数| > alignTolerance → 报,消息带偏差值
+3. 跳过 display === 'inline' 的节点(位置由排版流决定,不是作者摆的)
+4. 众数:统计 rect.x 的出现次数,取次数最多者(并列时取较小值,保证确定性)
+5. 若 众数次数 / 组内元素数 < alignModeRatio → 跳过
+6. 逐个:若 |rect.x - 众数| > alignTolerance → 报,消息带偏差值
 ```
 
 **要点**:分组用(父容器 + 类型)不是全局坐标聚类 —— 后者误报爆炸。
+行内元素(`display: inline`)不比:折到下一行的行内元素上边自然更低,
+那是排版,不是没对齐。`inline-block` 有自己的盒子,照比。
+
+### `align-top` — warn
+
+同 `align`,比的是上边(rect.y)而不是左边。
+
+行内元素同样跳过 —— x-cmd.com/nameprice/guide/taken 的
+「nimbuslab 上边差 28px」就是这么消掉的:同一段里的 4 个行内 `<code>`,
+3 个在第一行,1 个折到第二行。
 
 ### `jump` — info
 
