@@ -46,7 +46,7 @@ export function contrastDiagram(opts: {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="ui-sans-serif, sans-serif">
   <rect width="${W}" height="${H}" fill="#ffffff"/>
   ${row(30, fg, bg, ratio, `现在 ${toHex(fg)} on ${toHex(bg)} —— 要 ${required}:1`, false)}
-  ${row(30 + rowH + 6, fixed, bg, fixedRatio, `要达标 ${toHex(fixed)} on ${toHex(bg)}`, true)}
+  ${row(30 + rowH + 6, fixed, bg, fixedRatio, `达标示例 ${toHex(fixed)} on ${toHex(bg)}`, true)}
 </svg>`;
 
   return { svg };

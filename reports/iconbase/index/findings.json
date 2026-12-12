@@ -1,0 +1,1131 @@
+{
+  "version": 1,
+  "input": "https://x-cmd.com/iconbase/",
+  "channel": "dom",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "findings": [
+    {
+      "rule": "contrast",
+      "level": "error",
+      "message": "64 处文字对比度只有 3.81:1(要 4.5:1)—— #726f7e 压在 #131218 上",
+      "detail": {
+        "ratio": 3.81,
+        "required": 4.5,
+        "count": 64,
+        "fontSize": 20,
+        "large": false,
+        "foreground": "#726f7e",
+        "background": "#131218",
+        "fgRgb": {
+          "r": 114,
+          "g": 111,
+          "b": 126
+        },
+        "bgRgb": {
+          "r": 19,
+          "g": 18,
+          "b": 24
+        },
+        "samples": [
+          "分类",
+          "/",
+          "0",
+          "0",
+          "▾"
+        ]
+      },
+      "elements": [
+        {
+          "index": 12,
+          "selector": "span.slash",
+          "text": "/",
+          "rect": {
+            "x": 166.84375,
+            "y": 9.5,
+            "width": 5.265625,
+            "height": 33
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 31,
+          "selector": "div.side-head",
+          "text": "分类",
+          "rect": {
+            "x": 18,
+            "y": 68,
+            "width": 207,
+            "height": 31.796875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 37,
+          "selector": "span.side-count",
+          "text": "0",
+          "rect": {
+            "x": 207.71875,
+            "y": 146.953125,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 40,
+          "selector": "span.side-count",
+          "text": "0",
+          "rect": {
+            "x": 207.71875,
+            "y": 185.046875,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 42,
+          "selector": "span.side-caret",
+          "text": "▾",
+          "rect": {
+            "x": 28,
+            "y": 240.71875,
+            "width": 8,
+            "height": 14.84375
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 43,
+          "selector": "span",
+          "text": "自绘",
+          "rect": {
+            "x": 52,
+            "y": 239.078125,
+            "width": 24.640625,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 49,
+          "selector": "span.side-count",
+          "text": "23",
+          "rect": {
+            "x": 200.4375,
+            "y": 273.28125,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 54,
+          "selector": "span.side-count",
+          "text": "21",
+          "rect": {
+            "x": 200.4375,
+            "y": 311.375,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 59,
+          "selector": "span.side-count",
+          "text": "10",
+          "rect": {
+            "x": 200.4375,
+            "y": 349.46875,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 64,
+          "selector": "span.side-count",
+          "text": "8",
+          "rect": {
+            "x": 207.71875,
+            "y": 387.5625,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 69,
+          "selector": "span.side-count",
+          "text": "8",
+          "rect": {
+            "x": 207.71875,
+            "y": 425.65625,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 74,
+          "selector": "span.side-count",
+          "text": "8",
+          "rect": {
+            "x": 207.71875,
+            "y": 463.75,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 79,
+          "selector": "span.side-count",
+          "text": "5",
+          "rect": {
+            "x": 207.71875,
+            "y": 501.84375,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 84,
+          "selector": "span.side-count",
+          "text": "5",
+          "rect": {
+            "x": 207.71875,
+            "y": 539.9375,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 89,
+          "selector": "span.side-count",
+          "text": "8",
+          "rect": {
+            "x": 207.71875,
+            "y": 578.03125,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 94,
+          "selector": "span.side-count",
+          "text": "20",
+          "rect": {
+            "x": 200.4375,
+            "y": 616.125,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 99,
+          "selector": "span.side-count",
+          "text": "11",
+          "rect": {
+            "x": 200.4375,
+            "y": 654.21875,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 104,
+          "selector": "span.side-count",
+          "text": "36",
+          "rect": {
+            "x": 200.4375,
+            "y": 692.3125,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 109,
+          "selector": "span.side-count",
+          "text": "55",
+          "rect": {
+            "x": 200.4375,
+            "y": 730.40625,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 114,
+          "selector": "span.side-count",
+          "text": "49",
+          "rect": {
+            "x": 200.4375,
+            "y": 768.5,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 119,
+          "selector": "span.side-count",
+          "text": "16",
+          "rect": {
+            "x": 200.4375,
+            "y": 806.59375,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 124,
+          "selector": "span.side-count",
+          "text": "9",
+          "rect": {
+            "x": 207.71875,
+            "y": 844.6875,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 129,
+          "selector": "span.side-count",
+          "text": "8",
+          "rect": {
+            "x": 207.71875,
+            "y": 882.78125,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 134,
+          "selector": "span.side-count",
+          "text": "8",
+          "rect": {
+            "x": 207.71875,
+            "y": 920.875,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 139,
+          "selector": "span.side-count",
+          "text": "10",
+          "rect": {
+            "x": 200.4375,
+            "y": 958.96875,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 144,
+          "selector": "span.side-count",
+          "text": "4",
+          "rect": {
+            "x": 207.71875,
+            "y": 997.0625,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 149,
+          "selector": "span.side-count",
+          "text": "17",
+          "rect": {
+            "x": 200.4375,
+            "y": 1035.15625,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 154,
+          "selector": "span.side-count",
+          "text": "11",
+          "rect": {
+            "x": 200.4375,
+            "y": 1073.25,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 159,
+          "selector": "span.side-count",
+          "text": "37",
+          "rect": {
+            "x": 200.4375,
+            "y": 1111.34375,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 164,
+          "selector": "span.side-count",
+          "text": "51",
+          "rect": {
+            "x": 200.4375,
+            "y": 1149.4375,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 169,
+          "selector": "span.side-count",
+          "text": "15",
+          "rect": {
+            "x": 200.4375,
+            "y": 1187.53125,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 174,
+          "selector": "span.side-count",
+          "text": "17",
+          "rect": {
+            "x": 200.4375,
+            "y": 1225.625,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 179,
+          "selector": "span.side-count",
+          "text": "29",
+          "rect": {
+            "x": 200.4375,
+            "y": 1263.71875,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 184,
+          "selector": "span.side-count",
+          "text": "21",
+          "rect": {
+            "x": 200.4375,
+            "y": 1301.8125,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 189,
+          "selector": "span.side-count",
+          "text": "27",
+          "rect": {
+            "x": 200.4375,
+            "y": 1339.90625,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 194,
+          "selector": "span.side-count",
+          "text": "30",
+          "rect": {
+            "x": 200.4375,
+            "y": 1378,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 199,
+          "selector": "span.side-count",
+          "text": "37",
+          "rect": {
+            "x": 200.4375,
+            "y": 1416.09375,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 204,
+          "selector": "span.side-count",
+          "text": "28",
+          "rect": {
+            "x": 200.4375,
+            "y": 1454.1875,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 206,
+          "selector": "span.side-caret",
+          "text": "▾",
+          "rect": {
+            "x": 28,
+            "y": 1509.859375,
+            "width": 8,
+            "height": 14.84375
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 207,
+          "selector": "span",
+          "text": "云厂商",
+          "rect": {
+            "x": 52,
+            "y": 1508.21875,
+            "width": 36.96875,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 213,
+          "selector": "span.side-count",
+          "text": "154",
+          "rect": {
+            "x": 193.15625,
+            "y": 1542.421875,
+            "width": 21.84375,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 218,
+          "selector": "span.side-count",
+          "text": "51",
+          "rect": {
+            "x": 200.4375,
+            "y": 1580.515625,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 223,
+          "selector": "span.side-count",
+          "text": "41",
+          "rect": {
+            "x": 200.4375,
+            "y": 1618.609375,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 228,
+          "selector": "span.side-count",
+          "text": "306",
+          "rect": {
+            "x": 193.15625,
+            "y": 1656.703125,
+            "width": 21.84375,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 233,
+          "selector": "span.side-count",
+          "text": "232",
+          "rect": {
+            "x": 193.15625,
+            "y": 1694.796875,
+            "width": 21.84375,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 238,
+          "selector": "span.side-count",
+          "text": "122",
+          "rect": {
+            "x": 193.15625,
+            "y": 1732.890625,
+            "width": 21.84375,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 240,
+          "selector": "span.side-caret",
+          "text": "▾",
+          "rect": {
+            "x": 28,
+            "y": 1788.5625,
+            "width": 8,
+            "height": 14.84375
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 241,
+          "selector": "span",
+          "text": "品牌标识",
+          "rect": {
+            "x": 52,
+            "y": 1786.921875,
+            "width": 49.28125,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 247,
+          "selector": "span.side-count",
+          "text": "3,436",
+          "rect": {
+            "x": 182.4375,
+            "y": 1821.125,
+            "width": 32.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 252,
+          "selector": "span.side-count",
+          "text": "37",
+          "rect": {
+            "x": 200.4375,
+            "y": 1859.21875,
+            "width": 14.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 257,
+          "selector": "span.side-count",
+          "text": "7",
+          "rect": {
+            "x": 207.71875,
+            "y": 1897.3125,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 262,
+          "selector": "span.side-count",
+          "text": "8",
+          "rect": {
+            "x": 207.71875,
+            "y": 1935.40625,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 267,
+          "selector": "span.side-count",
+          "text": "2",
+          "rect": {
+            "x": 207.71875,
+            "y": 1973.5,
+            "width": 7.28125,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 269,
+          "selector": "span.side-caret",
+          "text": "▾",
+          "rect": {
+            "x": 28,
+            "y": 2029.171875,
+            "width": 8,
+            "height": 14.84375
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 270,
+          "selector": "span",
+          "text": "图标包",
+          "rect": {
+            "x": 52,
+            "y": 2027.53125,
+            "width": 36.96875,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 276,
+          "selector": "span.side-count",
+          "text": "2,078",
+          "rect": {
+            "x": 182.4375,
+            "y": 2061.734375,
+            "width": 32.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 281,
+          "selector": "span.side-count",
+          "text": "2,555",
+          "rect": {
+            "x": 182.4375,
+            "y": 2099.828125,
+            "width": 32.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 283,
+          "selector": "span.side-caret",
+          "text": "▾",
+          "rect": {
+            "x": 28,
+            "y": 2155.5,
+            "width": 8,
+            "height": 14.84375
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 284,
+          "selector": "span",
+          "text": "Emoji",
+          "rect": {
+            "x": 52,
+            "y": 2153.859375,
+            "width": 34.984375,
+            "height": 18.140625
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 290,
+          "selector": "span.side-count",
+          "text": "4,009",
+          "rect": {
+            "x": 182.4375,
+            "y": 2188.0625,
+            "width": 32.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 295,
+          "selector": "span.side-count",
+          "text": "1,231",
+          "rect": {
+            "x": 182.4375,
+            "y": 2226.15625,
+            "width": 32.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 300,
+          "selector": "span.side-count",
+          "text": "3,750",
+          "rect": {
+            "x": 182.4375,
+            "y": 2264.25,
+            "width": 32.5625,
+            "height": 18.96875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 310,
+          "selector": "span#all-count.s-count",
+          "text": "18,661 个图标",
+          "rect": {
+            "x": 1056.640625,
+            "y": 106.9765625,
+            "width": 111.359375,
+            "height": 28.046875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 622,
+          "selector": "p.foot-note",
+          "text": "商标方要下架某个图标?走 issue",
+          "rect": {
+            "x": 290,
+            "y": 2334.09375,
+            "width": 936,
+            "height": 21.4375
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "diagram": "01-contrast-diagram.png",
+        "location": "01-contrast.png"
+      }
+    },
+    {
+      "rule": "tap",
+      "level": "warn",
+      "message": "可点区域只有 20×30(button#lang.lang-toggle)",
+      "detail": {
+        "width": 20,
+        "height": 30,
+        "count": 1,
+        "samples": [
+          "button#lang.lang-toggle"
+        ]
+      },
+      "elements": [
+        {
+          "index": 21,
+          "selector": "button#lang.lang-toggle",
+          "text": "EN",
+          "rect": {
+            "x": 1090.34375,
+            "y": 11,
+            "width": 19.609375,
+            "height": 30
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "02-tap.png"
+      }
+    },
+    {
+      "rule": "tap",
+      "level": "warn",
+      "message": "3 处可点区域高只有 21(要 24×24)",
+      "detail": {
+        "width": 26,
+        "height": 21,
+        "count": 3,
+        "samples": [
+          "a",
+          "a",
+          "a"
+        ]
+      },
+      "elements": [
+        {
+          "index": 616,
+          "selector": "a",
+          "text": "图库",
+          "rect": {
+            "x": 290,
+            "y": 2306.65625,
+            "width": 26,
+            "height": 21.4375
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 617,
+          "selector": "a",
+          "text": "合成",
+          "rect": {
+            "x": 332,
+            "y": 2306.65625,
+            "width": 26,
+            "height": 21.4375
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 619,
+          "selector": "a",
+          "text": "文档",
+          "rect": {
+            "x": 429,
+            "y": 2306.65625,
+            "width": 26,
+            "height": 21.4375
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "03-tap.png"
+      }
+    },
+    {
+      "rule": "tap",
+      "level": "warn",
+      "message": "2 处可点区域高只有 21(要 24×24)",
+      "detail": {
+        "width": 39,
+        "height": 21,
+        "count": 2,
+        "samples": [
+          "a",
+          "a"
+        ]
+      },
+      "elements": [
+        {
+          "index": 618,
+          "selector": "a",
+          "text": "编辑器",
+          "rect": {
+            "x": 374,
+            "y": 2306.65625,
+            "width": 39,
+            "height": 21.4375
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 621,
+          "selector": "a",
+          "text": "数据仓",
+          "rect": {
+            "x": 530.953125,
+            "y": 2306.65625,
+            "width": 39,
+            "height": 21.4375
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "04-tap.png"
+      }
+    },
+    {
+      "rule": "tap",
+      "level": "warn",
+      "message": "可点区域只有 44×21(a)",
+      "detail": {
+        "width": 44,
+        "height": 21,
+        "count": 1,
+        "samples": [
+          "a"
+        ]
+      },
+      "elements": [
+        {
+          "index": 620,
+          "selector": "a",
+          "text": "llms.txt",
+          "rect": {
+            "x": 471,
+            "y": 2306.65625,
+            "width": 43.953125,
+            "height": 21.4375
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "05-tap.png"
+      }
+    },
+    {
+      "rule": "truncated",
+      "level": "warn",
+      "message": "「PostgreSQL(自绘抽象符号,非官方标识)」被切了",
+      "detail": {
+        "scrollWidth": 230,
+        "clientWidth": 122
+      },
+      "elements": [
+        {
+          "index": 426,
+          "selector": "div.desc",
+          "text": "PostgreSQL(自绘抽象符号,非官方标识)",
+          "rect": {
+            "x": 948.65625,
+            "y": 922.625,
+            "width": 121.671875,
+            "height": 21.4375
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "06-truncated.png"
+      }
+    },
+    {
+      "rule": "truncated",
+      "level": "warn",
+      "message": "「Redis(自绘抽象符号,非官方标识)」被切了",
+      "detail": {
+        "scrollWidth": 191,
+        "clientWidth": 122
+      },
+      "elements": [
+        {
+          "index": 431,
+          "selector": "div.desc",
+          "text": "Redis(自绘抽象符号,非官方标识)",
+          "rect": {
+            "x": 1116.328125,
+            "y": 922.625,
+            "width": 121.671875,
+            "height": 21.4375
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "07-truncated.png"
+      }
+    }
+  ],
+  "excluded": [],
+  "skipped": [
+    {
+      "rule": "grid",
+      "reason": "此规则不适用于 dom 通道"
+    },
+    {
+      "rule": "logo-bleed",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-size",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-center",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-hues",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-fine",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-stroke",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    }
+  ]
+}

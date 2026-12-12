@@ -115,7 +115,7 @@ export const contrast: Rule = {
  * Returns null when nothing opaque was found: a transparent page has no
  * defined background, and guessing one would produce confident nonsense.
  */
-function effectiveBackground(tree: LayoutTree, index: number): RGBA | null {
+export function effectiveBackground(tree: LayoutTree, index: number): RGBA | null {
   const layers: RGBA[] = [];
   // **From the element itself**, not from its parent. A button with an orange
   // background and dark text is dark-on-orange; looking only at ancestors

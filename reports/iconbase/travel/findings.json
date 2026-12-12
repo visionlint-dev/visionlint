@@ -1,0 +1,6068 @@
+{
+  "version": 1,
+  "input": "https://x-cmd.com/iconbase/travel",
+  "channel": "dom",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "findings": [
+    {
+      "rule": "contrast",
+      "level": "error",
+      "message": "202 处文字对比度只有 3.81:1(要 4.5:1)—— #726f7e 压在 #131218 上",
+      "detail": {
+        "ratio": 3.81,
+        "required": 4.5,
+        "count": 202,
+        "fontSize": 20,
+        "large": false,
+        "foreground": "#726f7e",
+        "background": "#131218",
+        "fgRgb": {
+          "r": 114,
+          "g": 111,
+          "b": 126
+        },
+        "bgRgb": {
+          "r": 19,
+          "g": 18,
+          "b": 24
+        },
+        "samples": [
+          "v2 · 推荐",
+          "v0",
+          "v1",
+          "v3",
+          "/"
+        ]
+      },
+      "elements": [
+        {
+          "index": 9,
+          "selector": "span.slash",
+          "text": "/",
+          "rect": {
+            "x": 120.84375,
+            "y": 9.5,
+            "width": 5.265625,
+            "height": 33
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 39,
+          "selector": "th.vh",
+          "text": "v0",
+          "rect": {
+            "x": 510.078125,
+            "y": 278.328125,
+            "width": 103.21875,
+            "height": 40.296875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 41,
+          "selector": "th.vh",
+          "text": "v1",
+          "rect": {
+            "x": 654.296875,
+            "y": 278.328125,
+            "width": 103.21875,
+            "height": 40.296875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 43,
+          "selector": "th.vh",
+          "text": "v2 · 推荐",
+          "rect": {
+            "x": 798.515625,
+            "y": 278.328125,
+            "width": 103.21875,
+            "height": 40.296875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 45,
+          "selector": "th.vh",
+          "text": "v3",
+          "rect": {
+            "x": 942.734375,
+            "y": 278.328125,
+            "width": 103.265625,
+            "height": 40.296875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 65,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 318.625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 82,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 318.625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 83,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 318.625,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 84,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 318.625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 85,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 318.625,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 100,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 501.3125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 112,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 501.3125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 113,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 501.3125,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 114,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 501.3125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 115,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 501.3125,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 129,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 684,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 143,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 684,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 144,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 684,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 145,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 684,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 146,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 684,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 166,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 866.6875,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 185,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 866.6875,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 186,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 866.6875,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 187,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 866.6875,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 188,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 866.6875,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 202,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 1049.375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 216,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 1049.375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 217,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 1049.375,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 218,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 1049.375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 219,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 1049.375,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 234,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 1232.0625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 248,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 1232.0625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 249,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 1232.0625,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 250,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 1232.0625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 251,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 1232.0625,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 265,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 1414.75,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 278,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 1414.75,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 279,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 1414.75,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 280,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 1414.75,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 281,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 1414.75,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 298,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 1597.4375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 311,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 1597.4375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 312,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 1597.4375,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 313,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 1597.4375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 314,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 1597.4375,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 332,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 1780.125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 345,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 1780.125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 346,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 1780.125,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 347,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 1780.125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 348,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 1780.125,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 365,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 1962.8125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 382,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 1962.8125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 383,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 1962.8125,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 384,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 1962.8125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 385,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 1962.8125,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 402,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 2145.5,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 419,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 2145.5,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 420,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 2145.5,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 421,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 2145.5,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 422,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 2145.5,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 438,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 2328.1875,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 451,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 2328.1875,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 464,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 2328.1875,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 491,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 2510.875,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 506,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 2510.875,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 507,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 2510.875,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 508,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 2510.875,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 509,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 2510.875,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 528,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 2693.5625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 554,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 2693.5625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 555,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 2693.5625,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 556,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 2693.5625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 557,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 2693.5625,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 573,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 2876.25,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 591,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 2876.25,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 592,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 2876.25,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 593,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 2876.25,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 594,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 2876.25,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 609,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 3058.9375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 622,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 3058.9375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 623,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 3058.9375,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 624,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 3058.9375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 625,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 3058.9375,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 643,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 3241.625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 663,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 3241.625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 664,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 3241.625,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 665,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 3241.625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 666,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 3241.625,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 682,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 3424.3125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 697,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 3424.3125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 713,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 3424.3125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 742,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 3607,
+            "width": 41,
+            "height": 198.953125
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 763,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 3607,
+            "width": 41,
+            "height": 198.953125
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 764,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 3607,
+            "width": 103.21875,
+            "height": 198.953125
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 765,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 3607,
+            "width": 41,
+            "height": 198.953125
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 766,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 3607,
+            "width": 103.265625,
+            "height": 198.953125
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 782,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 3805.953125,
+            "width": 41,
+            "height": 198.953125
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 800,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 3805.953125,
+            "width": 41,
+            "height": 198.953125
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 821,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 3805.953125,
+            "width": 41,
+            "height": 198.953125
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 849,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 4004.90625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 868,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 4004.90625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 869,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 4004.90625,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 870,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 4004.90625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 871,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 4004.90625,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 886,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 4187.59375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 906,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 4187.59375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 907,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 4187.59375,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 908,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 4187.59375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 909,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 4187.59375,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 929,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 4370.28125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 951,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 4370.28125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 952,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 4370.28125,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 953,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 4370.28125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 954,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 4370.28125,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 969,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 4552.96875,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 987,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 4552.96875,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 988,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 4552.96875,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 989,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 4552.96875,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 990,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 4552.96875,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1008,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 4735.65625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1023,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 4735.65625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1024,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 4735.65625,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1025,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 4735.65625,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1026,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 4735.65625,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1043,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 4918.34375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1064,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 4918.34375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1065,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 4918.34375,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1066,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 4918.34375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1067,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 4918.34375,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1073,
+          "selector": "th.vh",
+          "text": "v0",
+          "rect": {
+            "x": 510.078125,
+            "y": 5178.28125,
+            "width": 103.21875,
+            "height": 40.296875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1075,
+          "selector": "th.vh",
+          "text": "v1",
+          "rect": {
+            "x": 654.296875,
+            "y": 5178.28125,
+            "width": 103.21875,
+            "height": 40.296875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1077,
+          "selector": "th.vh",
+          "text": "v2 · 推荐",
+          "rect": {
+            "x": 798.515625,
+            "y": 5178.28125,
+            "width": 103.21875,
+            "height": 40.296875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1079,
+          "selector": "th.vh",
+          "text": "v3",
+          "rect": {
+            "x": 942.734375,
+            "y": 5178.28125,
+            "width": 103.265625,
+            "height": 40.296875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1096,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 5218.578125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1097,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 654.296875,
+            "y": 5218.578125,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1098,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 5218.578125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1099,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 5218.578125,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1100,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 5218.578125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1101,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 5218.578125,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1122,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 5401.265625,
+            "width": 41,
+            "height": 198.953125
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1123,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 654.296875,
+            "y": 5401.265625,
+            "width": 103.21875,
+            "height": 198.953125
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1124,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 5401.265625,
+            "width": 41,
+            "height": 198.953125
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1125,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 5401.265625,
+            "width": 103.21875,
+            "height": 198.953125
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1126,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 5401.265625,
+            "width": 41,
+            "height": 198.953125
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1127,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 5401.265625,
+            "width": 103.265625,
+            "height": 198.953125
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1142,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 5600.21875,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1143,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 654.296875,
+            "y": 5600.21875,
+            "width": 103.21875,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1144,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 5600.21875,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1145,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 5600.21875,
+            "width": 103.21875,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1146,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 5600.21875,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1147,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 5600.21875,
+            "width": 103.265625,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1163,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 5766.640625,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1164,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 654.296875,
+            "y": 5766.640625,
+            "width": 103.21875,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1165,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 5766.640625,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1166,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 5766.640625,
+            "width": 103.21875,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1167,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 5766.640625,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1168,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 5766.640625,
+            "width": 103.265625,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1184,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 5933.0625,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1185,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 654.296875,
+            "y": 5933.0625,
+            "width": 103.21875,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1186,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 5933.0625,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1187,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 5933.0625,
+            "width": 103.21875,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1188,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 5933.0625,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1189,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 5933.0625,
+            "width": 103.265625,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1208,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 6099.484375,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1209,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 654.296875,
+            "y": 6099.484375,
+            "width": 103.21875,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1210,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 6099.484375,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1211,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 6099.484375,
+            "width": 103.21875,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1212,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 6099.484375,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1213,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 6099.484375,
+            "width": 103.265625,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1229,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 6265.90625,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1230,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 654.296875,
+            "y": 6265.90625,
+            "width": 103.21875,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1231,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 6265.90625,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1232,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 6265.90625,
+            "width": 103.21875,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1233,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 6265.90625,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1234,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 6265.90625,
+            "width": 103.265625,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1249,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 6432.328125,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1250,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 654.296875,
+            "y": 6432.328125,
+            "width": 103.21875,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1251,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 6432.328125,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1252,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 6432.328125,
+            "width": 103.21875,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1253,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 6432.328125,
+            "width": 41,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1254,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 6432.328125,
+            "width": 103.265625,
+            "height": 166.421875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1269,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 6598.75,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1270,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 654.296875,
+            "y": 6598.75,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1271,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 6598.75,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1272,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 6598.75,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1273,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 6598.75,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1274,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 6598.75,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1289,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 6781.4375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1290,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 654.296875,
+            "y": 6781.4375,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1291,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 6781.4375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1292,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 6781.4375,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1293,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 6781.4375,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1294,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 6781.4375,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1308,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 613.296875,
+            "y": 6964.125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1309,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 654.296875,
+            "y": 6964.125,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1310,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 757.515625,
+            "y": 6964.125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1311,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 798.515625,
+            "y": 6964.125,
+            "width": 103.21875,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1312,
+          "selector": "td.arr",
+          "text": "→",
+          "rect": {
+            "x": 901.734375,
+            "y": 6964.125,
+            "width": 41,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1313,
+          "selector": "td.ic.off",
+          "text": "—",
+          "rect": {
+            "x": 942.734375,
+            "y": 6964.125,
+            "width": 103.265625,
+            "height": 182.6875
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1314,
+          "selector": "p.tail",
+          "text": "旧版不删、版本只涨,当前推荐 。评论存 R2,IP 只留哈希;同一图标每天每地址…",
+          "rect": {
+            "x": 234,
+            "y": 7195.3125,
+            "width": 812,
+            "height": 20.625
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1315,
+          "selector": "b",
+          "text": "v2",
+          "rect": {
+            "x": 403.65625,
+            "y": 7197.3125,
+            "width": 15.609375,
+            "height": 15
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        },
+        {
+          "index": 1324,
+          "selector": "p.foot-note",
+          "text": "商标方要下架某个图标?走 issue",
+          "rect": {
+            "x": 256,
+            "y": 7318.375,
+            "width": 768,
+            "height": 21.4375
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "diagram": "01-contrast-diagram.png",
+        "location": "01-contrast.png"
+      }
+    },
+    {
+      "rule": "overlap",
+      "level": "error",
+      "message": "「深色机身、取景凸起、蓝色大光圈与白色内芯旅行中记录风景的相机」压着「未改」",
+      "detail": {
+        "overlap": {
+          "x": 550.6875,
+          "y": 5382.625,
+          "width": 22,
+          "height": 8.140625
+        },
+        "area": 179.09375
+      },
+      "elements": [
+        {
+          "index": 1092,
+          "selector": "div.vn",
+          "text": "深色机身、取景凸起、蓝色大光圈与白色内芯旅行中记录风景的相机",
+          "rect": {
+            "x": 518.078125,
+            "y": 5307.46875,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1095,
+          "selector": "span.keeptag",
+          "text": "未改",
+          "rect": {
+            "x": 550.6875,
+            "y": 5382.625,
+            "width": 22,
+            "height": 18.140625
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "02-overlap.png"
+      }
+    },
+    {
+      "rule": "overlap",
+      "level": "error",
+      "message": "「屋顶十字架、蓝色尖顶墙身、白色拱门与两侧立柱街角教堂与信仰地标」压着「未改」",
+      "detail": {
+        "overlap": {
+          "x": 550.6875,
+          "y": 5581.578125,
+          "width": 22,
+          "height": 8.140625
+        },
+        "area": 179.09375
+      },
+      "elements": [
+        {
+          "index": 1118,
+          "selector": "div.vn",
+          "text": "屋顶十字架、蓝色尖顶墙身、白色拱门与两侧立柱街角教堂与信仰地标",
+          "rect": {
+            "x": 518.078125,
+            "y": 5490.15625,
+            "width": 87.21875,
+            "height": 99.5625
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1121,
+          "selector": "span.keeptag",
+          "text": "未改",
+          "rect": {
+            "x": 550.6875,
+            "y": 5581.578125,
+            "width": 22,
+            "height": 18.140625
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "03-overlap.png"
+      }
+    },
+    {
+      "rule": "overlap",
+      "level": "error",
+      "message": "「圆形表盘、红黑双色指针定向辨向的旅行罗盘」压着「未改」",
+      "detail": {
+        "overlap": {
+          "x": 550.6875,
+          "y": 5748,
+          "width": 22,
+          "height": 8.140625
+        },
+        "area": 179.09375
+      },
+      "elements": [
+        {
+          "index": 1138,
+          "selector": "div.vn",
+          "text": "圆形表盘、红黑双色指针定向辨向的旅行罗盘",
+          "rect": {
+            "x": 518.078125,
+            "y": 5689.109375,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1141,
+          "selector": "span.keeptag",
+          "text": "未改",
+          "rect": {
+            "x": 550.6875,
+            "y": 5748,
+            "width": 22,
+            "height": 18.140625
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "04-overlap.png"
+      }
+    },
+    {
+      "rule": "overlap",
+      "level": "error",
+      "message": "「烈日、沙丘曲线、绿色仙人掌干旱少水的沙漠地貌」压着「未改」",
+      "detail": {
+        "overlap": {
+          "x": 550.6875,
+          "y": 5914.421875,
+          "width": 22,
+          "height": 8.140625
+        },
+        "area": 179.09375
+      },
+      "elements": [
+        {
+          "index": 1159,
+          "selector": "div.vn",
+          "text": "烈日、沙丘曲线、绿色仙人掌干旱少水的沙漠地貌",
+          "rect": {
+            "x": 518.078125,
+            "y": 5855.53125,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1162,
+          "selector": "span.keeptag",
+          "text": "未改",
+          "rect": {
+            "x": 550.6875,
+            "y": 5914.421875,
+            "width": 22,
+            "height": 18.140625
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "05-overlap.png"
+      }
+    },
+    {
+      "rule": "overlap",
+      "level": "error",
+      "message": "「海浪、沙洲小岛、椰树环水而立的海上孤岛」压着「未改」",
+      "detail": {
+        "overlap": {
+          "x": 550.6875,
+          "y": 6080.84375,
+          "width": 22,
+          "height": 8.140625
+        },
+        "area": 179.09375
+      },
+      "elements": [
+        {
+          "index": 1180,
+          "selector": "div.vn",
+          "text": "海浪、沙洲小岛、椰树环水而立的海上孤岛",
+          "rect": {
+            "x": 518.078125,
+            "y": 6021.953125,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1183,
+          "selector": "span.keeptag",
+          "text": "未改",
+          "rect": {
+            "x": 550.6875,
+            "y": 6080.84375,
+            "width": 22,
+            "height": 18.140625
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "06-overlap.png"
+      }
+    },
+    {
+      "rule": "overlap",
+      "level": "error",
+      "message": "「三角檐顶、三根立柱与台基人文地标与纪念建筑」压着「未改」",
+      "detail": {
+        "overlap": {
+          "x": 550.6875,
+          "y": 6247.265625,
+          "width": 22,
+          "height": 8.140625
+        },
+        "area": 179.09375
+      },
+      "elements": [
+        {
+          "index": 1204,
+          "selector": "div.vn",
+          "text": "三角檐顶、三根立柱与台基人文地标与纪念建筑",
+          "rect": {
+            "x": 518.078125,
+            "y": 6188.375,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1207,
+          "selector": "span.keeptag",
+          "text": "未改",
+          "rect": {
+            "x": 550.6875,
+            "y": 6247.265625,
+            "width": 22,
+            "height": 18.140625
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "07-overlap.png"
+      }
+    },
+    {
+      "rule": "overlap",
+      "level": "error",
+      "message": "「三折彩色地图页折叠展开的旅游地图」压着「未改」",
+      "detail": {
+        "overlap": {
+          "x": 550.6875,
+          "y": 6413.6875,
+          "width": 22,
+          "height": 8.140625
+        },
+        "area": 179.09375
+      },
+      "elements": [
+        {
+          "index": 1225,
+          "selector": "div.vn",
+          "text": "三折彩色地图页折叠展开的旅游地图",
+          "rect": {
+            "x": 518.078125,
+            "y": 6354.796875,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1228,
+          "selector": "span.keeptag",
+          "text": "未改",
+          "rect": {
+            "x": 550.6875,
+            "y": 6413.6875,
+            "width": 22,
+            "height": 18.140625
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "08-overlap.png"
+      }
+    },
+    {
+      "rule": "overlap",
+      "level": "error",
+      "message": "「层叠山脊线与右上落日高耸连绵的远山」压着「未改」",
+      "detail": {
+        "overlap": {
+          "x": 550.6875,
+          "y": 6580.109375,
+          "width": 22,
+          "height": 8.140625
+        },
+        "area": 179.09375
+      },
+      "elements": [
+        {
+          "index": 1245,
+          "selector": "div.vn",
+          "text": "层叠山脊线与右上落日高耸连绵的远山",
+          "rect": {
+            "x": 518.078125,
+            "y": 6521.21875,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1248,
+          "selector": "span.keeptag",
+          "text": "未改",
+          "rect": {
+            "x": 550.6875,
+            "y": 6580.109375,
+            "width": 22,
+            "height": 18.140625
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "09-overlap.png"
+      }
+    },
+    {
+      "rule": "overlap",
+      "level": "error",
+      "message": "「紫色证件本、圆形印章与横线文字出入境使用的旅行护照」压着「未改」",
+      "detail": {
+        "overlap": {
+          "x": 550.6875,
+          "y": 6762.796875,
+          "width": 22,
+          "height": 8.140625
+        },
+        "area": 179.09375
+      },
+      "elements": [
+        {
+          "index": 1265,
+          "selector": "div.vn",
+          "text": "紫色证件本、圆形印章与横线文字出入境使用的旅行护照",
+          "rect": {
+            "x": 518.078125,
+            "y": 6687.640625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1268,
+          "selector": "span.keeptag",
+          "text": "未改",
+          "rect": {
+            "x": 550.6875,
+            "y": 6762.796875,
+            "width": 22,
+            "height": 18.140625
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "10-overlap.png"
+      }
+    },
+    {
+      "rule": "overlap",
+      "level": "error",
+      "message": "「橙色三角帐篷、支架杆与白色门帘露营的野外住处」压着「未改」",
+      "detail": {
+        "overlap": {
+          "x": 550.6875,
+          "y": 6945.484375,
+          "width": 22,
+          "height": 8.140625
+        },
+        "area": 179.09375
+      },
+      "elements": [
+        {
+          "index": 1285,
+          "selector": "div.vn",
+          "text": "橙色三角帐篷、支架杆与白色门帘露营的野外住处",
+          "rect": {
+            "x": 518.078125,
+            "y": 6870.328125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1288,
+          "selector": "span.keeptag",
+          "text": "未改",
+          "rect": {
+            "x": 550.6875,
+            "y": 6945.484375,
+            "width": 22,
+            "height": 18.140625
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "11-overlap.png"
+      }
+    },
+    {
+      "rule": "overlap",
+      "level": "error",
+      "message": "「橙色票面、右侧虚线撕口与两侧半圆缺口可撕开的景点门票」压着「未改」",
+      "detail": {
+        "overlap": {
+          "x": 550.6875,
+          "y": 7128.171875,
+          "width": 22,
+          "height": 8.140625
+        },
+        "area": 179.09375
+      },
+      "elements": [
+        {
+          "index": 1304,
+          "selector": "div.vn",
+          "text": "橙色票面、右侧虚线撕口与两侧半圆缺口可撕开的景点门票",
+          "rect": {
+            "x": 518.078125,
+            "y": 7053.015625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1307,
+          "selector": "span.keeptag",
+          "text": "未改",
+          "rect": {
+            "x": 550.6875,
+            "y": 7128.171875,
+            "width": 22,
+            "height": 18.140625
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "12-overlap.png"
+      }
+    },
+    {
+      "rule": "tap",
+      "level": "warn",
+      "message": "3 处可点区域高只有 21(要 24×24)",
+      "detail": {
+        "width": 26,
+        "height": 21,
+        "count": 3,
+        "samples": [
+          "a",
+          "a",
+          "a"
+        ]
+      },
+      "elements": [
+        {
+          "index": 1318,
+          "selector": "a",
+          "text": "图库",
+          "rect": {
+            "x": 256,
+            "y": 7290.9375,
+            "width": 26,
+            "height": 21.4375
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1319,
+          "selector": "a",
+          "text": "合成",
+          "rect": {
+            "x": 298,
+            "y": 7290.9375,
+            "width": 26,
+            "height": 21.4375
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1321,
+          "selector": "a",
+          "text": "文档",
+          "rect": {
+            "x": 395,
+            "y": 7290.9375,
+            "width": 26,
+            "height": 21.4375
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "13-tap.png"
+      }
+    },
+    {
+      "rule": "tap",
+      "level": "warn",
+      "message": "2 处可点区域高只有 21(要 24×24)",
+      "detail": {
+        "width": 39,
+        "height": 21,
+        "count": 2,
+        "samples": [
+          "a",
+          "a"
+        ]
+      },
+      "elements": [
+        {
+          "index": 1320,
+          "selector": "a",
+          "text": "编辑器",
+          "rect": {
+            "x": 340,
+            "y": 7290.9375,
+            "width": 39,
+            "height": 21.4375
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1323,
+          "selector": "a",
+          "text": "数据仓",
+          "rect": {
+            "x": 496.953125,
+            "y": 7290.9375,
+            "width": 39,
+            "height": 21.4375
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "14-tap.png"
+      }
+    },
+    {
+      "rule": "tap",
+      "level": "warn",
+      "message": "可点区域只有 44×21(a)",
+      "detail": {
+        "width": 44,
+        "height": 21,
+        "count": 1,
+        "samples": [
+          "a"
+        ]
+      },
+      "elements": [
+        {
+          "index": 1322,
+          "selector": "a",
+          "text": "llms.txt",
+          "rect": {
+            "x": 437,
+            "y": 7290.9375,
+            "width": 43.953125,
+            "height": 21.4375
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "15-tap.png"
+      }
+    },
+    {
+      "rule": "tiny",
+      "level": "warn",
+      "message": "69 处文字只有 10.5px(要 ≥ 11px)",
+      "detail": {
+        "fontSize": 10.5,
+        "count": 69,
+        "samples": [
+          "坡顶航站楼、蓝色舷窗、管制塔台与红旗塔台守望着起落的航班",
+          "斜向升空的客机、橙色尾翼、跑道与中线虚线旅程从跑道启程",
+          "左上太阳与两道卷浪晒太阳踏浪头的海滨",
+          "红白遮阳伞、太阳、沙岸弧线阳光沙滩的悠闲假日",
+          "两面相夹的赭色崖壁与折线峰脊两壁夹峙的一线深谷"
+        ]
+      },
+      "elements": [
+        {
+          "index": 62,
+          "selector": "div.vn",
+          "text": "坡顶航站楼、蓝色舷窗、管制塔台与红旗塔台守望着起落的航班",
+          "rect": {
+            "x": 518.078125,
+            "y": 407.515625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 79,
+          "selector": "div.vn",
+          "text": "斜向升空的客机、橙色尾翼、跑道与中线虚线旅程从跑道启程",
+          "rect": {
+            "x": 662.296875,
+            "y": 407.515625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 97,
+          "selector": "div.vn",
+          "text": "左上太阳与两道卷浪晒太阳踏浪头的海滨",
+          "rect": {
+            "x": 518.078125,
+            "y": 598.328125,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 109,
+          "selector": "div.vn",
+          "text": "红白遮阳伞、太阳、沙岸弧线阳光沙滩的悠闲假日",
+          "rect": {
+            "x": 662.296875,
+            "y": 590.203125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 126,
+          "selector": "div.vn",
+          "text": "两面相夹的赭色崖壁与折线峰脊两壁夹峙的一线深谷",
+          "rect": {
+            "x": 518.078125,
+            "y": 772.890625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 140,
+          "selector": "div.vn",
+          "text": "赭红岩壁、层理线、谷底溪流、远处台地亿万年水切出的深谷",
+          "rect": {
+            "x": 662.296875,
+            "y": 772.890625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 163,
+          "selector": "div.vn",
+          "text": "垛口城墙、棕漆大门、格窗与飘带旗城头飘着旗的城堡",
+          "rect": {
+            "x": 518.078125,
+            "y": 955.578125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 182,
+          "selector": "div.vn",
+          "text": "尖顶塔楼、垛口主楼、拱门与旗童话里的城堡",
+          "rect": {
+            "x": 662.296875,
+            "y": 955.578125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 199,
+          "selector": "div.vn",
+          "text": "圆环与一枚日元形货币符号一种钱换成另一种钱",
+          "rect": {
+            "x": 518.078125,
+            "y": 1146.390625,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 213,
+          "selector": "div.vn",
+          "text": "$ 与 ¥ 双币硬币、上下循环箭头货币的一来一往",
+          "rect": {
+            "x": 662.296875,
+            "y": 1138.265625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 231,
+          "selector": "div.vn",
+          "text": "三棵叠压的松树剪影与棕色地平线层层叠叠的林海",
+          "rect": {
+            "x": 518.078125,
+            "y": 1320.953125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 245,
+          "selector": "div.vn",
+          "text": "三棵错落的松树、深浅两层绿、草地条森林的纵深与层次",
+          "rect": {
+            "x": 662.296875,
+            "y": 1320.953125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 262,
+          "selector": "div.vn",
+          "text": "折线冰峰与深浅两面的冰体泛着寒光的冰峰",
+          "rect": {
+            "x": 518.078125,
+            "y": 1511.765625,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 275,
+          "selector": "div.vn",
+          "text": "锯齿状冰崖、两道深蓝裂隙、融水涟漪冰川前缘崩解入海",
+          "rect": {
+            "x": 662.296875,
+            "y": 1503.640625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 295,
+          "selector": "div.vn",
+          "text": "木板码头、桩柱、库房门斗与信号旗泊船装卸的小码头",
+          "rect": {
+            "x": 518.078125,
+            "y": 1686.328125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 308,
+          "selector": "div.vn",
+          "text": "龙门吊、集装箱、码头边扬帆的船港口的装卸与出航",
+          "rect": {
+            "x": 662.296875,
+            "y": 1686.328125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 329,
+          "selector": "div.vn",
+          "text": "一泓椭圆池水与三缕蒸汽冒着热气的一池暖汤",
+          "rect": {
+            "x": 518.078125,
+            "y": 1877.140625,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 342,
+          "selector": "div.vn",
+          "text": "石环围起的水池、三缕升腾的蒸汽、水面涟漪温泉水汽氤氲",
+          "rect": {
+            "x": 662.296875,
+            "y": 1869.015625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 362,
+          "selector": "div.vn",
+          "text": "深色楼体、亮窗与蓝色大门亮着灯的旅店",
+          "rect": {
+            "x": 518.078125,
+            "y": 2059.828125,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 379,
+          "selector": "div.vn",
+          "text": "楼顶 H 字招牌、成排的窗与门一盏招牌点亮落脚处",
+          "rect": {
+            "x": 662.296875,
+            "y": 2051.703125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 399,
+          "selector": "div.vn",
+          "text": "圆角行程卡、三行事项与彩色圆点逐项照单走的行程单",
+          "rect": {
+            "x": 518.078125,
+            "y": 2234.390625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 416,
+          "selector": "div.vn",
+          "text": "红色图钉、数字站牌站点、行程条目一站一站的行程",
+          "rect": {
+            "x": 662.296875,
+            "y": 2234.390625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 435,
+          "selector": "div.vn",
+          "text": "红纹白塔、黄色灯室与向右两道光束为夜航船引路的灯光",
+          "rect": {
+            "x": 518.078125,
+            "y": 2417.078125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 448,
+          "selector": "div.vn",
+          "text": "白塔红纹、灯室与双侧光束、拱门为船引航的灯光",
+          "rect": {
+            "x": 662.296875,
+            "y": 2417.078125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 461,
+          "selector": "div.vn",
+          "text": "白塔红纹、灯室与分层光束、拱门为船引航的灯光",
+          "rect": {
+            "x": 806.515625,
+            "y": 2417.078125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 474,
+          "selector": "div.vn",
+          "text": "白塔红纹、灯室与分层光束、拱门(塔身收窄)为船引航的灯光",
+          "rect": {
+            "x": 950.734375,
+            "y": 2417.078125,
+            "width": 87.265625,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 488,
+          "selector": "div.vn",
+          "text": "手提箱的提手、箱身与两道束带纹拎起就走的行李",
+          "rect": {
+            "x": 518.078125,
+            "y": 2599.765625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 503,
+          "selector": "div.vn",
+          "text": "行李车横杆、条纹箱体、双轮推着行李去赶路",
+          "rect": {
+            "x": 662.296875,
+            "y": 2599.765625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 525,
+          "selector": "div.vn",
+          "text": "两层起伏的绿色草丘与两朵野花开满野花的草坡",
+          "rect": {
+            "x": 518.078125,
+            "y": 2782.453125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 551,
+          "selector": "div.vn",
+          "text": "起伏草丘、绵羊、雏菊、飞鸟草原的生趣",
+          "rect": {
+            "x": 662.296875,
+            "y": 2798.71875,
+            "width": 87.21875,
+            "height": 50.765625
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 570,
+          "selector": "div.vn",
+          "text": "圆冠大树、橙色长椅与草地线树荫下的那张长椅",
+          "rect": {
+            "x": 518.078125,
+            "y": 2973.265625,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 588,
+          "selector": "div.vn",
+          "text": "亭亭如盖的树、木质长椅、草地线公园里树荫下的休憩",
+          "rect": {
+            "x": 662.296875,
+            "y": 2965.140625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 606,
+          "selector": "div.vn",
+          "text": "绿点起点、直角虚线与红点到抵达从起点到终点的走法",
+          "rect": {
+            "x": 518.078125,
+            "y": 3147.828125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 619,
+          "selector": "div.vn",
+          "text": "绿色起点圆点、虚线弯路、红色终点图钉从出发到抵达的旅程",
+          "rect": {
+            "x": 662.296875,
+            "y": 3147.828125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 640,
+          "selector": "div.vn",
+          "text": "三根立柱与三角山花古典神庙的柱廊",
+          "rect": {
+            "x": 518.078125,
+            "y": 3338.640625,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 660,
+          "selector": "div.vn",
+          "text": "断裂的山花墙、折断的残柱、倾倒的柱段时光流逝后的遗迹",
+          "rect": {
+            "x": 662.296875,
+            "y": 3330.515625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 679,
+          "selector": "div.vn",
+          "text": "太阳与三层起伏的海浪日光下层层叠叠的海面",
+          "rect": {
+            "x": 518.078125,
+            "y": 3521.328125,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 694,
+          "selector": "div.vn",
+          "text": "主帆前帆齐扬的帆船、海鸥、海平线与双层浪海天一色的辽阔",
+          "rect": {
+            "x": 662.296875,
+            "y": 3513.203125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 710,
+          "selector": "div.vn",
+          "text": "大帆船(主帆前帆齐扬)、日轮与三层海浪扬帆在开阔海天间远行",
+          "rect": {
+            "x": 806.515625,
+            "y": 3513.203125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 726,
+          "selector": "div.vn",
+          "text": "大帆船、日轮、浅蓝海面与双层浪海上日出的开阔海景",
+          "rect": {
+            "x": 950.734375,
+            "y": 3513.203125,
+            "width": 87.265625,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 739,
+          "selector": "div.vn",
+          "text": "红黄双板斜置、横杆雪杖一副雪板雪杖",
+          "rect": {
+            "x": 518.078125,
+            "y": 3712.15625,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 760,
+          "selector": "div.vn",
+          "text": "屈膝前倾的滑雪者、双雪板与雪杖、雪道斜线与雪雾俯冲而下的滑行",
+          "rect": {
+            "x": 662.296875,
+            "y": 3695.890625,
+            "width": 87.21875,
+            "height": 99.5625
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 779,
+          "selector": "div.vn",
+          "text": "系着白色蝴蝶结的黄色礼盒精心包扎的手信",
+          "rect": {
+            "x": 518.078125,
+            "y": 3911.109375,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 797,
+          "selector": "div.vn",
+          "text": "雪花玻璃球、球内小塔、木底座与铭牌把风景装进球里带走",
+          "rect": {
+            "x": 662.296875,
+            "y": 3902.96875,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 818,
+          "selector": "div.vn",
+          "text": "雪花玻璃球、球内雪山、木质底座与心形吊牌把风景装进球里带回家的纪念品",
+          "rect": {
+            "x": 806.515625,
+            "y": 3894.84375,
+            "width": 87.21875,
+            "height": 99.5625
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 832,
+          "selector": "div.vn",
+          "text": "纪念徽章、绶带与徽章内的山景盖过的旅行纪念徽章",
+          "rect": {
+            "x": 950.734375,
+            "y": 3902.96875,
+            "width": 87.265625,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 846,
+          "selector": "div.vn",
+          "text": "紫色箱身、提手与两道束带纹打包妥当的行李箱",
+          "rect": {
+            "x": 518.078125,
+            "y": 4101.921875,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 865,
+          "selector": "div.vn",
+          "text": "拉杆拉出的行李箱、滚轮、身后动感线拖着箱子出发",
+          "rect": {
+            "x": 662.296875,
+            "y": 4093.796875,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 883,
+          "selector": "div.vn",
+          "text": "水滴形板身、板面中线、尾鳍与一道浪花插在浪花里的一块冲浪板",
+          "rect": {
+            "x": 518.078125,
+            "y": 4276.484375,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 903,
+          "selector": "div.vn",
+          "text": "立板滑行的冲浪者、浪花、双道涌浪踏浪而行",
+          "rect": {
+            "x": 662.296875,
+            "y": 4284.609375,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 926,
+          "selector": "div.vn",
+          "text": "三重弧形大檐、土黄殿身与红色立柱层层落檐的大殿",
+          "rect": {
+            "x": 518.078125,
+            "y": 4459.171875,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 948,
+          "selector": "div.vn",
+          "text": "三重飞檐、层层收分的塔身、塔刹古刹的层层飞檐",
+          "rect": {
+            "x": 662.296875,
+            "y": 4459.171875,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 966,
+          "selector": "div.vn",
+          "text": "圆角证件卡与蓝色圆形印章盖了章才算数",
+          "rect": {
+            "x": 518.078125,
+            "y": 4649.984375,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 984,
+          "selector": "div.vn",
+          "text": "证件页与证件照、倾斜的圆形出入境章一纸签证通天下",
+          "rect": {
+            "x": 662.296875,
+            "y": 4641.859375,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1005,
+          "selector": "div.vn",
+          "text": "灰色锥体、袅袅烟柱与橙红山口冒烟的活火山",
+          "rect": {
+            "x": 518.078125,
+            "y": 4824.546875,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1020,
+          "selector": "div.vn",
+          "text": "双色锥形山体、下淌的岩浆、喷发的熔岩团大地的怒火",
+          "rect": {
+            "x": 662.296875,
+            "y": 4832.671875,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1040,
+          "selector": "div.vn",
+          "text": "灰崖夹缝间的蓝色水帘与底部水花崖缝间垂下的水",
+          "rect": {
+            "x": 518.078125,
+            "y": 5007.234375,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1061,
+          "selector": "div.vn",
+          "text": "两侧崖壁、直落的水帘、溅起的水花与水潭飞流直下",
+          "rect": {
+            "x": 662.296875,
+            "y": 5015.359375,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1092,
+          "selector": "div.vn",
+          "text": "深色机身、取景凸起、蓝色大光圈与白色内芯旅行中记录风景的相机",
+          "rect": {
+            "x": 518.078125,
+            "y": 5307.46875,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1118,
+          "selector": "div.vn",
+          "text": "屋顶十字架、蓝色尖顶墙身、白色拱门与两侧立柱街角教堂与信仰地标",
+          "rect": {
+            "x": 518.078125,
+            "y": 5490.15625,
+            "width": 87.21875,
+            "height": 99.5625
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1138,
+          "selector": "div.vn",
+          "text": "圆形表盘、红黑双色指针定向辨向的旅行罗盘",
+          "rect": {
+            "x": 518.078125,
+            "y": 5689.109375,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1159,
+          "selector": "div.vn",
+          "text": "烈日、沙丘曲线、绿色仙人掌干旱少水的沙漠地貌",
+          "rect": {
+            "x": 518.078125,
+            "y": 5855.53125,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1180,
+          "selector": "div.vn",
+          "text": "海浪、沙洲小岛、椰树环水而立的海上孤岛",
+          "rect": {
+            "x": 518.078125,
+            "y": 6021.953125,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1204,
+          "selector": "div.vn",
+          "text": "三角檐顶、三根立柱与台基人文地标与纪念建筑",
+          "rect": {
+            "x": 518.078125,
+            "y": 6188.375,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1225,
+          "selector": "div.vn",
+          "text": "三折彩色地图页折叠展开的旅游地图",
+          "rect": {
+            "x": 518.078125,
+            "y": 6354.796875,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1245,
+          "selector": "div.vn",
+          "text": "层叠山脊线与右上落日高耸连绵的远山",
+          "rect": {
+            "x": 518.078125,
+            "y": 6521.21875,
+            "width": 87.21875,
+            "height": 67.03125
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1265,
+          "selector": "div.vn",
+          "text": "紫色证件本、圆形印章与横线文字出入境使用的旅行护照",
+          "rect": {
+            "x": 518.078125,
+            "y": 6687.640625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1285,
+          "selector": "div.vn",
+          "text": "橙色三角帐篷、支架杆与白色门帘露营的野外住处",
+          "rect": {
+            "x": 518.078125,
+            "y": 6870.328125,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        },
+        {
+          "index": 1304,
+          "selector": "div.vn",
+          "text": "橙色票面、右侧虚线撕口与两侧半圆缺口可撕开的景点门票",
+          "rect": {
+            "x": 518.078125,
+            "y": 7053.015625,
+            "width": 87.21875,
+            "height": 83.296875
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "16-tiny.png"
+      }
+    },
+    {
+      "rule": "tiny",
+      "level": "warn",
+      "message": "138 处文字只有 9.5px(要 ≥ 11px)",
+      "detail": {
+        "fontSize": 9.5,
+        "count": 138,
+        "samples": [
+          "要素",
+          "引喻",
+          "要素",
+          "引喻",
+          "要素"
+        ]
+      },
+      "elements": [
+        {
+          "index": 63,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 408.515625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 64,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 458.296875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 80,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 408.515625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 81,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 458.296875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 98,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 599.328125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 99,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 632.84375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 110,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 591.203125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 111,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 640.984375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 127,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 773.890625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 128,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 823.671875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 141,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 773.890625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 142,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 823.671875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 164,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 956.578125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 165,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 1006.359375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 183,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 956.578125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 184,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 1006.359375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 200,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 1147.390625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 201,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 1180.90625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 214,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 1139.265625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 215,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 1189.046875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 232,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 1321.953125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 233,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 1371.734375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 246,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 1321.953125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 247,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 1371.734375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 263,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 1512.765625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 264,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 1546.28125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 276,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 1504.640625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 277,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 1554.421875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 296,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 1687.328125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 297,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 1737.109375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 309,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 1687.328125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 310,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 1737.109375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 330,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 1878.140625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 331,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 1911.65625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 343,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 1870.015625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 344,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 1919.796875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 363,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 2060.828125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 364,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 2094.34375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 380,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 2052.703125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 381,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 2102.484375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 400,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 2235.390625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 401,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 2285.171875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 417,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 2235.390625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 418,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 2285.171875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 436,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 2418.078125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 437,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 2467.859375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 449,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 2418.078125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 450,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 2467.859375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 462,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 806.515625,
+            "y": 2418.078125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 463,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 806.515625,
+            "y": 2467.859375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 475,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 950.734375,
+            "y": 2418.078125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 476,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 950.734375,
+            "y": 2467.859375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 489,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 2600.765625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 490,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 2650.546875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 504,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 2600.765625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 505,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 2650.546875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 526,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 2783.453125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 527,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 2833.234375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 552,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 2799.71875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 553,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 2833.234375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 571,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 2974.265625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 572,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 3007.78125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 589,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 2966.140625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 590,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 3015.921875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 607,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 3148.828125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 608,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 3198.609375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 620,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 3148.828125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 621,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 3198.609375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 641,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 3339.640625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 642,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 3373.15625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 661,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 3331.515625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 662,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 3381.296875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 680,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 3522.328125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 681,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 3555.84375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 695,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 3514.203125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 696,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 3563.984375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 711,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 806.515625,
+            "y": 3514.203125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 712,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 806.515625,
+            "y": 3563.984375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 727,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 950.734375,
+            "y": 3514.203125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 728,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 950.734375,
+            "y": 3563.984375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 740,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 3713.15625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 741,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 3746.671875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 761,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 3696.890625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 762,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 3762.9375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 780,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 3912.109375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 781,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 3945.625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 798,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 3903.96875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 799,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 3953.75,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 819,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 806.515625,
+            "y": 3895.84375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 820,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 806.515625,
+            "y": 3945.625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 833,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 950.734375,
+            "y": 3903.96875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 834,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 950.734375,
+            "y": 3953.75,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 847,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 4102.921875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 848,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 4136.4375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 866,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 4094.796875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 867,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 4144.578125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 884,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 4277.484375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 885,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 4327.265625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 904,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 4285.609375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 905,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 4335.390625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 927,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 4460.171875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 928,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 4509.953125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 949,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 4460.171875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 950,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 4509.953125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 967,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 4650.984375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 968,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 4684.5,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 985,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 4642.859375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 986,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 4692.640625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1006,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 4825.546875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1007,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 4875.328125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1021,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 4833.671875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1022,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 4883.453125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1041,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 5008.234375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1042,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 5058.015625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1062,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 662.296875,
+            "y": 5016.359375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1063,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 662.296875,
+            "y": 5066.140625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1093,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 5308.46875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1094,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 5358.25,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1119,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 5491.15625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1120,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 5557.203125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1139,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 5690.109375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1140,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 5723.625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1160,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 5856.53125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1161,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 5890.046875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1181,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 6022.953125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1182,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 6056.46875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1205,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 6189.375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1206,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 6222.890625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1226,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 6355.796875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1227,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 6389.3125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1246,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 6522.21875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1247,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 6555.734375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1266,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 6688.640625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1267,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 6738.421875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1286,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 6871.328125,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1287,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 6921.109375,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        },
+        {
+          "index": 1305,
+          "selector": "span.t",
+          "text": "要素",
+          "rect": {
+            "x": 518.078125,
+            "y": 7054.015625,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 1306,
+          "selector": "span.t.t2",
+          "text": "引喻",
+          "rect": {
+            "x": 518.078125,
+            "y": 7103.796875,
+            "width": 29,
+            "height": 16.25
+          },
+          "color": "#a78bfa",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "17-tiny.png"
+      }
+    }
+  ],
+  "excluded": [],
+  "skipped": [
+    {
+      "rule": "grid",
+      "reason": "此规则不适用于 dom 通道"
+    },
+    {
+      "rule": "logo-bleed",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-size",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-center",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-hues",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-fine",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-stroke",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    }
+  ]
+}

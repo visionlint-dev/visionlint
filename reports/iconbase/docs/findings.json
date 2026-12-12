@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "input": "https://x-cmd.com/iconbase/docs/",
+  "channel": "dom",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "findings": [
+    {
+      "rule": "contrast",
+      "level": "error",
+      "message": "「/」对比度只有 3.81:1(要 4.5:1)",
+      "detail": {
+        "ratio": 3.81,
+        "required": 4.5,
+        "count": 1,
+        "fontSize": 20,
+        "large": false,
+        "foreground": "#726f7e",
+        "background": "#131218",
+        "fgRgb": {
+          "r": 114,
+          "g": 111,
+          "b": 126
+        },
+        "bgRgb": {
+          "r": 19,
+          "g": 18,
+          "b": 24
+        },
+        "samples": [
+          "/"
+        ]
+      },
+      "elements": [
+        {
+          "index": 9,
+          "selector": "span.slash",
+          "text": "/",
+          "rect": {
+            "x": 120.84375,
+            "y": 9.5,
+            "width": 5.265625,
+            "height": 33
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "diagram": "01-contrast-diagram.png",
+        "location": "01-contrast.png"
+      }
+    },
+    {
+      "rule": "tap",
+      "level": "warn",
+      "message": "可点区域只有 20×30(a.lang-toggle)",
+      "detail": {
+        "width": 20,
+        "height": 30,
+        "count": 1,
+        "samples": [
+          "a.lang-toggle"
+        ]
+      },
+      "elements": [
+        {
+          "index": 23,
+          "selector": "a.lang-toggle",
+          "text": "EN",
+          "rect": {
+            "x": 1090.34375,
+            "y": 11,
+            "width": 19.609375,
+            "height": 30
+          },
+          "color": "#a09cab",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "02-tap.png"
+      }
+    },
+    {
+      "rule": "tap",
+      "level": "warn",
+      "message": "3 处可点区域高只有 21(要 24×24)",
+      "detail": {
+        "width": 26,
+        "height": 21,
+        "count": 3,
+        "samples": [
+          "a",
+          "a",
+          "a"
+        ]
+      },
+      "elements": [
+        {
+          "index": 67,
+          "selector": "a",
+          "text": "图库",
+          "rect": {
+            "x": 294,
+            "y": 1340.421875,
+            "width": 26,
+            "height": 21.4375
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 68,
+          "selector": "a",
+          "text": "合成",
+          "rect": {
+            "x": 336,
+            "y": 1340.421875,
+            "width": 26,
+            "height": 21.4375
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 70,
+          "selector": "a",
+          "text": "文档",
+          "rect": {
+            "x": 433,
+            "y": 1340.421875,
+            "width": 26,
+            "height": 21.4375
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "03-tap.png"
+      }
+    },
+    {
+      "rule": "tap",
+      "level": "warn",
+      "message": "2 处可点区域高只有 21(要 24×24)",
+      "detail": {
+        "width": 39,
+        "height": 21,
+        "count": 2,
+        "samples": [
+          "a",
+          "a"
+        ]
+      },
+      "elements": [
+        {
+          "index": 69,
+          "selector": "a",
+          "text": "编辑器",
+          "rect": {
+            "x": 378,
+            "y": 1340.421875,
+            "width": 39,
+            "height": 21.4375
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        },
+        {
+          "index": 72,
+          "selector": "a",
+          "text": "数据仓",
+          "rect": {
+            "x": 534.953125,
+            "y": 1340.421875,
+            "width": 39,
+            "height": 21.4375
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "04-tap.png"
+      }
+    },
+    {
+      "rule": "tap",
+      "level": "warn",
+      "message": "可点区域只有 44×21(a)",
+      "detail": {
+        "width": 44,
+        "height": 21,
+        "count": 1,
+        "samples": [
+          "a"
+        ]
+      },
+      "elements": [
+        {
+          "index": 71,
+          "selector": "a",
+          "text": "llms.txt",
+          "rect": {
+            "x": 475,
+            "y": 1340.421875,
+            "width": 43.953125,
+            "height": 21.4375
+          },
+          "color": "#fdba74",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "location": "05-tap.png"
+      }
+    }
+  ],
+  "excluded": [],
+  "skipped": [
+    {
+      "rule": "grid",
+      "reason": "此规则不适用于 dom 通道"
+    },
+    {
+      "rule": "logo-bleed",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-size",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-center",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-hues",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-fine",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-stroke",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    }
+  ]
+}

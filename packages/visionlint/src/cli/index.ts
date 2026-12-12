@@ -328,6 +328,9 @@ export async function main(argv: string[]): Promise<void> {
       },
       probe,
       extraRules,
+      only: splitList(args.values.only),
+      skip: splitList(args.values.skip),
+      exclude: excludeConfig,
     });
     console.error(
       `报告写到 ${resolve(outDir)}(${result.findings.length} 处,${result.pictures.length} 张示意图)`,

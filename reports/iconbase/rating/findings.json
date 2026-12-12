@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "input": "https://x-cmd.com/iconbase/rating",
+  "channel": "dom",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "findings": [
+    {
+      "rule": "contrast",
+      "level": "error",
+      "message": "「/」对比度只有 3.81:1(要 4.5:1)",
+      "detail": {
+        "ratio": 3.81,
+        "required": 4.5,
+        "count": 1,
+        "fontSize": 20,
+        "large": false,
+        "foreground": "#726f7e",
+        "background": "#131218",
+        "fgRgb": {
+          "r": 114,
+          "g": 111,
+          "b": 126
+        },
+        "bgRgb": {
+          "r": 19,
+          "g": 18,
+          "b": 24
+        },
+        "samples": [
+          "/"
+        ]
+      },
+      "elements": [
+        {
+          "index": 9,
+          "selector": "span.slash",
+          "text": "/",
+          "rect": {
+            "x": 120.84375,
+            "y": 9.5,
+            "width": 5.265625,
+            "height": 33
+          },
+          "color": "#726f7e",
+          "background": "#131218"
+        }
+      ],
+      "pictures": {
+        "diagram": "01-contrast-diagram.png",
+        "location": "01-contrast.png"
+      }
+    },
+    {
+      "rule": "contrast",
+      "level": "error",
+      "message": "「第三方分类不收。均分 < 8 或未评 = 。」对比度只有 3.64:1(要 4.5:1)",
+      "detail": {
+        "ratio": 3.64,
+        "required": 4.5,
+        "count": 1,
+        "fontSize": 12,
+        "large": false,
+        "foreground": "#726f7e",
+        "background": "#18171e",
+        "fgRgb": {
+          "r": 114,
+          "g": 111,
+          "b": 126
+        },
+        "bgRgb": {
+          "r": 24,
+          "g": 23,
+          "b": 30
+        },
+        "samples": [
+          "第三方分类不收。均分 < 8 或未评 = 。"
+        ]
+      },
+      "elements": [
+        {
+          "index": 33,
+          "selector": "p.sub2",
+          "text": "第三方分类不收。均分 < 8 或未评 = 。",
+          "rect": {
+            "x": 20,
+            "y": 102.390625,
+            "width": 207,
+            "height": 39.59375
+          },
+          "color": "#726f7e",
+          "background": "#18171e"
+        }
+      ],
+      "pictures": {
+        "diagram": "02-contrast-diagram.png",
+        "location": "02-contrast.png"
+      }
+    }
+  ],
+  "excluded": [],
+  "skipped": [
+    {
+      "rule": "grid",
+      "reason": "此规则不适用于 dom 通道"
+    },
+    {
+      "rule": "logo-bleed",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-size",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-center",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-hues",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-fine",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    },
+    {
+      "rule": "logo-stroke",
+      "reason": "不跑:当前是 layout 族,这条是 logo 族"
+    }
+  ]
+}
