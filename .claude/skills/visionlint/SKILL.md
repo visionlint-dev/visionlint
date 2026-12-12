@@ -62,6 +62,26 @@ CI 里要卡 warn 就加 `--fail-on warn`。
 3. **JSON 里的 `engine.browser` 是跑出这些数的浏览器版本。** 两台机器结果不一样时先看它 ——
    可能是引擎变了,不是规则变了。
 
+## 写成 issue 报告
+
+```sh
+vlint report https://example.com --report ./report
+```
+
+一份报告 = `report.md`(每条 finding 带量出来的数字、涉及的元素清单)+ 每条一张示意图
+(问题所在位置的截图,红框标的就是问题)+ `findings.json`(机器读)。
+
+**报告只提问题,不给改法** —— 改不改、怎么改,由读报告的人决定。判定某条是取舍而不是缺陷,
+写进项目的已知例外,它就不会再报:
+
+`.x-cmd/visionlint/known-exceptions.json`
+
+```json
+{ "exclude": [ { "pages": ["/example/"], "rules": ["contrast"], "note": "为什么接受" } ] }
+```
+
+图会自己检查:空白的、或者裁不到红框的,不写进报告 —— **宁可没有图,不要一张空图**。
+
 ## 误报怎么办
 
 这类工具的死穴是误报。**确实是设计的,就加进豁免配置**,别去改规则:

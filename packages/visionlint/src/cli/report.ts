@@ -559,8 +559,12 @@ export function renderMarkdown(
       lines.push('');
     }
     if (p.location) {
-      const many = f.nodes.length > 2 ? `(共 ${f.nodes.length} 处,红框标的是其中一处)` : '';
-      lines.push(`![问题在页面上的位置${many}](./${p.location})`);
+      const channel = report.channel ?? tree.channel;
+      const caption =
+        channel === 'svg'
+          ? '设计稿 + 辅助线'
+          : `问题在页面上的位置${f.nodes.length > 2 ? `(共 ${f.nodes.length} 处,红框标的是其中一处)` : ''}`;
+      lines.push(`![${caption}](./${p.location})`);
       lines.push('');
     }
     if (p.problem) {
