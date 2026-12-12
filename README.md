@@ -221,4 +221,3 @@ MIT OR Apache-2.0。字体是 Inter 的子集(SIL OFL 1.1),见 `crates/visionlin
 ## 相关
 
 - 站点:x-cmd.com/visionlint
-- 设计与决策记录:私有仓 `visionlint-dev/mneme`

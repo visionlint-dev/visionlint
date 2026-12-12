@@ -218,4 +218,3 @@ MIT OR Apache-2.0. The bundled font is a subset of Inter (SIL OFL 1.1) — see
 ## Related
 
 - Site: x-cmd.com/visionlint
-- Design notes and decision records: the private `visionlint-dev/mneme` repository
