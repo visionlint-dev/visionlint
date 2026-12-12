@@ -31,6 +31,21 @@ vlint report https://x-cmd.com/iconbase/ --report reports/iconbase/index
 | iconbase | 编辑器 | [editor](iconbase/editor/report.md) |
 | iconbase | 评分台 | [rating](iconbase/rating/report.md) |
 | iconbase | travel | [travel](iconbase/travel/report.md) |
+| nameprice | 首页 | [index](nameprice/index/report.md) |
+| nameprice | 热门榜 | [stars](nameprice/stars/report.md) |
+| nameprice | 指南 | [guide](nameprice/guide/report.md) |
+| nameprice | 指南 · 取名 | [pick-a-name](nameprice/pick-a-name/report.md) |
+| nameprice | 指南 · 估值 | [valuation](nameprice/valuation/report.md) |
+| nameprice | 指南 · 商标 | [trademark](nameprice/trademark/report.md) |
+| nameprice | 指南 · 注册 | [registration](nameprice/registration/report.md) |
+| nameprice | 指南 · 命名空间 | [namespace](nameprice/namespace/report.md) |
+| nameprice | 指南 · 顶级域 | [tld](nameprice/tld/report.md) |
+| nameprice | 指南 · 已占用 | [taken](nameprice/taken/report.md) |
+| nameprice | 文档 | [docs](nameprice/docs/report.md) |
+| nameprice | 文档 · 评分 | [scoring](nameprice/scoring/report.md) |
+| nameprice | 文档 · 公司库 | [companies](nameprice/companies/report.md) |
+| nameprice | 品牌页 | [Apple](nameprice/brand-Apple/report.md) |
 
-对应的 issue 在 [iconbase/iconbase](https://github.com/iconbase/iconbase/issues)。
+对应的 issue 在 [iconbase/iconbase](https://github.com/iconbase/iconbase/issues)
+与 [x-cmd/nameprice](https://github.com/x-cmd/nameprice/issues)。
 总纲在 [visionlint-dev/visionlint#1](https://github.com/visionlint-dev/visionlint/issues/1)。
