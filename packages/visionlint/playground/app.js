@@ -8,6 +8,7 @@
 import { lint, makeConfig, renderOverlay, renderOverlayBody, findPreset } from '../dist/index.js';
 import { parseSvg } from '../dist/svg/index.js';
 import { toTree } from '../dist/probe/parse.js';
+import { beginRun, data, env, kindCounts, perfRecords, summary, timer } from './perf.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('canvas');
@@ -26,11 +27,18 @@ let probeReady = false;
 
 const VIEWPORT = { width: 1280, height: 900 };
 
+// 性能日志与量到的东西,一条 JSON 一行,控制台里能直接看,也能被收集器捡走。
+env({ url: location.href });
+// 给从外面驱动这个页面的人:所有日志行(同一个数组,一直在长)。
+window.__vlintPerf = { records: perfRecords() };
+
 async function loadWasm() {
   if (wasmBytes) return wasmBytes;
+  const done = timer('wasm.fetch');
   const res = await fetch('../wasm/visionlint_svg_core.wasm');
   if (!res.ok) throw new Error(`拿不到 wasm:${res.status}`);
   wasmBytes = await res.arrayBuffer();
+  done({ bytes: wasmBytes.byteLength });
   return wasmBytes;
 }
 
@@ -42,12 +50,14 @@ let fontBytes = null;
  */
 async function loadFont() {
   if (fontBytes !== null) return fontBytes;
+  const done = timer('font.fetch');
   try {
     const res = await fetch('../fonts/NotoSansSC-Regular-Subset.ttf');
     fontBytes = res.ok ? new Uint8Array(await res.arrayBuffer()) : undefined;
   } catch {
     fontBytes = undefined;
   }
+  done({ bytes: fontBytes ? fontBytes.byteLength : 0 });
   return fontBytes;
 }
 
@@ -57,6 +67,7 @@ async function loadFont() {
  */
 async function loadProbe() {
   if (probeReady) return;
+  const done = timer('probe.fetch');
   const res = await fetch('../src/probe/dom-extractor.js');
   if (!res.ok) throw new Error(`拿不到探针:${res.status}`);
   const src = await res.text();
@@ -64,6 +75,7 @@ async function loadProbe() {
   el.textContent = src;
   document.head.appendChild(el);
   probeReady = typeof window.__vlintCollect === 'function';
+  done({ bytes: src.length, ok: probeReady });
   if (!probeReady) throw new Error('探针没有装上');
 }
 
@@ -93,9 +105,17 @@ async function measureFrame() {
   return window.__vlintCollect(doc, win, {});
 }
 
+/** The page's own background, as a colour string — for the log. */
+function hexOf(c) {
+  const h = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+  return `#${h(c.r)}${h(c.g)}${h(c.b)}`;
+}
+
 async function handleUrl(raw) {
   const url = raw.trim();
   if (!url) return;
+  const started = performance.now();
+  beginRun({ mode: 'url', input: url });
 
   design.style.display = 'none';
   overlay.innerHTML = '';
@@ -106,6 +126,7 @@ async function handleUrl(raw) {
   // rectangle inside it comes back 0×0.
   canvas.style.display = 'block';
 
+  const loaded = timer('frame.load');
   await new Promise((resolve, reject) => {
     const done = () => {
       frame.onload = null;
@@ -117,26 +138,47 @@ async function handleUrl(raw) {
     setTimeout(() => reject(new Error('加载超时')), 30000);
     frame.src = url;
   });
+  loaded();
 
   // A single-page app is not ready when onload fires, and it may fade in —
   // elements at opacity 0 count as invisible, so counting elements is not
   // enough. Measure, and measure again until there is something to measure.
   const deadline = Date.now() + 20000;
   let raw0 = null;
+  let attempts = 0;
+  let previous = -1;
+  const collectDone = timer('dom.collect');
   while (Date.now() < deadline) {
     raw0 = await measureFrame();
-    if (raw0.els.length > 50) break;
+    attempts += 1;
+    // 数够了,或者数不再变了 —— 页面就是这个样子了
+    if (raw0.els.length > 50 || raw0.els.length === previous) break;
+    previous = raw0.els.length;
     await new Promise((r) => setTimeout(r, 300));
   }
+  collectDone({
+    attempts,
+    elements: raw0.els.length,
+    page: raw0.pageBackground ? hexOf(raw0.pageBackground) : null,
+  });
   await new Promise((r) => setTimeout(r, 300));
 
+  const treeDone = timer('tree.parse');
   const tree = toTree(raw0);
+  treeDone({ nodes: tree.nodes.length });
 
+  const lintDone = timer('lint');
   const report = lint(tree, makeConfig(), url);
+  lintDone({ findings: report.findings.length, skipped: report.skipped.length });
+
   state = { name: url, text: '', tree, report, live: true };
   // The last run, for anyone driving this page from the outside.
   window.__vlint = { tree, report };
+  const renderDone = timer('render');
   redraw();
+  renderDone();
+
+  reportData(tree, report, performance.now() - started);
 }
 
 function escapeXml(s) {
@@ -149,15 +191,57 @@ async function handleFile(file) {
 
 async function handleText(text, name) {
   drop.style.display = 'none';
+  const started = performance.now();
+  beginRun({ mode: 'svg', input: name, bytes: text.length });
 
   const bytes = new Uint8Array(await loadWasm());
   const font = await loadFont();
+  const parseDone = timer('svg.parse');
   const tree = await parseSvg(new TextEncoder().encode(text), bytes, font);
+  parseDone({ nodes: tree.nodes.length });
 
-  state = { name, text, tree, report: lint(tree, makeConfig(), name) };
+  const lintDone = timer('lint');
+  const report = lint(tree, makeConfig(), name);
+  lintDone({ findings: report.findings.length, skipped: report.skipped.length });
+
+  state = { name, text, tree, report };
   design.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(text)}`;
   canvas.style.display = 'block';
+  const renderDone = timer('render');
   redraw();
+  renderDone();
+
+  reportData(tree, report, performance.now() - started);
+}
+
+/**
+ * What was measured, as data.
+ *
+ * The timings say how long it took; this says what was there — the tree's
+ * shape, every finding with its numbers, every rule that did not run. A bug
+ * report needs the measurement, not just the complaint.
+ */
+function reportData(tree, report, ms) {
+  data('nodes', { count: tree.nodes.length, kinds: kindCounts(tree.nodes) });
+  data('findings', {
+    count: report.findings.length,
+    items: report.findings.map((f) => ({
+      rule: f.rule,
+      level: f.level,
+      message: f.message,
+      nodes: f.nodes,
+      detail: f.detail ?? null,
+    })),
+  });
+  data('skipped', { items: report.skipped });
+  if (DUMP) data('tree', { tree, nodes: tree.nodes.length });
+  summary({
+    ms: Math.round(ms * 1000) / 1000,
+    nodes: tree.nodes.length,
+    findings: report.findings.length,
+    skipped: report.skipped.length,
+    channel: tree.channel,
+  });
 }
 
 function redraw() {
@@ -217,6 +301,9 @@ function render(report) {
 
 // ?url=<url> measures a page; ?src=<url> loads a design straight from a link.
 // Both make a playground view shareable.
+// ?dump=1 also prints the whole tree — a bug report wants the measurement,
+// not just the complaint.
+const DUMP = new URLSearchParams(location.search).get('dump') === '1';
 {
   const params = new URLSearchParams(location.search);
   const page = params.get('url');
