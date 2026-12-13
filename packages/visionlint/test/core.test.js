@@ -250,3 +250,80 @@ test('an inline element that wrapped to the next line is not a misalignment', ()
   const report = lint(tree(nodes, 'dom'), makeConfig(), 'x.html');
   assert.equal(report.findings.filter((f) => f.rule === 'align-top').length, 0);
 });
+
+// ---- iconbase 上量出来的三处(#31 那一轮) ----
+
+test('a block heading does not cover a button pinned to the right', () => {
+  // The heading is a block: its element box spans the column, but its TEXT
+  // sits at the left. Reporting "the heading covers the button" is a false
+  // positive — the text never reaches that far.
+  // (x-cmd.com/iconbase/compose: the prompt box's heading and its copy button.)
+  const nodes = [
+    node(0, {
+      kind: 'text',
+      text: '可直接粘给 agent',
+      // the block's own box: the full column
+      rect: { x: 40, y: 380, width: 360, height: 24 },
+      // the text's line boxes: only where the words are
+      rects: [{ x: 40, y: 380, width: 110, height: 24 }],
+    }),
+    node(1, { kind: 'text', text: '复制', rect: { x: 350, y: 384, width: 40, height: 20 } }),
+  ];
+  const report = lint(tree(nodes, 'dom'), makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'overlap').length, 0);
+});
+
+test('a link inside a sentence is not a tap-target defect', () => {
+  // WCAG 2.5.8 has an exception for targets that sit in a sentence: their
+  // size is bounded by the line height. (x-cmd.com/iconbase/compose has one
+  // in the paragraph under the recipe cards.)
+  const nodes = [
+    node(0, { kind: 'text', text: '图标 id 在 ', rect: { x: 100, y: 100, width: 90, height: 18 }, parent: 2 }),
+    node(1, {
+      kind: 'text',
+      text: 'search-index.json',
+      rect: { x: 195, y: 100, width: 120, height: 17 },
+      parent: 2,
+      isControl: true,
+      display: 'inline',
+    }),
+    node(2, { kind: 'text', text: '图标 id 在 search-index.json 里查', rect: { x: 100, y: 100, width: 300, height: 18 } }),
+  ];
+  const report = lint(tree(nodes, 'dom'), makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'tap').length, 0);
+});
+
+test('text cut with an ellipsis is on purpose', () => {
+  // A name that is too long for its cell is clipped with an ellipsis. That is
+  // the design, not content lost. (x-cmd.com/iconbase's icon grid.)
+  const nodes = [
+    node(0, {
+      kind: 'text',
+      text: 'PostgreSQL(自绘抽象符号,非官方标识)',
+      rect: { x: 20, y: 20, width: 90, height: 18 },
+      scrollWidth: 260,
+      clientWidth: 90,
+      overflowX: 'hidden',
+      textOverflow: 'ellipsis',
+    }),
+  ];
+  const report = lint(tree(nodes, 'dom'), makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'truncated').length, 0);
+});
+
+test('text hidden from view is not reported as cut', () => {
+  // A heading kept for screen readers and search engines only: clipped to a
+  // 1px box. Nobody can see it, so it cannot be "cut".
+  const nodes = [
+    node(0, {
+      kind: 'text',
+      text: '人与职业分类的图标',
+      rect: { x: 0, y: 0, width: 1, height: 1 },
+      scrollWidth: 180,
+      clientWidth: 1,
+      overflowX: 'hidden',
+    }),
+  ];
+  const report = lint(tree(nodes, 'dom'), makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'truncated').length, 0);
+});

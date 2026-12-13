@@ -194,14 +194,28 @@
       y: r.top,
       width: r.width,
       height: r.height,
-      // Line boxes. An inline element that wraps has a bounding box spanning
-      // the union of its lines, which is not where the text actually is —
-      // overlap checks have to look at the real line boxes.
+      // Line boxes — where the text actually is.
+      //
+      // An inline element that wraps has a bounding box spanning the union
+      // of its lines, which is not where the text is; overlap checks have to
+      // look at the real line boxes.
+      //
+      // A **block** element is worse: its client rects are its own box, so a
+      // short heading in a wide column reports as covering the whole column —
+      // and then it "overlaps" a button pinned to the right. The text's own
+      // boxes need a Range. (Found on x-cmd.com/iconbase/compose.)
       rects: (() => {
         const out = [];
-        for (const lr of el.getClientRects()) {
-          if (lr.width < 1 || lr.height < 1) continue;
+        const add = (lr) => {
+          if (lr.width < 1 || lr.height < 1) return;
           out.push({ x: lr.left, y: lr.top, width: lr.width, height: lr.height });
+        };
+        if (cs.display.startsWith('inline')) {
+          for (const lr of el.getClientRects()) add(lr);
+        } else {
+          const range = doc.createRange();
+          range.selectNodeContents(el);
+          for (const lr of range.getClientRects()) add(lr);
         }
         return out;
       })(),
@@ -215,6 +229,7 @@
       position: cs.position,
       display: cs.display,
       overflowX: cs.overflowX,
+      textOverflow: cs.textOverflow === 'ellipsis' ? 'ellipsis' : 'clip',
       scrollWidth: el.scrollWidth,
       clientWidth: el.clientWidth,
       clickable: el.tagName === 'BUTTON' || el.tagName === 'A' || cs.cursor === 'pointer',

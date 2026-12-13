@@ -1,0 +1,15 @@
+{
+  "_说明": "iconbase 的项目配置 —— 豁免与探针参数。误报是这类工具的死穴,确实是设计的就写在这里。",
+
+  "thresholds": {
+    "minFontSize": 11,
+    "minTapSize": 24
+  },
+
+  "probe": {
+    "panelSelectors": ["#panel.on"],
+    "offCanvasSelectors": ["#panel"]
+  },
+
+  "ignore": []
+}

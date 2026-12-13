@@ -85,6 +85,8 @@ export interface LayoutNode {
   position?: Position;
   display?: string;
   overflowX?: 'visible' | 'hidden' | 'clip' | 'auto' | 'scroll';
+  /** text-overflow —— 省略号是设计,不是「被切了」 */
+  textOverflow?: 'clip' | 'ellipsis';
   scrollWidth?: number;
   clientWidth?: number;
   /** scrollWidth > clientWidth + 2 */

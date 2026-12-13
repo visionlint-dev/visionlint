@@ -36,6 +36,7 @@ export function toTree(raw: RawProbe): LayoutTree {
     if (e.display !== undefined) node.display = e.display as string;
     if (e.overflowX !== undefined) node.overflowX = e.overflowX as LayoutNode['overflowX'];
     if (e.scrollWidth !== undefined) node.scrollWidth = e.scrollWidth as number;
+    if (e.textOverflow !== undefined) node.textOverflow = e.textOverflow as LayoutNode['textOverflow'];
     if (e.clientWidth !== undefined) node.clientWidth = e.clientWidth as number;
     if (e.inScroller !== undefined) node.inScroller = e.inScroller as boolean;
     if (e.coveredBy !== undefined) node.coveredBy = e.coveredBy as number[];

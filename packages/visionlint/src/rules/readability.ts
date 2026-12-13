@@ -127,6 +127,22 @@ export const overflow: Rule = {
   },
 };
 
+/**
+ * 这一串里有没有哪个祖先用了省略号截断。
+ *
+ * 省略号常挂在容器上(格子的名字太长了就截断),被报的那一行往往在容器里面
+ * —— 所以要沿祖先链找,不能只看自己。
+ */
+function hasEllipsis(tree: LayoutTree, n: LayoutNode): boolean {
+  let cur: LayoutNode | undefined = n;
+  for (let i = 0; i < 6 && cur; i++) {
+    if (cur.textOverflow === 'ellipsis') return true;
+    if (cur.parent === undefined || cur.parent === null) break;
+    cur = tree.nodes[cur.parent];
+  }
+  return false;
+}
+
 export const truncated: Rule = {
   id: 'truncated',
   level: 'warn',
@@ -137,6 +153,13 @@ export const truncated: Rule = {
       if (n.scrollWidth === undefined || n.clientWidth === undefined) continue;
       if (n.scrollWidth <= n.clientWidth + cfg.truncateEpsilon) continue;
       if (n.overflowX === 'visible') continue;
+      // 藏起来的文字(给读屏与搜索引擎看的那种,盒子只有一两像素)——
+      // 谁也看不见它,不报「被切了」
+      if (n.rect.width < 3 || n.rect.height < 3) continue;
+      // 省略号是设计(名字太长就截断),不是「内容被切没了」
+      // (x-cmd.com/iconbase 的图标格子就是这么做的)
+      // 省略号常挂在祖先上,字在更里面的元素里 —— 沿链往上找
+      if (hasEllipsis(tree, n)) continue;
       out.push({
         rule: 'truncated',
         level: 'warn',
@@ -225,6 +248,20 @@ function spacingSaves(tree: LayoutTree, targets: LayoutNode[], n: LayoutNode): b
   return true;
 }
 
+/**
+ * WCAG 2.5.8 的行内例外:目标在句子里 —— 它的尺寸被行高限死,不是缺陷。
+ *
+ * 怎么认「在句子里」:父节点除了这个目标,还有别的文字。
+ * (x-cmd.com/iconbase/compose 的说明文字里就有一个 search-index.json 的链接。)
+ */
+function inSentence(tree: LayoutTree, n: LayoutNode): boolean {
+  if (n.parent === undefined || n.parent === null) return false;
+  const parent = tree.nodes[n.parent];
+  if (!parent) return false;
+  const rest = (parent.text || '').replace(n.text || '', '').trim();
+  return rest.length > 0;
+}
+
 export const tap: Rule = {
   id: 'tap',
   level: 'warn',
@@ -246,7 +283,7 @@ export const tap: Rule = {
     // The targets, by the same definition the rule uses: interactive, not
     // inline. The spacing exception is measured against these.
     const targets = tree.nodes.filter(
-      (n) => n.isControl && n.display !== 'inline',
+      (n) => n.isControl && n.display !== 'inline' && !inSentence(tree, n),
     );
 
     for (const n of targets) {
