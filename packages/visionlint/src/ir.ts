@@ -142,6 +142,24 @@ export interface LayoutTree {
     lang?: string;
     /** robots meta —— noindex 的页面不用 canonical 那些 */
     robots?: string;
+    viewport?: string;
+    /** 分享卡片那一套 */
+    og?: {
+      title?: string;
+      description?: string;
+      image?: string;
+      type?: string;
+      url?: string;
+      imageWidth?: string;
+      imageHeight?: string;
+    };
+    twitter?: { card?: string; title?: string; image?: string };
+    /** 第一段 JSON-LD:解得开吗、有没有 @type */
+    jsonLd?: { ok: boolean; type?: string; name?: string; context?: string; error?: string };
+    /** 标题层级:一个页面该只有一个 h1 */
+    h1?: { count: number; text?: string };
+    /** 多语言版本 */
+    hreflang?: Array<{ lang?: string; href?: string }>;
   };
   capabilities: Capabilities;
   nodes: LayoutNode[];

@@ -110,6 +110,11 @@ vlint check https://example.com --config visionlint.config.json
 | `a11y-name` | warn | 可点的东西没有可访问名 —— 读屏念不出这是什么(DOM 通道) |
 | `a11y-field` | warn | 表单控件没有 label —— 读屏念不出这一格是干什么的(DOM 通道) |
 | `page-title` / `page-description` / `page-canonical` / `page-lang` | warn | 页面级的东西缺了(DOM 通道) |
+| `seo-title` / `seo-description` | warn | 标题或摘要太长、太短(结果页放不下)(DOM 通道) |
+| `seo-canonical` | warn | canonical 不是绝对地址(DOM 通道) |
+| `seo-social` | warn | 分享卡片那一套不齐,或 og:image 是 SVG(DOM 通道) |
+| `seo-jsonld` | warn | 结构化数据解不开或没有 @type(DOM 通道) |
+| `seo-heading` | warn | 没有 h1,或有不止一个(DOM 通道) |
 
 ### 图标那族(`--scope logo`)
 

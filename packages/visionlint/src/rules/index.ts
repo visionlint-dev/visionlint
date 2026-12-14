@@ -7,6 +7,7 @@ import { hues, jump, overflow, overlap, tap, tiny, truncated } from './readabili
 import { logoBleed, logoCenter, logoFine, logoHues, logoSize, logoStroke } from './logo.js';
 import { a11yField, a11yName } from './a11y.js';
 import { pageCanonical, pageDescription, pageLang, pageTitle } from './page.js';
+import { seoCanonical, seoDescription, seoHeading, seoJsonLd, seoSocial, seoTitle } from './seo.js';
 
 /**
  * The v0.1 rule set.
@@ -42,6 +43,14 @@ export const RULES: Rule[] = [
   pageDescription,
   pageCanonical,
   pageLang,
+
+  // seo — 搜索结果里能不能被找到、被说清楚
+  seoTitle,
+  seoDescription,
+  seoCanonical,
+  seoSocial,
+  seoJsonLd,
+  seoHeading,
 
   // logo — 图标自己的那套:占多大、摆正没、细节多不多、颜色杂不杂、细不细
   logoBleed,

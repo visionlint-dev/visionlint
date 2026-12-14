@@ -245,6 +245,55 @@ another target or the circle for another undersized target.」
 3. 一条一件:缺什么说什么,别揉成一条「SEO 不合格」
 ```
 
+### `seo-title` / `seo-description` — warn
+
+**只跑 DOM 通道。**
+
+```
+1. 标题与摘要在不在 —— 缺了就报
+2. **长度**:标题 6~70 个字符、摘要 30~200 个 —— 短了没信息,长了结果页放不下
+3. noindex 的页面一律放过
+```
+
+### `seo-canonical` — warn
+
+**只跑 DOM 通道。**
+
+```
+1. canonical 在不在
+2. 是不是绝对地址 —— 相对地址搜索引擎要自己猜域名
+3. noindex 的页面放过
+```
+
+### `seo-social` — warn
+
+**只跑 DOM 通道。**
+
+```
+1. og:title / og:description / og:image / og:url 齐不齐;twitter:card 在不在
+2. **og:image 是 SVG 就报** —— 分享平台不渲染 SVG,卡片是空的
+3. noindex 的页面放过
+```
+
+### `seo-jsonld` — warn
+
+**只跑 DOM 通道。**
+
+```
+1. 有没有 JSON-LD
+2. 解不解得开(解不开就是一段死文本,搜索引擎当没看见)
+3. 有没有 @type
+```
+
+### `seo-heading` — warn
+
+**只跑 DOM 通道。**
+
+```
+1. 有没有 h1 —— 主题是什么,机器只能猜
+2. 是不是只有一个 —— 主题不止一个
+```
+
 ## 预设(不是规则)
 
 预设不进 findings,直接画辅助线。`renderOverlay` 多收一个 `guides` 参数。

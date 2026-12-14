@@ -47,7 +47,19 @@ export interface RawProbe {
   /** the page's own background, when it has one */
   pageBackground?: { r: number; g: number; b: number; a: number };
   /** 页面级的东西:title / description / canonical / lang */
-  doc?: { title?: string; description?: string; canonical?: string; lang?: string; robots?: string };
+  doc?: {
+    title?: string;
+    description?: string;
+    canonical?: string;
+    lang?: string;
+    robots?: string;
+    viewport?: string;
+    og?: Record<string, string | undefined>;
+    twitter?: Record<string, string | undefined>;
+    jsonLd?: { ok: boolean; type?: string; name?: string; context?: string; error?: string };
+    h1?: { count: number; text?: string };
+    hreflang?: Array<{ lang?: string; href?: string }>;
+  };
   els: Array<Record<string, unknown>>;
 }
 

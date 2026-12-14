@@ -116,6 +116,11 @@ A worked example lives in [`examples/nameprice.json`](examples/nameprice.json).
 | `a11y-name` | warn | a control with no accessible name — a screen reader cannot say what it is (DOM channel) |
 | `a11y-field` | warn | a form control with no label (DOM channel) |
 | `page-title` / `page-description` / `page-canonical` / `page-lang` | warn | missing page-level furniture (DOM channel) |
+| `seo-title` / `seo-description` | warn | title or description too long or too short (DOM channel) |
+| `seo-canonical` | warn | the canonical link is not an absolute URL (DOM channel) |
+| `seo-social` | warn | the share card is incomplete, or its og:image is an SVG (DOM channel) |
+| `seo-jsonld` | warn | structured data does not parse, or has no @type (DOM channel) |
+| `seo-heading` | warn | no h1, or more than one (DOM channel) |
 
 Definitions and thresholds: [`docs/specs/rules.md`](docs/specs/rules.md).
 

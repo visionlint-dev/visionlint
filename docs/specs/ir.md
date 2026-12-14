@@ -118,6 +118,16 @@ export interface LayoutTree {
     canonical?: string;
     lang?: string;
     robots?: string;
+    viewport?: string;
+    /** 分享卡片那一套 */
+    og?: Record<string, string | undefined>;
+    twitter?: Record<string, string | undefined>;
+    /** 第一段 JSON-LD:解得开吗、有没有 @type */
+    jsonLd?: { ok: boolean; type?: string; name?: string; context?: string; error?: string };
+    /** 标题层级:一个页面该只有一个 h1 */
+    h1?: { count: number; text?: string };
+    /** 多语言版本 */
+    hreflang?: Array<{ lang?: string; href?: string }>;
   };
   channel: Channel;
   /** 用户空间画布尺寸 */

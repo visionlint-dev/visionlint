@@ -376,3 +376,73 @@ test('a noindex page is not asked for a canonical', () => {
   assert.equal(report.findings.filter((f) => f.rule === 'page-canonical').length, 0);
   assert.equal(report.findings.filter((f) => f.rule === 'page-description').length, 0);
 });
+
+// ---- SEO 那一族 ----
+
+test('a title that is too long is reported', () => {
+  // The results page cuts a long title off; the rest is invisible.
+  const t = {
+    ...tree([], 'dom'),
+    doc: { title: 'x'.repeat(90) },
+  };
+  const report = lint(t, makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'seo-title').length, 1);
+});
+
+test('a title of a sensible length passes', () => {
+  const t = { ...tree([], 'dom'), doc: { title: '厨师图标 · Chef | iconbase' } };
+  const report = lint(t, makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'seo-title').length, 0);
+});
+
+test('an SVG og:image is reported', () => {
+  // Sharing platforms do not render SVG — the card comes out empty.
+  // (x-cmd.com/iconbase's icon pages point theirs at the SVG.)
+  const t = {
+    ...tree([], 'dom'),
+    doc: {
+      title: '厨师图标 · Chef | iconbase',
+      description: 'x'.repeat(80),
+      og: { title: '厨师', description: 'x'.repeat(80), image: 'https://x-cmd.com/iconbase/i/people/chef.svg', url: 'https://x-cmd.com/iconbase/icon/people:chef' },
+      twitter: { card: 'summary' },
+      jsonLd: { ok: true, type: 'ImageObject' },
+      h1: { count: 1, text: '厨师' },
+    },
+  };
+  const report = lint(t, makeConfig(), 'x.html');
+  const social = report.findings.filter((f) => f.rule === 'seo-social');
+  assert.equal(social.length, 1);
+  assert.match(social[0].message, /SVG/);
+});
+
+test('a page with two h1s is reported', () => {
+  const t = {
+    ...tree([], 'dom'),
+    doc: { title: '厨师图标 · Chef | iconbase', h1: { count: 2, text: '厨师' } },
+  };
+  const report = lint(t, makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'seo-heading').length, 1);
+});
+
+test('JSON-LD that does not parse is reported', () => {
+  const t = {
+    ...tree([], 'dom'),
+    doc: { title: '厨师图标 · Chef | iconbase', jsonLd: { ok: false, error: 'Unexpected token' } },
+  };
+  const report = lint(t, makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'seo-jsonld').length, 1);
+});
+
+test('a noindex page is not asked for SEO furniture', () => {
+  const t = {
+    ...tree([], 'dom'),
+    doc: { title: '自研图标评分', robots: 'noindex, nofollow' },
+  };
+  const report = lint(t, makeConfig(), 'x.html');
+  // 搜索引擎那套免了(它本来就不要进索引)……
+  assert.equal(report.findings.filter((f) => f.rule.startsWith('seo-')).length, 0);
+  assert.equal(report.findings.filter((f) => f.rule === 'page-canonical').length, 0);
+  assert.equal(report.findings.filter((f) => f.rule === 'page-description').length, 0);
+  // ……但 lang 还是要的:读屏软件照旧要念这一页
+  assert.equal(report.findings.filter((f) => f.rule === 'page-lang').length, 1);
+});

@@ -291,7 +291,30 @@
     const m = doc.querySelector('meta[name="' + name + '"]');
     return m && m.getAttribute('content') ? m.getAttribute('content').trim() : undefined;
   };
+  const prop = (name) => {
+    const m = doc.querySelector('meta[property="' + name + '"]');
+    return m && m.getAttribute('content') ? m.getAttribute('content').trim() : undefined;
+  };
   const canon = doc.querySelector('link[rel=canonical]');
+  const h1s = [...doc.querySelectorAll('h1')];
+  // 结构化数据:第一段 JSON-LD,顺带看它解不解得开
+  let jsonLd;
+  const ldEl = doc.querySelector('script[type="application/ld+json"]');
+  if (ldEl) {
+    const raw = (ldEl.textContent || '').trim();
+    try {
+      const j = JSON.parse(raw);
+      const first = Array.isArray(j['@graph']) ? j['@graph'][0] : j;
+      jsonLd = {
+        ok: true,
+        type: first && first['@type'] ? String(first['@type']) : undefined,
+        name: first && first.name ? String(first.name) : undefined,
+        context: j['@context'] ? String(j['@context']) : undefined,
+      };
+    } catch (err) {
+      jsonLd = { ok: false, error: String((err && err.message) || err) };
+    }
+  }
   const doc_ = {
     title: doc.title && doc.title.trim() ? doc.title.trim() : undefined,
     description: meta('description'),
@@ -299,6 +322,30 @@
     lang: doc.documentElement.getAttribute('lang') || undefined,
     // robots:noindex 的页面不用管 canonical 那些 —— 它本来就不要进索引
     robots: meta('robots'),
+    viewport: meta('viewport'),
+    // 分享卡片那一套
+    og: {
+      title: prop('og:title'),
+      description: prop('og:description'),
+      image: prop('og:image'),
+      type: prop('og:type'),
+      url: prop('og:url'),
+      imageWidth: prop('og:image:width'),
+      imageHeight: prop('og:image:height'),
+    },
+    twitter: {
+      card: meta('twitter:card'),
+      title: meta('twitter:title'),
+      image: meta('twitter:image'),
+    },
+    jsonLd,
+    // 标题层级:一个页面该只有一个 h1
+    h1: { count: h1s.length, text: h1s[0] ? h1s[0].textContent.trim().slice(0, 120) : undefined },
+    // 多语言版本:每个都得指向自己
+    hreflang: [...doc.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => ({
+      lang: l.getAttribute('hreflang'),
+      href: l.getAttribute('href'),
+    })),
   };
 
   return {
