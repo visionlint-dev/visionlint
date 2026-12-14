@@ -37,6 +37,9 @@ export function toTree(raw: RawProbe): LayoutTree {
     if (e.overflowX !== undefined) node.overflowX = e.overflowX as LayoutNode['overflowX'];
     if (e.scrollWidth !== undefined) node.scrollWidth = e.scrollWidth as number;
     if (e.textOverflow !== undefined) node.textOverflow = e.textOverflow as LayoutNode['textOverflow'];
+    if (e.accName !== undefined) node.accName = e.accName as string;
+    if (e.isField !== undefined) node.isField = e.isField as boolean;
+    if (e.labelled !== undefined) node.labelled = e.labelled as boolean;
     if (e.clientWidth !== undefined) node.clientWidth = e.clientWidth as number;
     if (e.inScroller !== undefined) node.inScroller = e.inScroller as boolean;
     if (e.coveredBy !== undefined) node.coveredBy = e.coveredBy as number[];
@@ -74,6 +77,7 @@ export function toTree(raw: RawProbe): LayoutTree {
     channel: 'dom',
     canvas: { width: raw.viewport.width, height: raw.viewport.height },
     ...(raw.pageBackground ? { background: raw.pageBackground } : {}),
+    ...(raw.doc ? { doc: raw.doc } : {}),
     capabilities,
     nodes,
   };

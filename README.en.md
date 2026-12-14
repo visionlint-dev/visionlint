@@ -113,6 +113,9 @@ A worked example lives in [`examples/nameprice.json`](examples/nameprice.json).
 | `hues` | info | too many hues on one screen |
 | `color-60-30-10` | info | no dominant colour, or too many colours |
 | `contrast` | error | text contrast misses WCAG AA (DOM channel) |
+| `a11y-name` | warn | a control with no accessible name — a screen reader cannot say what it is (DOM channel) |
+| `a11y-field` | warn | a form control with no label (DOM channel) |
+| `page-title` / `page-description` / `page-canonical` / `page-lang` | warn | missing page-level furniture (DOM channel) |
 
 Definitions and thresholds: [`docs/specs/rules.md`](docs/specs/rules.md).
 

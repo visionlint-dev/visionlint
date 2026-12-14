@@ -46,6 +46,8 @@ export interface RawProbe {
   userAgent?: string;
   /** the page's own background, when it has one */
   pageBackground?: { r: number; g: number; b: number; a: number };
+  /** 页面级的东西:title / description / canonical / lang */
+  doc?: { title?: string; description?: string; canonical?: string; lang?: string; robots?: string };
   els: Array<Record<string, unknown>>;
 }
 

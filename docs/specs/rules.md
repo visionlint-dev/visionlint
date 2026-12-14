@@ -212,6 +212,39 @@ another target or the circle for another undersized target.」
    一个根因一条 —— 64 个同样灰的字不是 64 个问题,是 1 个。
 ```
 
+### `a11y-name` — warn
+
+**只跑 DOM 通道。** 读屏软件念的是**可访问名**,不是样子。
+
+```
+1. 可访问名按简算取:aria-label → aria-labelledby(查那些 id 的文字)→
+   元素自己的文字 → title → 里面 img 的 alt
+2. 可点的东西(a / button / role=button / role=link)名字为空 → 报
+3. 真正的可访问名算法还多得多(图标按钮、兄弟节点引用……),
+   简算已经能抓住「这个名字真的没有」这种硬缺陷
+```
+
+### `a11y-field` — warn
+
+**只跑 DOM 通道。**
+
+```
+1. input / select / textarea 算表单控件
+2. 有 label 就放过:for= 指向它、被 label 包着、aria-label、aria-labelledby
+3. 都没有 → 报 —— 读屏只会念「编辑」,用户不知道那是搜图标还是写 id
+```
+
+### `page-title` / `page-description` / `page-canonical` / `page-lang` — warn
+
+**只跑 DOM 通道。** 这些不是元素,是**整个文档的属性**。
+
+```
+1. title / meta description / link[rel=canonical] / html[lang] —— 缺哪个报哪个
+2. **robots:noindex 的页面一律放过** —— 它本来就不要进索引,
+   那些搜索引擎用的家什对它没意义
+3. 一条一件:缺什么说什么,别揉成一条「SEO 不合格」
+```
+
 ## 预设(不是规则)
 
 预设不进 findings,直接画辅助线。`renderOverlay` 多收一个 `guides` 参数。

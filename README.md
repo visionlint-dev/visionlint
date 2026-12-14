@@ -107,6 +107,9 @@ vlint check https://example.com --config visionlint.config.json
 | `hues` | info | 一屏色相太多 |
 | `color-60-30-10` | info | 没有主色压住场面 / 颜色太多 |
 | `contrast` | error | 文字对比度不达 WCAG AA(DOM 通道) |
+| `a11y-name` | warn | 可点的东西没有可访问名 —— 读屏念不出这是什么(DOM 通道) |
+| `a11y-field` | warn | 表单控件没有 label —— 读屏念不出这一格是干什么的(DOM 通道) |
+| `page-title` / `page-description` / `page-canonical` / `page-lang` | warn | 页面级的东西缺了(DOM 通道) |
 
 ### 图标那族(`--scope logo`)
 

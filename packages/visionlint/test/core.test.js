@@ -327,3 +327,52 @@ test('text hidden from view is not reported as cut', () => {
   const report = lint(tree(nodes, 'dom'), makeConfig(), 'x.html');
   assert.equal(report.findings.filter((f) => f.rule === 'truncated').length, 0);
 });
+
+// ---- 找更多 bug:无障碍与页面级 ----
+
+test('a button with no accessible name is reported', () => {
+  // A colour swatch with nothing in it: a screen reader says "button" and
+  // stops there. (x-cmd.com/iconbase/editor has nine of these.)
+  const nodes = [
+    node(0, { kind: 'button', sel: 'button.ink-dot', isControl: true, accName: '', rect: { x: 10, y: 10, width: 18, height: 18 } }),
+  ];
+  const report = lint(tree(nodes, 'dom'), makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'a11y-name').length, 1);
+});
+
+test('a named button is not reported', () => {
+  const nodes = [
+    node(0, { kind: 'button', sel: 'button.copy', isControl: true, accName: '复制', rect: { x: 10, y: 10, width: 40, height: 24 } }),
+  ];
+  const report = lint(tree(nodes, 'dom'), makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'a11y-name').length, 0);
+});
+
+test('a form control with no label is reported', () => {
+  // The search box on the icon library's home page: a screen reader reads
+  // "edit" and the user does not know what to type in it.
+  const nodes = [
+    node(0, { kind: 'unknown', sel: 'input#q2', isField: true, labelled: false, rect: { x: 10, y: 10, width: 200, height: 30 } }),
+  ];
+  const report = lint(tree(nodes, 'dom'), makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'a11y-field').length, 1);
+});
+
+test('a page without a canonical link is reported', () => {
+  const t = { ...tree([], 'dom'), doc: { title: '厨师图标 · Chef | iconbase' } };
+  const report = lint(t, makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'page-canonical').length, 1);
+  assert.equal(report.findings.filter((f) => f.rule === 'page-title').length, 0);
+});
+
+test('a noindex page is not asked for a canonical', () => {
+  // An internal page says "do not index me" — it does not need the
+  // search-engine furniture.
+  const t = {
+    ...tree([], 'dom'),
+    doc: { title: '自研图标评分', robots: 'noindex, nofollow' },
+  };
+  const report = lint(t, makeConfig(), 'x.html');
+  assert.equal(report.findings.filter((f) => f.rule === 'page-canonical').length, 0);
+  assert.equal(report.findings.filter((f) => f.rule === 'page-description').length, 0);
+});

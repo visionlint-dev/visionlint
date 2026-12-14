@@ -5,7 +5,7 @@
  * Adding a required field means bumping IR_VERSION.
  */
 
-export const IR_VERSION = 2;
+export const IR_VERSION = 3;
 
 /** What a channel can tell us. Rules declare what they need. */
 export interface Capabilities {
@@ -99,6 +99,15 @@ export interface LayoutNode {
   clickable?: boolean;
   /** semantically an interactive control */
   isControl?: boolean;
+  /**
+   * 可访问名(简算):aria-label → aria-labelledby → 文本内容。
+   * 空的名字 = 读屏软件读不出这是什么 —— 真缺陷。
+   */
+  accName?: string;
+  /** 表单控件有 label(或 aria-label / 被 label 包着) */
+  labelled?: boolean;
+  /** 这个控件是表单控件(input / select / textarea) */
+  isField?: boolean;
   /** 描边宽度(用户空间)。SVG 通道才有 —— 图标那族规则靠它判「细到看不见」 */
   strokeWidth?: number;
   /** 描边颜色。只描边不填色的形状,颜色在这里 */
@@ -121,6 +130,19 @@ export interface LayoutTree {
    * it is floating on nothing.
    */
   background?: RGBA;
+  /**
+   * 页面级的东西 —— 不在元素树里,是整个文档的属性。
+   * 搜索引擎先看这些(title / description / canonical),它们缺了,
+   * 页面再好看也进不了结果。
+   */
+  doc?: {
+    title?: string;
+    description?: string;
+    canonical?: string;
+    lang?: string;
+    /** robots meta —— noindex 的页面不用 canonical 那些 */
+    robots?: string;
+  };
   capabilities: Capabilities;
   nodes: LayoutNode[];
 }

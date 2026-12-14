@@ -12,12 +12,12 @@
 
 ## 版本
 
-`version: 1`。**任何字段的增删改都升版本。** 采集器与规则集按 version 对齐。
+`version: 3`。**任何字段的增删改都升版本。** 采集器与规则集按 version 对齐。
 
 ## 类型
 
 ```ts
-export const IR_VERSION = 1;
+export const IR_VERSION = 3;
 
 /** 通道能力。规则按 needs 声明依赖,能力不足则跳过并说明。 */
 export interface Capabilities {
@@ -95,6 +95,14 @@ export interface LayoutNode {
   clickable?: boolean;
   /** 语义上的交互控件 */
   isControl?: boolean;
+  /** 可访问名(简算):aria-label → aria-labelledby → 文本内容 */
+  accName?: string;
+  /** 表单控件有 label */
+  labelled?: boolean;
+  /** 这个控件是表单控件 */
+  isField?: boolean;
+  /** text-overflow —— 省略号是设计,不是「被切了」 */
+  textOverflow?: 'clip' | 'ellipsis';
   /** CSS 选择器串(DOM 通道) */
   sel?: string;
   /** 合成路径串,便于在报告里定位(DOM 通道) */
@@ -103,6 +111,14 @@ export interface LayoutNode {
 
 export interface LayoutTree {
   version: number;
+  /** 页面级的东西:title / description / canonical / lang / robots */
+  doc?: {
+    title?: string;
+    description?: string;
+    canonical?: string;
+    lang?: string;
+    robots?: string;
+  };
   channel: Channel;
   /** 用户空间画布尺寸 */
   canvas: { width: number; height: number };

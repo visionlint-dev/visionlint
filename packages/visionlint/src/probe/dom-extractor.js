@@ -29,6 +29,34 @@
 
   const rectOf = (el) => el.getBoundingClientRect();
 
+  // 可访问名(简算):aria-label → aria-labelledby → 自己的文字
+  const accNameOf = (el) => {
+    const al = el.getAttribute('aria-label');
+    if (al && al.trim()) return al.trim();
+    const by = el.getAttribute('aria-labelledby');
+    if (by) {
+      const parts = by.split(/\s+/).map((id) => (document.getElementById(id) || {}).textContent || '');
+      const t = parts.join(' ').trim();
+      if (t) return t;
+    }
+    const own = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (own) return own;
+    const title = el.getAttribute('title');
+    if (title && title.trim()) return title.trim();
+    const img = el.querySelector('img[alt]');
+    if (img && img.getAttribute('alt').trim()) return img.getAttribute('alt').trim();
+    return '';
+  };
+
+  // 表单控件有没有 label:for= / 包着 / aria-label / aria-labelledby
+  const labelledOf = (el) => {
+    if (el.getAttribute('aria-label') && el.getAttribute('aria-label').trim()) return true;
+    if (el.getAttribute('aria-labelledby')) return true;
+    if (el.id && document.querySelector('label[for="' + CSS.escape(el.id) + '"]')) return true;
+    if (el.closest('label')) return true;
+    return false;
+  };
+
   const visible = (el) => {
     const cs = styleOf(el);
     if (cs.display === 'none' || cs.visibility === 'hidden') return null;
@@ -234,6 +262,12 @@
       clientWidth: el.clientWidth,
       clickable: el.tagName === 'BUTTON' || el.tagName === 'A' || cs.cursor === 'pointer',
       isControl: el.tagName === 'BUTTON' || el.tagName === 'A' || el.getAttribute('role') === 'button',
+      // 可访问名(简算版):aria-label → aria-labelledby → 文本内容。
+      // 真正的可访问名算法很绕(还有 title / 图标 alt / 兄弟节点)——
+      // 这里取能静态看出来的三样,够抓「读屏读不出这是什么」。
+      accName: accNameOf(el),
+      isField: el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA',
+      labelled: labelledOf(el),
       inScroller: inScroller(el),
       coveredBy,
     };
@@ -252,11 +286,27 @@
     }
   }
 
+  // 页面级的东西:搜索引擎先看这几样,它们不在元素树里。
+  const meta = (name) => {
+    const m = doc.querySelector('meta[name="' + name + '"]');
+    return m && m.getAttribute('content') ? m.getAttribute('content').trim() : undefined;
+  };
+  const canon = doc.querySelector('link[rel=canonical]');
+  const doc_ = {
+    title: doc.title && doc.title.trim() ? doc.title.trim() : undefined,
+    description: meta('description'),
+    canonical: canon && canon.getAttribute('href') ? canon.getAttribute('href').trim() : undefined,
+    lang: doc.documentElement.getAttribute('lang') || undefined,
+    // robots:noindex 的页面不用管 canonical 那些 —— 它本来就不要进索引
+    robots: meta('robots'),
+  };
+
   return {
     viewport: { width: doc.documentElement.clientWidth, height: doc.documentElement.clientHeight },
     devicePixelRatio: win.devicePixelRatio || 1,
     bodyClass: doc.body ? doc.body.className : '',
     pageBackground,
+    doc: doc_,
     // Which engine produced these numbers. Two machines on different Chrome
     // versions can legitimately disagree, and this is how you tell.
     userAgent: win.navigator ? win.navigator.userAgent : undefined,
