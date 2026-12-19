@@ -123,6 +123,19 @@ vlint overlay design.svg --preset golden-spiral --out spiral.svg
 vlint overlay design.svg --preset icon-grid --out grid.svg
 ```
 
+## 一批图标里「两枚像不像」
+
+```sh
+vlint alike ./icons --at 24
+```
+
+几何那几条管的是**单枚**图标;这一条管的是**两枚之间** —— 同一分类里两枚几乎一样,
+用户分不出哪个是哪个。先栅格化到目标尺寸,再比颜色与两种结构,三个都高才算像。
+同一子目录是一组,只比组内的两枚。
+
+报出来的是**给人看的清单**,不是判决 —— 「去看看这一对」,改不改由人决定。
+门槛默认 0.90(挑出的是「分不出来」那几对),`--threshold 0.85` 可以捞得更全。
+
 ## 写自己的规则
 
 ```js

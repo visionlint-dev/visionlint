@@ -96,6 +96,38 @@ pub unsafe extern "C" fn vlint_svg_free(ptr: *mut u8) {
     }
 }
 
+/// Rasterise an SVG into a length-prefixed RGBA buffer.
+///
+/// The bytes are `size * size * 4`, row by row, premultiplied — the same
+/// layout the canvas API uses.
+///
+/// # Safety
+/// `ptr` must point to `len` readable bytes.
+#[no_mangle]
+pub unsafe extern "C" fn vlint_svg_raster(ptr: *const u8, len: usize, size: u32) -> *mut u8 {
+    let data = std::slice::from_raw_parts(ptr, len);
+
+    let bytes = match crate::rasterize(data, size) {
+        Ok(r) => r.data,
+        Err(e) => error_json(e.as_str()).into_bytes(),
+    };
+
+    let total = 4 + bytes.len();
+    let layout = match Layout::from_size_align(total, 1) {
+        Ok(l) => l,
+        Err(_) => return std::ptr::null_mut(),
+    };
+
+    let out = alloc(layout);
+    if out.is_null() {
+        return std::ptr::null_mut();
+    }
+
+    std::ptr::copy_nonoverlapping((bytes.len() as u32).to_le_bytes().as_ptr(), out, 4);
+    std::ptr::copy_nonoverlapping(bytes.as_ptr(), out.add(4), bytes.len());
+    out
+}
+
 fn error_json(message: &str) -> String {
     format!("{{\"error\":{}}}", serde_json::to_string(message).unwrap_or_else(|_| "\"unknown\"".into()))
 }

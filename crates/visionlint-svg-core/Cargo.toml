@@ -14,6 +14,7 @@ categories = ["graphics", "command-line-utilities", "wasm", "development-tools"]
 
 [dependencies]
 usvg = { version = "0.51", default-features = false, features = ["text"] }
+resvg = { version = "0.51", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 

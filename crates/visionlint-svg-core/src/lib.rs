@@ -151,6 +151,50 @@ pub fn parse_svg_with_font(data: &[u8], font: Option<&[u8]>) -> Result<IrTree, S
     Ok(extract(&tree))
 }
 
+/// 画成像素。
+///
+/// 「两枚像不像」那条规则要用 —— 图标是画出来的,像不像得看画出来的像素,
+/// 不是看路径数据。
+///
+/// `size` 是**目标像素**,不是画布单位:同一枚图标在 24px 的目录页与 48px 的
+/// 架构图里,「像不像」的判定不一样 ✓
+pub struct Raster {
+    pub width: u32,
+    pub height: u32,
+    /// RGBA,每像素四字节,行优先(premultiplied)
+    pub data: Vec<u8>,
+}
+
+/// 把一个 SVG 画进 size×size 的正方画布(装进去、居中 —— 不裁切、不拉扁)。
+pub fn rasterize(data: &[u8], size: u32) -> Result<Raster, String> {
+    let opt = usvg::Options::default();
+    let resolver = OneFont::default();
+    let resolvers = usvg::Resolvers {
+        font: &resolver,
+        ..usvg::Resolvers::default()
+    };
+
+    let tree = usvg::Tree::from_data(data, &opt, &resolvers).map_err(|e| format!("SVG 解析失败:{e}"))?;
+
+    let size = size.max(1);
+    let mut pixmap = resvg::tiny_skia::Pixmap::new(size, size).ok_or("画布建不了")?;
+
+    let ts = tree.size();
+    // 等比缩放装进画布,居中 —— 拉伸会把「一根比另一根高」那种差别抹掉
+    let scale = (size as f32 / ts.width().max(1.0)).min(size as f32 / ts.height().max(1.0));
+    let tx = (size as f32 - ts.width() * scale) / 2.0;
+    let ty = (size as f32 - ts.height() * scale) / 2.0;
+    let transform = resvg::tiny_skia::Transform::from_row(scale, 0.0, 0.0, scale, tx, ty);
+
+    resvg::render(&tree, transform, &mut pixmap.as_mut());
+
+    Ok(Raster {
+        width: size,
+        height: size,
+        data: pixmap.data().to_vec(),
+    })
+}
+
 /// Turn a parsed tree into the IR.
 pub fn extract(tree: &usvg::Tree) -> IrTree {
     // The root transform is the viewBox -> viewport mapping. Dividing by it

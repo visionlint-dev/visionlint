@@ -124,6 +124,28 @@ A worked example lives in [`examples/nameprice.json`](examples/nameprice.json).
 
 Definitions and thresholds: [`docs/specs/rules.md`](docs/specs/rules.md).
 
+## "Do these two look alike?"
+
+Given a set of icons, which two can a user not tell apart? The geometric rules measure a
+**single** icon; this one measures **between** two — both can be perfectly compliant and
+still collide on the page:
+
+```sh
+vlint alike ./icons --at 24
+```
+
+It rasterises to the target size first, then compares three signals (colour, luminance
+gradient, ink gradient); all three have to be high. Sub-directories are the groups, and
+only icons in the same group are compared. The threshold is a list for a human to look at,
+not a standard:
+
+```sh
+vlint alike ./icons --at 24 --threshold 0.85   # lower the bar, catch more
+```
+
+How it is measured, where the thresholds come from, and the measured numbers:
+[`docs/likeness.md`](docs/likeness.md).
+
 ## Guideline presets
 
 A preset is not a rule — rules find problems, presets show you where to look:

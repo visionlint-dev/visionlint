@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { isAbsolute, join, relative, resolve } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import {
@@ -19,6 +19,7 @@ import {
 } from '../index.js';
 import { collect } from './channels.js';
 import { parseSvg } from '../svg/index.js';
+import { ALIKE_THRESHOLD, findAlikePairs } from '../likeness.js';
 import { formatReport, levelRank } from './format.js';
 import { loadRules } from './rules-loader.js';
 import { applyExcludes, EXCLUDE_PATH, type ExcludeConfig } from '../excludes.js';
@@ -44,6 +45,7 @@ const USAGE = `vlint —— 给设计 Agent 用的版面检查与 SVG 辅助线
 用法:
   vlint check <输入>      检查一个设计稿(.svg / .html / 网址)
   vlint overlay <输入>    只出辅助线 SVG
+  vlint alike <目录>      找一批图标里分不出来的两枚(同一子目录为一组)
   vlint rules             列出规则
   vlint report <输入>     生成 issue 报告(markdown + 每条一张示意图)
   vlint skill             打印 skill(装进你自己的 agent 用)
@@ -52,6 +54,7 @@ const USAGE = `vlint —— 给设计 Agent 用的版面检查与 SVG 辅助线
   --json                  输出机器可读的 JSON
   --out <路径>            结果写文件而不是 stdout
   --fail-on <级别>        none|info|warn|error,默认 error
+  --threshold <数>        alike 的门槛,默认 0.9
   --scope <族>           layout|logo,默认 layout(图标用 logo)
   --at <像素>            logo 族按多大的尺寸判(默认 24;架构图里用 48)
   --only <规则,规则>      只跑这几条
@@ -77,6 +80,7 @@ const USAGE = `vlint —— 给设计 Agent 用的版面检查与 SVG 辅助线
 
 例子:
   vlint check ./design.svg
+  vlint alike ./icons --at 24
   vlint check https://example.com --json
   vlint overlay ./design.svg --out overlay.svg
 `;
@@ -116,6 +120,7 @@ function parse(argv: string[]): Args {
       report: { type: 'string' },
       'for-ai': { type: 'boolean', default: false },
       'show-grid': { type: 'boolean', default: false },
+      threshold: { type: 'string' },
       help: { type: 'boolean', default: false },
     },
   });
@@ -181,6 +186,57 @@ export async function main(argv: string[]): Promise<void> {
     for (const rule of [...RULES, ...extraRules]) {
       const scope = rule.channels ? rule.channels.join('/') : 'all';
       console.log(`${rule.id.padEnd(16)} ${rule.level.padEnd(6)} ${scope.padEnd(8)} ${rule.needs.join(', ') || '-'}`);
+    }
+    return;
+  }
+
+  if (args.command === 'alike') {
+    if (!args.input) {
+      console.error('缺输入。给一个装满图标的目录。\n');
+      console.error(USAGE);
+      process.exit(3);
+    }
+    const root = resolve(args.input);
+    if (!statSync(root, { throwIfNoEntry: false })?.isDirectory()) {
+      console.error(`不是一个目录:${root}`);
+      process.exit(3);
+    }
+    const size = args.values.at !== undefined ? Number(args.values.at) : 24;
+    const threshold = args.values.threshold !== undefined ? Number(args.values.threshold) : ALIKE_THRESHOLD;
+
+    // 组 = 图标所在的子目录(同一分类)—— 只在组内比
+    const icons = svgUnder(root).map((f) => ({
+      name: relative(root, f),
+      group: relative(root, dirname(f)) || '.',
+      bytes: new Uint8Array(readFileSync(f)),
+    }));
+
+    const pairs = await findAlikePairs(icons, { size, threshold });
+    const groups = new Set(icons.map((i) => i.group)).size;
+
+    if (args.values.json) {
+      console.log(
+        JSON.stringify({ size, threshold, icons: icons.length, groups, pairs }, null, 2),
+      );
+    } else {
+      console.log(
+        `两枚像不像 —— ${icons.length} 枚图标,${groups} 组,${size}px,门槛 ${threshold}`,
+      );
+      if (!pairs.length) {
+        console.log('  没有分不出来的两枚 ✓');
+      }
+      for (const p of pairs) {
+        console.log(
+          `  ${p.alike.toFixed(3)}  ${p.group.padEnd(14)} ${p.a.padEnd(22)} ↔ ${p.b.padEnd(22)} 颜色 ${p.colour.toFixed(3)} 结构 ${p.structure.toFixed(3)}`,
+        );
+      }
+    }
+
+    // 跟别的一样:按 --fail-on 决定要不要以失败退出(CI 里当闸用)
+    // 「像」这一族是 warn 级的 —— 要当闸使,得显式说 --fail-on warn
+    const failOn = (args.values['fail-on'] as string) ?? 'error';
+    if (pairs.length && (failOn === 'warn' || failOn === 'info')) {
+      process.exit(1);
     }
     return;
   }
