@@ -4,8 +4,11 @@ import type { Finding, LayoutTree, Rule } from '../ir.js';
  * SEO:页面在搜索结果里能不能被找到、被说清楚。
  *
  * 版面那套量的是「看着对不对」,这一族量的是**机器读不读得到**:
- * 标题多长(结果里会被截)、摘要有没有、canonical 指不指自己、
+ * 标题多长(结果里会被截)、摘要够不够、canonical 指不指自己、
  * 分享卡片那一套齐不齐、结构化数据解不解得开。
+ *
+ * **「有没有」不归这里管** —— title / description / canonical 缺了,
+ * `page` 那一族报(一条一件,同一句话不报两遍)。这一族只报「在,但不好」。
  *
  * **长度不是洁癖** —— 标题超过结果页能显示的长度就被截,摘要也是。
  * 阈值给的是「常见的长度范围」,不是标准:短了没有信息,长了被切。
@@ -31,9 +34,8 @@ export const seoTitle: Rule = {
   run(tree: LayoutTree): Finding[] {
     if (!indexed(tree)) return [];
     const t = (tree.doc?.title || '').trim();
-    if (!t) {
-      return [{ rule: 'seo-title', level: 'warn', message: '没有 <title> —— 搜索结果里只剩一条裸链接', nodes: [] }];
-    }
+    // 缺 title 由 page-title 报 —— 一个根因一条,别把同一句话报两遍
+    if (!t) return [];
     if (t.length > TITLE_MAX) {
       return [
         {
@@ -69,9 +71,8 @@ export const seoDescription: Rule = {
   run(tree: LayoutTree): Finding[] {
     if (!indexed(tree)) return [];
     const d = (tree.doc?.description || '').trim();
-    if (!d) {
-      return [{ rule: 'seo-description', level: 'warn', message: '没有 meta description —— 摘要由搜索引擎自己猜', nodes: [] }];
-    }
+    // 缺摘要由 page-description 报
+    if (!d) return [];
     if (d.length > DESC_MAX) {
       return [
         {
@@ -107,9 +108,8 @@ export const seoCanonical: Rule = {
   run(tree: LayoutTree): Finding[] {
     if (!indexed(tree)) return [];
     const c = (tree.doc?.canonical || '').trim();
-    if (!c) {
-      return [{ rule: 'seo-canonical', level: 'warn', message: '没有 canonical —— 同一个页面的几个 URL 会互相顶', nodes: [] }];
-    }
+    // 缺 canonical 由 page-canonical 报
+    if (!c) return [];
     if (!/^https?:\/\//i.test(c)) {
       return [
         {

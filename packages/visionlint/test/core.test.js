@@ -446,3 +446,21 @@ test('a noindex page is not asked for SEO furniture', () => {
   // ……但 lang 还是要的:读屏软件照旧要念这一页
   assert.equal(report.findings.filter((f) => f.rule === 'page-lang').length, 1);
 });
+
+test('a missing title is reported once, not twice', () => {
+  // The page family owns "what is missing"; the seo family owns "how good
+  // it is". One root cause, one finding — the same sentence twice is noise.
+  const t = { ...tree([], 'dom'), doc: {} };
+  const report = lint(t, makeConfig(), 'x.html');
+  const titles = report.findings.filter((f) => f.rule === 'page-title' || f.rule === 'seo-title');
+  assert.equal(titles.length, 1);
+  assert.equal(titles[0].rule, 'page-title');
+});
+
+test('a title that is present but too long is reported by the seo family', () => {
+  const t = { ...tree([], 'dom'), doc: { title: 'x'.repeat(90) } };
+  const report = lint(t, makeConfig(), 'x.html');
+  const titles = report.findings.filter((f) => f.rule === 'page-title' || f.rule === 'seo-title');
+  assert.equal(titles.length, 1);
+  assert.equal(titles[0].rule, 'seo-title');
+});

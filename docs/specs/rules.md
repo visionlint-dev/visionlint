@@ -212,6 +212,24 @@ another target or the circle for another undersized target.」
    一个根因一条 —— 64 个同样灰的字不是 64 个问题,是 1 个。
 ```
 
+## 预设(不是规则)
+
+预设不进 findings,直接画辅助线。`renderOverlay` 多收一个 `guides` 参数。
+
+- `golden-spiral` —— 对数螺旋 r = a·e^(bθ),b = ln φ /(π/2)。
+  这是设计工具里「黄金螺旋」的实际画法。
+- `icon-grid` —— 10×10 单位网格,标出 20/20/30/30/60 几个关键方块。
+
+## 豁免
+
+```json
+{ "ignore": [ { "rule": "overlap", "selector": ".carbon", "urls": ["/guide"] } ] }
+```
+
+匹配三个条件全满足:rule 相等 ∧ (urls 缺省 或 url 含其一) ∧ (selector 缺省 或 涉及节点的 sel 含它)。
+
+**豁免是必需品,不是可选功能** —— 误报是这类工具的死穴。没有豁免的规则集没人敢用。
+
 ### `a11y-name` — warn
 
 **只跑 DOM 通道。** 读屏软件念的是**可访问名**,不是样子。
@@ -250,7 +268,8 @@ another target or the circle for another undersized target.」
 **只跑 DOM 通道。**
 
 ```
-1. 标题与摘要在不在 —— 缺了就报
+1. **在不在不归这里管** —— 缺 title / 摘要由 `page` 那一族报(见上)。
+   一个根因一条:同一句话不报两遍
 2. **长度**:标题 6~70 个字符、摘要 30~200 个 —— 短了没信息,长了结果页放不下
 3. noindex 的页面一律放过
 ```
@@ -260,7 +279,7 @@ another target or the circle for another undersized target.」
 **只跑 DOM 通道。**
 
 ```
-1. canonical 在不在
+1. canonical 在不在由 `page-canonical` 报(见上)
 2. 是不是绝对地址 —— 相对地址搜索引擎要自己猜域名
 3. noindex 的页面放过
 ```
@@ -311,3 +330,4 @@ another target or the circle for another undersized target.」
 匹配三个条件全满足:rule 相等 ∧ (urls 缺省 或 url 含其一) ∧ (selector 缺省 或 涉及节点的 sel 含它)。
 
 **豁免是必需品,不是可选功能** —— 误报是这类工具的死穴。没有豁免的规则集没人敢用。
+
